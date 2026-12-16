@@ -1347,13 +1347,16 @@
     <p class="reveal">Tell us a bit about your pickup and we'll text you back to confirm.</p>
 
     <!--
-      Formspree integration:
-      Replace YOUR_FORM_ID below with the form ID from your Formspree dashboard
-      (the part after https://formspree.io/f/). Submissions will be emailed
-      to the address on the Formspree form.
+      Pickup requests go to the Porch Pickup Laundry app backend, which creates the order,
+      emails the customer a status link, and offers the pickup to local Runners.
+      Fallback: if the app cannot be reached (network error or server error), the script below
+      resends the same request to Formspree so no booking is lost.
+      Formspree fallback (documented, kept for reference):
+        action="https://formspree.io/f/mzdwdedg"
     -->
     <form class="pickup-form reveal" id="pickupForm"
-          action="https://formspree.io/f/mzdwdedg"
+          action="https://app.porchpickuplaundry.com/api/bookings"
+          data-fallback-action="https://formspree.io/f/mzdwdedg"
           method="POST" novalidate>
       <div class="form-row">
         <label>
@@ -1365,6 +1368,11 @@
           <input type="tel" name="phone" required placeholder="(702) 555-0100" autocomplete="tel" inputmode="tel">
         </label>
       </div>
+
+      <label>
+        <span class="field-label">Email<span class="req">*</span></span>
+        <input type="email" name="email" required placeholder="jane@example.com" autocomplete="email" inputmode="email">
+      </label>
 
       <label>
         <span class="field-label">Street Address<span class="req">*</span></span>
@@ -1429,6 +1437,7 @@
     <div class="form-success" id="formSuccess" role="status" aria-live="polite">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 20 7"/></svg>
       <span>Thanks, we got your request. We'll text you shortly to confirm your pickup.</span>
+      <a id="checkStatusLink" href="#" target="_blank" rel="noopener" style="display:none;margin-left:.5rem;text-decoration:underline;">Check status</a>
     </div>
     <div class="form-error" id="formError" role="alert">
       <span>Something went wrong. Please try again, or text us directly.</span>
@@ -1523,7 +1532,7 @@
     });
   });
 
-  // Pickup form (Formspree, AJAX so the page does not reload)
+  // Pickup form (app backend with Formspree fallback, AJAX so the page does not reload)
   var form = document.getElementById('pickupForm');
   var success = document.getElementById('formSuccess');
   var errorEl = document.getElementById('formError');
@@ -1546,7 +1555,7 @@
   // Remember the customer's contact details between visits so repeat customers
   // only fill in the per-order fields (date, pickup window, number of bags).
   // Contact fields are saved to the browser on submit and prefilled on return.
-  var CONTACT_FIELDS = ['name', 'phone', 'street', 'city', 'state', 'zip', 'details'];
+  var CONTACT_FIELDS = ['name', 'phone', 'email', 'street', 'city', 'state', 'zip', 'details'];
   var TRANSIENT_FIELDS = ['pickup_date', 'window', 'bags'];
   var CONTACT_STORE = 'pplc_pickup_contact';
 
@@ -1629,36 +1638,85 @@
     submitBtn.textContent = 'Sending...';
 
     var data = new FormData(form);
+    var statusLink = document.getElementById('checkStatusLink');
 
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response) {
-      if (response.ok) {
-        savePickupContact();
-        form.style.display = 'none';
-        success.classList.add('show');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        // Auto-reset the form after 10 seconds so the confirmation does not linger.
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function() { resetPickupForm(true); }, 10000);
-      } else {
-        response.json().then(function(json) {
-          var msg = (json && json.errors && json.errors.length)
-            ? json.errors.map(function(err){ return err.message; }).join(', ')
-            : 'Something went wrong. Please try again.';
-          showError(msg);
-        }).catch(function() {
-          showError('Something went wrong. Please try again.');
-        });
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+    function post(url) {
+      return fetch(url, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+    }
+
+    function showSuccess(statusUrl) {
+      savePickupContact();
+      if (statusLink) {
+        if (statusUrl) {
+          statusLink.href = statusUrl;
+          statusLink.style.display = 'inline';
+        } else {
+          statusLink.style.display = 'none';
+        }
       }
-    }).catch(function() {
-      showError('Network error. Please try again or text us directly.');
+      form.style.display = 'none';
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Auto-reset the form after 10 seconds so the confirmation does not linger.
+      // When a status link is shown, give the customer longer to tap it.
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function() { resetPickupForm(true); }, statusUrl ? 30000 : 10000);
+    }
+
+    function showResponseError(response) {
+      response.json().then(function(json) {
+        var msg = (json && json.errors && json.errors.length)
+          ? json.errors.map(function(err){ return err.message; }).join(', ')
+          : 'Something went wrong. Please try again.';
+        showError(msg);
+      }).catch(function() {
+        showError('Something went wrong. Please try again.');
+      });
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
+    }
+
+    // If the app backend cannot be reached or has a server error, send the same request to Formspree
+    // so the booking still reaches us.
+    function useFallback() {
+      var fallbackUrl = form.getAttribute('data-fallback-action');
+      if (!fallbackUrl) {
+        showError('Network error. Please try again or text us directly.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        return;
+      }
+      post(fallbackUrl).then(function(response) {
+        if (response.ok) {
+          showSuccess(null);
+        } else {
+          showResponseError(response);
+        }
+      }).catch(function() {
+        showError('Network error. Please try again or text us directly.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
+    }
+
+    post(form.action).then(function(response) {
+      if (response.ok) {
+        response.json().then(function(json) {
+          showSuccess(json && json.statusUrl ? json.statusUrl : null);
+        }).catch(function() {
+          showSuccess(null);
+        });
+      } else if (response.status >= 500) {
+        useFallback();
+      } else {
+        showResponseError(response);
+      }
+    }).catch(function() {
+      useFallback();
     });
   });
 
