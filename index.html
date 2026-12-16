@@ -687,6 +687,17 @@
     grid-template-columns: 1fr 1fr;
     gap: 18px;
   }
+  .pickup-form .form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 90px 140px;
+    gap: 18px;
+  }
+  .pickup-form input.state-input {
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    text-align: center;
+    font-weight: 500;
+  }
   .pickup-form label {
     display: block;
     margin: 0;
@@ -905,6 +916,7 @@
     .delivery-callout { font-size: 17px; padding: 22px 22px; }
     .pickup-form { padding: 24px; }
     .pickup-form .form-row { grid-template-columns: 1fr; }
+    .pickup-form .form-row-3 { grid-template-columns: 1fr; }
     .faq-q { font-size: 18px; padding: 20px 4px; }
   }
 </style>
@@ -1355,9 +1367,24 @@
       </div>
 
       <label>
-        <span class="field-label">Pickup Address<span class="req">*</span></span>
-        <input type="text" name="address" required placeholder="Street, City, ZIP" autocomplete="street-address">
+        <span class="field-label">Street Address<span class="req">*</span></span>
+        <input type="text" name="street" required placeholder="123 Main St" autocomplete="address-line1">
       </label>
+
+      <div class="form-row-3">
+        <label>
+          <span class="field-label">City<span class="req">*</span></span>
+          <input type="text" name="city" required placeholder="Las Vegas" autocomplete="address-level2">
+        </label>
+        <label>
+          <span class="field-label">State<span class="req">*</span></span>
+          <input type="text" name="state" class="state-input" required value="NV" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" aria-label="State, 2 letter abbreviation">
+        </label>
+        <label>
+          <span class="field-label">ZIP Code<span class="req">*</span></span>
+          <input type="text" name="zip" required placeholder="89101" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" inputmode="numeric" autocomplete="postal-code">
+        </label>
+      </div>
 
       <div class="form-row">
         <label>
@@ -1519,7 +1546,7 @@
   // Remember the customer's contact details between visits so repeat customers
   // only fill in the per-order fields (date, pickup window, number of bags).
   // Contact fields are saved to the browser on submit and prefilled on return.
-  var CONTACT_FIELDS = ['name', 'phone', 'address', 'details'];
+  var CONTACT_FIELDS = ['name', 'phone', 'street', 'city', 'state', 'zip', 'details'];
   var TRANSIENT_FIELDS = ['pickup_date', 'window', 'bags'];
   var CONTACT_STORE = 'pplc_pickup_contact';
 
