@@ -37,10 +37,13 @@
       'nav.why': 'Why Us',
       'nav.commercial': 'Commercial',
       'nav.faq': 'FAQ',
-      'nav.runner': 'Become a Runner',
+      'nav.runner': 'Become a Linen Concierge',
       'nav.schedule': 'Schedule Pickup',
 
       'cta.schedule': 'Schedule a Pickup',
+
+      'topbar.lead': 'Earn from home.',
+      'topbar.link': 'Become a Linen Concierge \u2192',
 
       'hero.logoAlt': 'Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch',
       'hero.eyebrow': 'Fragrance-Free Wash & Fold',
@@ -88,7 +91,7 @@
       'pricing.rushMorning': 'Morning pickup (8am to 12pm)',
       'pricing.rushBackBy': 'Back by 8 PM the same day',
       'pricing.rushBookBy': 'Book by 8 PM the evening before',
-      'pricing.rushRunners': 'Subject to Runner availability',
+      'pricing.rushRunners': 'Subject to Linen Concierge availability',
       'pricing.delName': 'Pickup & Delivery',
       'pricing.free': 'FREE',
       'pricing.delMeta': 'On orders of 2 bags or more',
@@ -184,7 +187,7 @@
       'form.bags5': '5 or more bags',
       'form.bagsUnder2': 'Under 2 bags ($10 delivery fee)',
       'form.rushTitle': 'Rush service (+25 percent)',
-      'form.rushInfo': 'Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Runner availability.',
+      'form.rushInfo': 'Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Linen Concierge availability.',
       'form.rushCutoff': 'Rush must be booked by 8 PM the evening before pickup.',
       'form.rushMorningOnly': 'Rush is available for morning pickups.',
       'form.details': 'Order Details',
@@ -227,10 +230,13 @@
       'nav.why': 'Por qu\u00e9 elegirnos',
       'nav.commercial': 'Negocios',
       'nav.faq': 'Preguntas',
-      'nav.runner': 'Trabaje como Runner',
+      'nav.runner': 'H\u00e1gase Linen Concierge',
       'nav.schedule': 'Programar recogida',
 
       'cta.schedule': 'Programe una recogida',
+
+      'topbar.lead': 'Gane dinero desde su casa.',
+      'topbar.link': 'H\u00e1gase Linen Concierge \u2192',
 
       'hero.logoAlt': 'Logotipo de Porch Pickup Laundry Co.: una puerta azul marino con una canasta de ropa y una planta en el porche',
       'hero.eyebrow': 'Lavado y doblado sin fragancia',
@@ -276,7 +282,7 @@
       'pricing.rushMorning': 'Recogida en la ma\u00f1ana (8 a. m. a 12 p. m.)',
       'pricing.rushBackBy': 'De regreso antes de las 8 p. m. el mismo d\u00eda',
       'pricing.rushBookBy': 'Reserve antes de las 8 p. m. del d\u00eda anterior',
-      'pricing.rushRunners': 'Sujeto a disponibilidad de Runners',
+      'pricing.rushRunners': 'Sujeto a la disponibilidad de los Linen Concierges (las personas que recogen, lavan, doblan y le devuelven su ropa)',
       'pricing.delName': 'Recogida y entrega',
       'pricing.free': 'GRATIS',
       'pricing.delMeta': 'En pedidos de 2 bolsas o m\u00e1s',
@@ -372,7 +378,7 @@
       'form.bags5': '5 bolsas o m\u00e1s',
       'form.bagsUnder2': 'Menos de 2 bolsas (cargo de entrega de $10)',
       'form.rushTitle': 'Servicio urgente (+25 por ciento)',
-      'form.rushInfo': 'El mismo d\u00eda: recogemos su ropa en la ma\u00f1ana (8 a. m. a 12 p. m.) y se la regresamos antes de las 8 p. m. de ese mismo d\u00eda. El servicio urgente agrega un 25 por ciento al total del pedido y est\u00e1 sujeto a la disponibilidad de los Runners.',
+      'form.rushInfo': 'El mismo d\u00eda: recogemos su ropa en la ma\u00f1ana (8 a. m. a 12 p. m.) y se la regresamos antes de las 8 p. m. de ese mismo d\u00eda. El servicio urgente agrega un 25 por ciento al total del pedido y est\u00e1 sujeto a la disponibilidad de los Linen Concierges.',
       'form.rushCutoff': 'El servicio urgente debe reservarse antes de las 8 p. m. del d\u00eda anterior a la recogida.',
       'form.rushMorningOnly': 'El servicio urgente solo est\u00e1 disponible para recogidas en la ma\u00f1ana.',
       'form.details': 'Detalles del pedido',
@@ -391,7 +397,7 @@
       'form.errNetworkEmail': 'Error de conexi\u00f3n. Int\u00e9ntelo de nuevo o escr\u00edbanos a info@nraai.com.',
 
       'runner.title': 'Gane dinero lavando ropa desde su casa.',
-      'runner.text1': 'Recoja ropa cerca de usted, l\u00e1vela y d\u00f3blela con su propia lavadora y secadora, y ll\u00e9vela de regreso. Usted se queda con el 86 por ciento de cada pedido, pagado directo a su cuenta bancaria.',
+      'runner.text1': 'Un Linen Concierge es la persona que recoge, lava, dobla y le devuelve la ropa a nuestros clientes. Usted recoge ropa cerca de su casa, la lava y la dobla con su propia lavadora y secadora, y la lleva de regreso. Usted se queda con el 86 por ciento de cada pedido, pagado directo a su cuenta bancaria.',
       'runner.text2': 'Necesita carro, seguro de auto, lavadora y secadora, y un tel\u00e9fono.',
 
       'footer.tag': 'Lavado y doblado sin fragancia para hogares y negocios de Las Vegas.',

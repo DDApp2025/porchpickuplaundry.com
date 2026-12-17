@@ -147,6 +147,26 @@
     transition: padding .2s ease;
   }
   .nav.shrink .nav-inner { padding: 10px 28px; }
+  /* Slim "Become a Linen Concierge" bar: first thing inside the fixed nav, so it stays at the very top
+     on every screen size and the nav (logo, menu, Schedule Pickup) always sits right under it. */
+  .topbar {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 8px 16px;
+  }
+  .topbar a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+  .topbar a:hover { color: var(--gold-light); }
+  /* The bar adds about 36px to the fixed header: keep jumps to a section from landing under it. */
+  main section[id] { scroll-margin-top: 40px; }
   .nav-brand {
     display: flex;
     align-items: center;
@@ -243,11 +263,13 @@
     }
     .nav-links.open a { font-size: 16px; }
     .nav-links.open .nav-cta { margin-left: 0; align-self: stretch; text-align: center; }
+    /* In the opened menu, Become a Linen Concierge is near the top of the list. */
+    .nav-links.open .nav-concierge { order: -1; }
   }
 
   /* ---------- Hero ---------- */
   .hero {
-    padding: 160px 0 90px;
+    padding: 196px 0 90px;
     background: var(--cream);
     position: relative;
     overflow: hidden;
@@ -888,7 +910,7 @@
   .pickup-form label.check-option.is-disabled input[type="checkbox"] { cursor: not-allowed; }
   .pickup-form label.check-option.is-disabled .check-title { color: var(--muted); }
 
-  /* ---------- Become a Runner ---------- */
+  /* ---------- Become a Linen Concierge (class names keep the old internal name) ---------- */
   .runner-cta { background: var(--cream); padding: 90px 0; }
   .runner-card {
     max-width: 900px;
@@ -910,7 +932,7 @@
     margin-bottom: 12px;
   }
   .runner-card p { max-width: 620px; margin: 0 auto 14px; font-size: 18px; }
-  .runner-card .btn { margin-top: 18px; }
+  .runner-card .btn { margin-top: 18px; white-space: normal; line-height: 1.25; max-width: 100%; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -998,7 +1020,7 @@
     }
     .nav-links.open .nav-cta { margin-left: 0; align-self: stretch; text-align: center; }
 
-    .hero { padding: 130px 0 70px; }
+    .hero { padding: 166px 0 70px; }
     .hero-grid {
       grid-template-columns: 1fr;
       gap: 50px;
@@ -1035,7 +1057,8 @@
     .nav-inner { padding-left: 16px; padding-right: 12px; }
     .lang-btn { padding: 6px 7px; font-size: 14px; }
     .nav.shrink .nav-logo { height: 38px; }
-    .hero { padding: 120px 0 60px; }
+    .hero { padding: 164px 0 60px; }
+    .topbar { font-size: 13px; padding: 7px 12px; }
     .hero-sub { font-size: 18px; }
     .hero-ctas { flex-direction: column; align-items: stretch; }
     .hero-ctas .btn { width: 100%; }
@@ -1052,6 +1075,10 @@
 
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
+  <div class="topbar">
+    <span data-i18n="topbar.lead">Earn from home.</span>
+    <a href="https://app.porchpickuplaundry.com/apply" data-i18n="topbar.link">Become a Linen Concierge →</a>
+  </div>
   <div class="nav-inner">
     <a href="#top" class="nav-brand" aria-label="Porch Pickup Laundry Co. home" data-i18n-attr="aria-label:nav.homeAria">
       <img class="nav-logo" src="home_laundry_logo.png" alt="Porch Pickup Laundry Co.">
@@ -1069,7 +1096,7 @@
       <a href="#why" data-i18n="nav.why">Why Us</a>
       <a href="#commercial" data-i18n="nav.commercial">Commercial</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="https://app.porchpickuplaundry.com/apply" data-i18n="nav.runner">Become a Runner</a>
+      <a href="https://app.porchpickuplaundry.com/apply" class="nav-concierge" data-i18n="nav.runner">Become a Linen Concierge</a>
       <a href="#get-started" class="btn btn-primary nav-cta" data-i18n="nav.schedule">Schedule Pickup</a>
     </div>
     <div class="lang-switch" data-lang-switch role="group" aria-label="Language" data-i18n-attr="aria-label:nav.langSwitch">
@@ -1581,15 +1608,15 @@
   </div>
 </section>
 
-<!-- ============ BECOME A RUNNER ============ -->
+<!-- ============ BECOME A LINEN CONCIERGE ============ -->
 <section class="runner-cta" id="runners">
   <div class="container">
     <div class="runner-card reveal">
-      <span class="eyebrow" data-i18n="nav.runner">Become a Runner</span>
+      <span class="eyebrow" data-i18n="nav.runner">Become a Linen Concierge</span>
       <h2 data-i18n="runner.title">Earn money washing laundry from home.</h2>
       <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid straight to your bank account.</p>
       <p data-i18n="runner.text2">You need a car, car insurance, a washer and dryer, and a phone.</p>
-      <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg" data-i18n="nav.runner">Become a Runner</a>
+      <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg" data-i18n="nav.runner">Become a Linen Concierge</a>
     </div>
   </div>
 </section>
@@ -1614,7 +1641,7 @@
           <li><a href="#why" data-i18n="nav.why">Why Us</a></li>
           <li><a href="#commercial" data-i18n="nav.commercial">Commercial</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-          <li><a href="https://app.porchpickuplaundry.com/apply" data-i18n="nav.runner">Become a Runner</a></li>
+          <li><a href="https://app.porchpickuplaundry.com/apply" data-i18n="nav.runner">Become a Linen Concierge</a></li>
         </ul>
       </div>
       <div class="footer-col">
