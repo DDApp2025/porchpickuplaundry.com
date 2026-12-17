@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas</title>
-<meta name="description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $35 per bag.">
+<title data-i18n="meta.title">Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $35 per bag.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +184,66 @@
     padding: 8px;
   }
   .menu-toggle svg { width: 28px; height: 28px; }
+
+  /* Language switch (English | Espanol): always in the bar, also when the mobile menu is closed */
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 22px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1;
+  }
+  .lang-btn:hover { color: var(--gold); }
+  .lang-btn.is-active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .lang-sep { color: rgba(26,39,68,.35); font-size: 15px; }
+  .nav-brand { flex-shrink: 0; }
+  .nav-links a { white-space: nowrap; }
+  /* The menu plus the language switch need more room than before (Spanish labels are longer):
+     tighter spacing on mid-size screens, and the menu button below 1100px. */
+  @media (max-width: 1280px) {
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 15px; }
+    .nav-inner { padding-left: 20px; padding-right: 20px; }
+    .lang-switch { margin-left: 12px; }
+  }
+  @media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; order: 3; }
+    .lang-switch { order: 2; margin-left: auto; margin-right: 4px; }
+    .nav-links.open {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: var(--cream);
+      padding: 20px 28px 28px;
+      gap: 18px;
+      border-bottom: 1px solid rgba(26,39,68,.12);
+      align-items: flex-start;
+    }
+    .nav-links.open a { font-size: 16px; }
+    .nav-links.open .nav-cta { margin-left: 0; align-self: stretch; text-align: center; }
+  }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -931,6 +991,8 @@
     body { font-size: 17px; }
     .container { padding: 0 22px; }
     .nav-logo { height: 44px; }
+    .nav-inner { padding-left: 16px; padding-right: 12px; }
+    .lang-btn { padding: 6px 7px; font-size: 14px; }
     .nav.shrink .nav-logo { height: 38px; }
     .hero { padding: 120px 0 60px; }
     .hero-sub { font-size: 18px; }
@@ -948,12 +1010,12 @@
 <body>
 
 <!-- ============ NAV ============ -->
-<nav class="nav" id="nav" aria-label="Primary">
+<nav class="nav" id="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
   <div class="nav-inner">
-    <a href="#top" class="nav-brand" aria-label="Porch Pickup Laundry Co. home">
+    <a href="#top" class="nav-brand" aria-label="Porch Pickup Laundry Co. home" data-i18n-attr="aria-label:nav.homeAria">
       <img class="nav-logo" src="home_laundry_logo.png" alt="Porch Pickup Laundry Co.">
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menuToggle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <line x1="4" y1="7" x2="20" y2="7"/>
         <line x1="4" y1="12" x2="20" y2="12"/>
@@ -961,13 +1023,18 @@
       </svg>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="#how">How It Works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#why">Why Us</a>
-      <a href="#commercial">Commercial</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://app.porchpickuplaundry.com/apply">Become a Runner</a>
-      <a href="#get-started" class="btn btn-primary nav-cta">Schedule Pickup</a>
+      <a href="#how" data-i18n="nav.how">How It Works</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#why" data-i18n="nav.why">Why Us</a>
+      <a href="#commercial" data-i18n="nav.commercial">Commercial</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://app.porchpickuplaundry.com/apply" data-i18n="nav.runner">Become a Runner</a>
+      <a href="#get-started" class="btn btn-primary nav-cta" data-i18n="nav.schedule">Schedule Pickup</a>
+    </div>
+    <div class="lang-switch" data-lang-switch role="group" aria-label="Language" data-i18n-attr="aria-label:nav.langSwitch">
+      <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button>
     </div>
   </div>
 </nav>
@@ -979,38 +1046,38 @@
   <div class="container">
     <div class="hero-grid">
       <div class="hero-visual reveal">
-        <img src="home_laundry_logo.png" alt="Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch">
+        <img src="home_laundry_logo.png" alt="Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch" data-i18n-attr="alt:hero.logoAlt">
       </div>
 
       <div class="hero-copy reveal">
-        <span class="hero-eyebrow">Fragrance-Free Wash &amp; Fold</span>
-        <h1>Clean clothes, delivered to your door.</h1>
-        <p class="hero-sub">Fragrance-free wash and fold with free pickup and delivery on 2 bags or more. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
+        <span class="hero-eyebrow" data-i18n="hero.eyebrow">Fragrance-Free Wash &amp; Fold</span>
+        <h1 data-i18n="hero.title">Clean clothes, delivered to your door.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Fragrance-free wash and fold with free pickup and delivery on 2 bags or more. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
         <div class="hero-ctas">
-          <a href="#get-started" class="btn btn-primary btn-lg">Schedule a Pickup</a>
-          <a href="#pricing" class="btn btn-outline btn-lg">View Pricing</a>
+          <a href="#get-started" class="btn btn-primary btn-lg" data-i18n="cta.schedule">Schedule a Pickup</a>
+          <a href="#pricing" class="btn btn-outline btn-lg" data-i18n="hero.viewPricing">View Pricing</a>
         </div>
         <div class="hero-stats">
           <div class="stat reveal">
             <div class="stat-num">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-              24hr
+              <span data-i18n="hero.stat1Num">24hr</span>
             </div>
-            <div class="stat-label">Standard turnaround on most orders</div>
+            <div class="stat-label" data-i18n="hero.stat1Label">Standard turnaround on most orders</div>
           </div>
           <div class="stat reveal">
             <div class="stat-num">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13l3 4v6h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 7v10h2"/></svg>
-              Free
+              <span data-i18n="hero.stat2Num">Free</span>
             </div>
-            <div class="stat-label">Pickup &amp; delivery on 2 bags or more</div>
+            <div class="stat-label" data-i18n="hero.stat2Label">Pickup &amp; delivery on 2 bags or more</div>
           </div>
           <div class="stat reveal">
             <div class="stat-num">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/></svg>
-              Pure
+              <span data-i18n="hero.stat3Num">Pure</span>
             </div>
-            <div class="stat-label">Fragrance-free detergent only, no dryer sheets</div>
+            <div class="stat-label" data-i18n="hero.stat3Label">Fragrance-free detergent only, no dryer sheets</div>
           </div>
         </div>
       </div>
@@ -1022,9 +1089,9 @@
 <section id="how">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">How It Works</span>
-      <h2>Four simple steps.</h2>
-      <p>From porch to clean and folded, the process is built to be effortless.</p>
+      <span class="eyebrow" data-i18n="nav.how">How It Works</span>
+      <h2 data-i18n="how.title">Four simple steps.</h2>
+      <p data-i18n="how.sub">From porch to clean and folded, the process is built to be effortless.</p>
     </div>
     <div class="steps">
       <div class="step-card reveal">
@@ -1036,8 +1103,8 @@
           <line x1="32" y1="6" x2="32" y2="14"/>
           <circle cx="24" cy="28" r="3" fill="currentColor"/>
         </svg>
-        <h3>Schedule Online</h3>
-        <p>Pick your day and pickup window in under a minute.</p>
+        <h3 data-i18n="how.s1Title">Schedule Online</h3>
+        <p data-i18n="how.s1Text">Pick your day and pickup window in under a minute.</p>
       </div>
       <div class="step-card reveal">
         <span class="step-num">2</span>
@@ -1047,8 +1114,8 @@
           <circle cx="34" cy="36" r="3.5"/>
           <path d="M6 26v10h2"/>
         </svg>
-        <h3>We Pick Up</h3>
-        <p>Leave bags on your porch. We collect at your scheduled time.</p>
+        <h3 data-i18n="how.s2Title">We Pick Up</h3>
+        <p data-i18n="how.s2Text">Leave bags on your porch. We collect at your scheduled time.</p>
       </div>
       <div class="step-card reveal">
         <span class="step-num">3</span>
@@ -1059,8 +1126,8 @@
           <circle cx="14" cy="13" r="1.5" fill="currentColor"/>
           <circle cx="20" cy="13" r="1.5" fill="currentColor"/>
         </svg>
-        <h3>We Wash &amp; Fold</h3>
-        <p>Fragrance-free detergent, sorted, dried, and neatly folded.</p>
+        <h3 data-i18n="how.s3Title">We Wash &amp; Fold</h3>
+        <p data-i18n="how.s3Text">Fragrance-free detergent, sorted, dried, and neatly folded.</p>
       </div>
       <div class="step-card reveal">
         <span class="step-num">4</span>
@@ -1070,8 +1137,8 @@
           <rect x="20" y="26" width="8" height="14"/>
           <circle cx="26" cy="33" r="1" fill="currentColor"/>
         </svg>
-        <h3>Delivered Back</h3>
-        <p>Returned to your door, usually within 24 hours.</p>
+        <h3 data-i18n="how.s4Title">Delivered Back</h3>
+        <p data-i18n="how.s4Text">Returned to your door, usually within 24 hours.</p>
       </div>
     </div>
   </div>
@@ -1081,68 +1148,68 @@
 <section class="pricing" id="pricing">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2>Simple, honest pricing.</h2>
-      <p>Flat per-bag pricing with no surprise add-ons. What you see is what you pay.</p>
+      <span class="eyebrow" data-i18n="nav.pricing">Pricing</span>
+      <h2 data-i18n="pricing.title">Simple, honest pricing.</h2>
+      <p data-i18n="pricing.sub">Flat per-bag pricing with no surprise add-ons. What you see is what you pay.</p>
     </div>
 
     <div class="price-grid">
       <div class="price-card featured reveal">
-        <span class="ribbon">Most Popular</span>
-        <div class="price-name">Standard Wash &amp; Fold</div>
-        <div class="price-amount">$35<span class="unit"> / bag</span></div>
-        <div class="price-meta">$70 minimum, 2 bag minimum</div>
+        <span class="ribbon" data-i18n="pricing.ribbon">Most Popular</span>
+        <div class="price-name" data-i18n="pricing.stdName">Standard Wash &amp; Fold</div>
+        <div class="price-amount">$35<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
+        <div class="price-meta" data-i18n="pricing.stdMeta">$70 minimum, 2 bag minimum</div>
         <ul class="price-list">
-          <li>Wash, dry, and fold</li>
-          <li>Fragrance-free detergent</li>
-          <li>No dryer sheets</li>
-          <li>Free pickup and delivery on 2+ bags</li>
-          <li>Standard 24hr turnaround</li>
+          <li data-i18n="pricing.std1">Wash, dry, and fold</li>
+          <li data-i18n="pricing.std2">Fragrance-free detergent</li>
+          <li data-i18n="pricing.std3">No dryer sheets</li>
+          <li data-i18n="pricing.std4">Free pickup and delivery on 2+ bags</li>
+          <li data-i18n="pricing.std5">Standard 24hr turnaround</li>
         </ul>
       </div>
 
       <div class="price-card reveal">
-        <div class="price-name">Rush Service</div>
+        <div class="price-name" data-i18n="pricing.rushName">Rush Service</div>
         <div class="price-amount">+25%<span class="unit"></span></div>
-        <div class="price-meta">Same day, priority processing</div>
+        <div class="price-meta" data-i18n="pricing.rushMeta">Same day, priority processing</div>
         <ul class="price-list">
-          <li>Same-day completion</li>
-          <li>Front-of-line processing</li>
-          <li>All Standard inclusions</li>
-          <li>Subject to daily availability</li>
+          <li data-i18n="pricing.rush1">Same-day completion</li>
+          <li data-i18n="pricing.rush2">Front-of-line processing</li>
+          <li data-i18n="pricing.rush3">All Standard inclusions</li>
+          <li data-i18n="pricing.rush4">Subject to daily availability</li>
         </ul>
       </div>
 
       <div class="price-card reveal">
-        <div class="price-name">Pickup &amp; Delivery</div>
-        <div class="price-amount">FREE<span class="unit"></span></div>
-        <div class="price-meta">On orders of 2 bags or more</div>
+        <div class="price-name" data-i18n="pricing.delName">Pickup &amp; Delivery</div>
+        <div class="price-amount"><span data-i18n="pricing.free">FREE</span><span class="unit"></span></div>
+        <div class="price-meta" data-i18n="pricing.delMeta">On orders of 2 bags or more</div>
         <ul class="price-list">
-          <li>Free on 2 bags or more</li>
-          <li>$10 fee on orders under 2 bags</li>
-          <li>Morning and evening windows</li>
-          <li>Contactless option available</li>
+          <li data-i18n="pricing.del1">Free on 2 bags or more</li>
+          <li data-i18n="pricing.del2">$10 fee on orders under 2 bags</li>
+          <li data-i18n="pricing.del3">Morning and evening windows</li>
+          <li data-i18n="pricing.del4">Contactless option available</li>
         </ul>
       </div>
     </div>
 
     <div class="delivery-callout reveal">
-      <strong>2 bags or more = free delivery. Under 2 bags = $10 delivery fee.</strong>
+      <strong data-i18n="pricing.callout">2 bags or more = free delivery. Under 2 bags = $10 delivery fee.</strong>
     </div>
 
     <div class="price-secondary">
       <div class="price-card-sm reveal">
-        <h3>Specialty Items</h3>
-        <p>Comforters $30 each</p>
-        <p>Dog beds $20 each</p>
-        <p>Large blankets $15 each</p>
-        <p style="margin-top:14px; font-size:14.5px;">Fixed price per item.</p>
+        <h3 data-i18n="pricing.specTitle">Specialty Items</h3>
+        <p data-i18n="pricing.spec1">Comforters $30 each</p>
+        <p data-i18n="pricing.spec2">Dog beds $20 each</p>
+        <p data-i18n="pricing.spec3">Large blankets $15 each</p>
+        <p style="margin-top:14px; font-size:14.5px;" data-i18n="pricing.specNote">Fixed price per item.</p>
       </div>
       <div class="price-card-sm reveal">
-        <h3>Commercial Accounts</h3>
-        <p>Custom quote for short-term rentals, salons, spas, and other Vegas businesses.</p>
-        <p style="margin-top:8px;">Weekly contracts and dedicated routes available.</p>
-        <a href="#commercial" class="quote-link">Get a Quote</a>
+        <h3 data-i18n="pricing.comTitle">Commercial Accounts</h3>
+        <p data-i18n="pricing.comText">Custom quote for short-term rentals, salons, spas, and other Vegas businesses.</p>
+        <p style="margin-top:8px;" data-i18n="pricing.comText2">Weekly contracts and dedicated routes available.</p>
+        <a href="#commercial" class="quote-link" data-i18n="pricing.quote">Get a Quote</a>
       </div>
     </div>
   </div>
@@ -1151,14 +1218,14 @@
 <!-- ============ SCHEDULE BANNER ============ -->
 <section class="schedule-banner" id="schedule">
   <div class="container">
-    <h2 class="reveal">Ready for a pickup?</h2>
-    <p class="reveal">Text us to schedule. Most pickups are confirmed within the hour during business times.</p>
-    <a href="#get-started" class="btn btn-primary btn-lg reveal">Schedule a Pickup</a>
+    <h2 class="reveal" data-i18n="banner.title">Ready for a pickup?</h2>
+    <p class="reveal" data-i18n="banner.textText">Text us to schedule. Most pickups are confirmed within the hour during business times.</p>
+    <a href="#get-started" class="btn btn-primary btn-lg reveal" data-i18n="cta.schedule">Schedule a Pickup</a>
     <div class="chip-row reveal">
-      <span class="chip">Las Vegas Metro Area</span>
-      <span class="chip">Morning &amp; Evening Windows</span>
-      <span class="chip">Weekly Recurring Available</span>
-      <span class="chip">Contactless Pickup Option</span>
+      <span class="chip" data-i18n="banner.chipArea">Las Vegas Metro Area</span>
+      <span class="chip" data-i18n="banner.chipWindows">Morning &amp; Evening Windows</span>
+      <span class="chip" data-i18n="banner.chipRecurring">Weekly Recurring Available</span>
+      <span class="chip" data-i18n="banner.chipContactless">Contactless Pickup Option</span>
     </div>
   </div>
 </section>
@@ -1202,9 +1269,9 @@
       </div>
       <div>
         <div class="reveal">
-          <span class="eyebrow" style="display:inline-block; font-size:13px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;">Why Porch Pickup</span>
-          <h2>Why Porch Pickup.</h2>
-          <p style="margin-bottom: 32px;">Premium residential laundry service, built around how Vegas families actually live.</p>
+          <span class="eyebrow" style="display:inline-block; font-size:13px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:12px;" data-i18n="why.eyebrow">Why Porch Pickup</span>
+          <h2 data-i18n="why.title">Why Porch Pickup.</h2>
+          <p style="margin-bottom: 32px;" data-i18n="why.sub">Premium residential laundry service, built around how Vegas families actually live.</p>
         </div>
         <div class="why-list">
           <div class="why-item reveal">
@@ -1212,8 +1279,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 L13.5 8.5 L20 10 L13.5 11.5 L12 18 L10.5 11.5 L4 10 L10.5 8.5 Z"/></svg>
             </div>
             <div>
-              <h3>Fragrance-Free Products</h3>
-              <p>Sensitive-skin friendly detergent. No perfumes, no dryer sheets, no residue.</p>
+              <h3 data-i18n="why.i1Title">Fragrance-Free Products</h3>
+              <p data-i18n="why.i1Text">Sensitive-skin friendly detergent. No perfumes, no dryer sheets, no residue.</p>
             </div>
           </div>
           <div class="why-item reveal">
@@ -1221,8 +1288,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
             </div>
             <div>
-              <h3>Reliable Turnaround</h3>
-              <p>Most orders are picked up, washed, folded, and returned within 24 hours.</p>
+              <h3 data-i18n="why.i2Title">Reliable Turnaround</h3>
+              <p data-i18n="why.i2Text">Most orders are picked up, washed, folded, and returned within 24 hours.</p>
             </div>
           </div>
           <div class="why-item reveal">
@@ -1230,8 +1297,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="4" rx="1"/><rect x="3" y="12" width="18" height="3" rx="1"/><rect x="3" y="17" width="18" height="2.5" rx="1"/></svg>
             </div>
             <div>
-              <h3>Neatly Folded Every Time</h3>
-              <p>Consistent folds, sorted by type, ready to slide right into your drawers.</p>
+              <h3 data-i18n="why.i3Title">Neatly Folded Every Time</h3>
+              <p data-i18n="why.i3Text">Consistent folds, sorted by type, ready to slide right into your drawers.</p>
             </div>
           </div>
           <div class="why-item reveal">
@@ -1239,8 +1306,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7"/><polyline points="18 2 18 6 14 6"/><path d="M21 12a9 9 0 0 1-15 6.7"/><polyline points="6 22 6 18 10 18"/></svg>
             </div>
             <div>
-              <h3>Easy Recurring Service</h3>
-              <p>Set a weekly or biweekly schedule and never think about laundry again.</p>
+              <h3 data-i18n="why.i4Title">Easy Recurring Service</h3>
+              <p data-i18n="why.i4Text">Set a weekly or biweekly schedule and never think about laundry again.</p>
             </div>
           </div>
         </div>
@@ -1253,34 +1320,34 @@
 <section class="commercial" id="commercial">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Commercial Accounts</span>
-      <h2>Built for Vegas businesses.</h2>
-      <p>Dependable wash and fold for the operators who keep this city running.</p>
+      <span class="eyebrow" data-i18n="pricing.comTitle">Commercial Accounts</span>
+      <h2 data-i18n="com.title">Built for Vegas businesses.</h2>
+      <p data-i18n="com.sub">Dependable wash and fold for the operators who keep this city running.</p>
     </div>
     <div class="commercial-grid">
       <div class="commercial-card reveal">
         <div class="commercial-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 L12 4 L21 11"/><path d="M5 10v10h14V10"/><rect x="10" y="14" width="4" height="6"/></svg>
         </div>
-        <h3>Airbnb &amp; Short-Term Rentals</h3>
-        <p>Fast turnover service for sheets, towels, and bed sets between guests.</p>
-        <span class="price-tag">From $12-$20 per bed set</span>
+        <h3 data-i18n="com.c1Title">Airbnb &amp; Short-Term Rentals</h3>
+        <p data-i18n="com.c1Text">Fast turnover service for sheets, towels, and bed sets between guests.</p>
+        <span class="price-tag" data-i18n="com.c1Price">From $12-$20 per bed set</span>
       </div>
       <div class="commercial-card reveal">
         <div class="commercial-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 11h16"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/></svg>
         </div>
-        <h3>Salons &amp; Spas</h3>
-        <p>Flat weekly contracts on towels and linens, so you always have clean stock on hand.</p>
-        <span class="price-tag">Flat weekly contracts</span>
+        <h3 data-i18n="com.c2Title">Salons &amp; Spas</h3>
+        <p data-i18n="com.c2Text">Flat weekly contracts on towels and linens, so you always have clean stock on hand.</p>
+        <span class="price-tag" data-i18n="com.c2Price">Flat weekly contracts</span>
       </div>
       <div class="commercial-card reveal">
         <div class="commercial-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16"/><path d="M3 10h5"/><path d="M3 14h5"/></svg>
         </div>
-        <h3>Custom Business Accounts</h3>
-        <p>Tailored programs with dedicated routes and pricing built around your volume.</p>
-        <span class="price-tag">Custom quote, dedicated route</span>
+        <h3 data-i18n="com.c3Title">Custom Business Accounts</h3>
+        <p data-i18n="com.c3Text">Tailored programs with dedicated routes and pricing built around your volume.</p>
+        <span class="price-tag" data-i18n="com.c3Price">Custom quote, dedicated route</span>
       </div>
     </div>
   </div>
@@ -1290,74 +1357,74 @@
 <section class="faq" id="faq">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions, answered.</h2>
-      <p>If you don't see your question here, just text us. We're happy to help.</p>
+      <span class="eyebrow" data-i18n="nav.faq">FAQ</span>
+      <h2 data-i18n="faq.title">Questions, answered.</h2>
+      <p data-i18n="faq.subText">If you don't see your question here, just text us. We're happy to help.</p>
     </div>
     <div class="faq-list">
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>What is the minimum order?</span>
+          <span data-i18n="faq.q1">What is the minimum order?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>Our minimum is 2 bags, which works out to a $70 minimum order. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
+            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $70 minimum order. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
           </div>
         </div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>How does pickup and delivery work?</span>
+          <span data-i18n="faq.q2">How does pickup and delivery work?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are free on orders of 2 bags or more. On orders under 2 bags, a $10 delivery fee applies. Most orders are delivered back within 24 hours.</p>
+            <p data-i18n="faq.a2">You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are free on orders of 2 bags or more. On orders under 2 bags, a $10 delivery fee applies. Most orders are delivered back within 24 hours.</p>
           </div>
         </div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>What detergent do you use?</span>
+          <span data-i18n="faq.q3">What detergent do you use?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>We use a fragrance-free detergent across every order. No perfumes, no scents, and absolutely no dryer sheets. It's a friendlier choice for sensitive skin, babies, and anyone who simply prefers their clothes to smell like clothes.</p>
+            <p data-i18n="faq.a3">We use a fragrance-free detergent across every order. No perfumes, no scents, and absolutely no dryer sheets. It's a friendlier choice for sensitive skin, babies, and anyone who simply prefers their clothes to smell like clothes.</p>
           </div>
         </div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>Do you wash delicates?</span>
+          <span data-i18n="faq.q4">Do you wash delicates?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>Yes, with care. Anything labeled hand wash, dry clean only, or otherwise especially delicate should be separated in its own labeled bag with a note. We sort everything by color and fabric type and use the appropriate cycle.</p>
+            <p data-i18n="faq.a4">Yes, with care. Anything labeled hand wash, dry clean only, or otherwise especially delicate should be separated in its own labeled bag with a note. We sort everything by color and fabric type and use the appropriate cycle.</p>
           </div>
         </div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>Do you handle comforters and oversized items?</span>
+          <span data-i18n="faq.q5">Do you handle comforters and oversized items?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>Absolutely. Comforters are $30 each, dog beds $20 each, and large blankets $15 each. These items are washed separately and dried thoroughly to keep them fluffy and fresh.</p>
+            <p data-i18n="faq.a5">Absolutely. Comforters are $30 each, dog beds $20 each, and large blankets $15 each. These items are washed separately and dried thoroughly to keep them fluffy and fresh.</p>
           </div>
         </div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false">
-          <span>What is your service area?</span>
+          <span data-i18n="faq.q6">What is your service area?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p>We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you're nearby and not sure, send us your ZIP and we'll let you know right away.</p>
+            <p data-i18n="faq.a6Text">We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you're nearby and not sure, send us your ZIP and we'll let you know right away.</p>
           </div>
         </div>
       </div>
@@ -1368,8 +1435,8 @@
 <!-- ============ FINAL CTA ============ -->
 <section class="final-cta" id="get-started">
   <div class="container">
-    <h2 class="reveal">Your first pickup starts here.</h2>
-    <p class="reveal">Tell us a bit about your pickup and we'll text you back to confirm.</p>
+    <h2 class="reveal" data-i18n="book.title">Your first pickup starts here.</h2>
+    <p class="reveal" data-i18n="book.subText">Tell us a bit about your pickup and we'll text you back to confirm.</p>
 
     <!--
       Formspree integration:
@@ -1382,65 +1449,65 @@
           method="POST" novalidate>
       <div class="form-row">
         <label>
-          <span class="field-label">Name<span class="req">*</span></span>
-          <input type="text" name="name" required placeholder="Jane Doe" autocomplete="name">
+          <span class="field-label"><span data-i18n="form.name">Name</span><span class="req">*</span></span>
+          <input type="text" name="name" required placeholder="Jane Doe" data-i18n-placeholder="form.namePh" autocomplete="name">
         </label>
         <label>
-          <span class="field-label">Phone<span class="req">*</span></span>
+          <span class="field-label"><span data-i18n="form.phone">Phone</span><span class="req">*</span></span>
           <input type="tel" name="phone" required placeholder="(702) 555-0100" autocomplete="tel" inputmode="tel">
         </label>
       </div>
 
       <label>
-        <span class="field-label">Street Address<span class="req">*</span></span>
+        <span class="field-label"><span data-i18n="form.street">Street Address</span><span class="req">*</span></span>
         <input type="text" name="street" required placeholder="123 Main St" autocomplete="address-line1">
       </label>
 
       <div class="form-row-3">
         <label>
-          <span class="field-label">City<span class="req">*</span></span>
+          <span class="field-label"><span data-i18n="form.city">City</span><span class="req">*</span></span>
           <input type="text" name="city" required placeholder="Las Vegas" autocomplete="address-level2">
         </label>
         <label>
-          <span class="field-label">State<span class="req">*</span></span>
-          <input type="text" name="state" class="state-input" required value="NV" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" aria-label="State, 2 letter abbreviation">
+          <span class="field-label"><span data-i18n="form.state">State</span><span class="req">*</span></span>
+          <input type="text" name="state" class="state-input" required value="NV" maxlength="2" pattern="[A-Za-z]{2}" autocomplete="address-level1" aria-label="State, 2 letter abbreviation" data-i18n-attr="aria-label:form.stateAria">
         </label>
         <label>
-          <span class="field-label">ZIP Code<span class="req">*</span></span>
+          <span class="field-label"><span data-i18n="form.zip">ZIP Code</span><span class="req">*</span></span>
           <input type="text" name="zip" required placeholder="89101" maxlength="10" pattern="[0-9]{5}(-[0-9]{4})?" inputmode="numeric" autocomplete="postal-code">
         </label>
       </div>
 
       <div class="form-row">
         <label>
-          <span class="field-label">Pickup Day/Date<span class="req">*</span></span>
+          <span class="field-label"><span data-i18n="form.date">Pickup Day/Date</span><span class="req">*</span></span>
           <input type="date" name="pickup_date" id="pickupDate" required>
         </label>
         <label>
-          <span class="field-label">Preferred Pickup Window<span class="req">*</span></span>
+          <span class="field-label"><span data-i18n="form.window">Preferred Pickup Window</span><span class="req">*</span></span>
           <select name="window" required>
-            <option value="">Select a window</option>
-            <option>AM (8am to 12pm)</option>
-            <option>PM (12pm to 8pm)</option>
+            <option value="" data-i18n="form.windowSelect">Select a window</option>
+            <option value="AM (8am to 12pm)" data-i18n="form.windowAm">AM (8am to 12pm)</option>
+            <option value="PM (12pm to 8pm)" data-i18n="form.windowPm">PM (12pm to 8pm)</option>
           </select>
         </label>
       </div>
 
       <label>
-        <span class="field-label">Number of Bags<span class="req">*</span></span>
+        <span class="field-label"><span data-i18n="form.bags">Number of Bags</span><span class="req">*</span></span>
         <select name="bags" required>
-          <option value="">Select bags</option>
-          <option>2 bags</option>
-          <option>3 bags</option>
-          <option>4 bags</option>
-          <option>5 or more bags</option>
-          <option>Under 2 bags ($10 delivery fee)</option>
+          <option value="" data-i18n="form.bagsSelect">Select bags</option>
+          <option value="2 bags" data-i18n="form.bags2">2 bags</option>
+          <option value="3 bags" data-i18n="form.bags3">3 bags</option>
+          <option value="4 bags" data-i18n="form.bags4">4 bags</option>
+          <option value="5 or more bags" data-i18n="form.bags5">5 or more bags</option>
+          <option value="Under 2 bags ($10 delivery fee)" data-i18n="form.bagsUnder2">Under 2 bags ($10 delivery fee)</option>
         </select>
       </label>
 
       <label>
-        <span class="field-label">Order Details</span>
-        <textarea name="details" rows="4" placeholder="Anything we should know? Delicates, oversized items, recurring schedule, special instructions, etc."></textarea>
+        <span class="field-label" data-i18n="form.details">Order Details</span>
+        <textarea name="details" rows="4" placeholder="Anything we should know? Delicates, oversized items, recurring schedule, special instructions, etc." data-i18n-placeholder="form.detailsPhRecurring"></textarea>
       </label>
 
       <!-- Honeypot for spam, hidden from real users -->
@@ -1448,15 +1515,15 @@
       <!-- Custom email subject Formspree will use -->
       <input type="hidden" name="_subject" value="New Porch Pickup request">
 
-      <button type="submit" class="btn btn-primary btn-lg">Schedule Pickup</button>
+      <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Schedule Pickup</button>
     </form>
 
     <div class="form-success" id="formSuccess" role="status" aria-live="polite">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 20 7"/></svg>
-      <span>Thanks, we got your request. We'll text you shortly to confirm your pickup.</span>
+      <span data-i18n="form.successText">Thanks, we got your request. We'll text you shortly to confirm your pickup.</span>
     </div>
     <div class="form-error" id="formError" role="alert">
-      <span>Something went wrong. Please try again, or text us directly.</span>
+      <span data-i18n="form.errorText">Something went wrong. Please try again, or text us directly.</span>
     </div>
   </div>
 </section>
@@ -1465,11 +1532,11 @@
 <section class="runner-cta" id="runners">
   <div class="container">
     <div class="runner-card reveal">
-      <span class="eyebrow">Become a Runner</span>
-      <h2>Earn money washing laundry from home.</h2>
-      <p>Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid through Stripe.</p>
-      <p>You need a car, car insurance, a washer and dryer, and a phone.</p>
-      <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg">Become a Runner</a>
+      <span class="eyebrow" data-i18n="nav.runner">Become a Runner</span>
+      <h2 data-i18n="runner.title">Earn money washing laundry from home.</h2>
+      <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid through Stripe.</p>
+      <p data-i18n="runner.text2">You need a car, car insurance, a washer and dryer, and a phone.</p>
+      <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg" data-i18n="nav.runner">Become a Runner</a>
     </div>
   </div>
 </section>
@@ -1484,34 +1551,33 @@
         <div class="footer-brand">
           <img class="footer-logo" src="home_laundry_logo.png" alt="Porch Pickup Laundry Co.">
         </div>
-        <p class="footer-tag">Fragrance-free wash and fold for Las Vegas homes and businesses.</p>
+        <p class="footer-tag" data-i18n="footer.tag">Fragrance-free wash and fold for Las Vegas homes and businesses.</p>
       </div>
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h4 data-i18n="footer.explore">Explore</h4>
         <ul>
-          <li><a href="#how">How It Works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#why">Why Us</a></li>
-          <li><a href="#commercial">Commercial</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="https://app.porchpickuplaundry.com/apply">Become a Runner</a></li>
+          <li><a href="#how" data-i18n="nav.how">How It Works</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="#why" data-i18n="nav.why">Why Us</a></li>
+          <li><a href="#commercial" data-i18n="nav.commercial">Commercial</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="https://app.porchpickuplaundry.com/apply" data-i18n="nav.runner">Become a Runner</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4 data-i18n="footer.contact">Contact</h4>
         <ul>
           <li>Las Vegas, NV</li>
           <li><a href="tel:+17025550100">(702) 555-0100</a></li>
-          <li><a href="#schedule">Schedule a Pickup</a></li>
+          <li><a href="#schedule" data-i18n="cta.schedule">Schedule a Pickup</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2025 Porch Pickup Laundry Co. Las Vegas, NV. Established 2024.
-    </div>
+    <div class="footer-bottom" data-i18n="footer.copyright">&copy; 2025 Porch Pickup Laundry Co. Las Vegas, NV. Established 2024.</div>
   </div>
 </footer>
 
+<script src="js/i18n.js"></script>
 <script>
 (function() {
   // Nav shrink on scroll
@@ -1537,6 +1603,9 @@
       menuToggle.setAttribute('aria-expanded', 'false');
     });
   });
+
+  // Text shown by this script comes from js/i18n.js, in the visitor's language.
+  function T(key) { return window.PPL_I18N ? window.PPL_I18N.t(key) : key; }
 
   // FAQ accordion
   var faqButtons = document.querySelectorAll('.faq-q');
@@ -1577,10 +1646,30 @@
     dateField.min = iso;
   }
 
+  // lastError remembers what is shown, so a language switch can show it again in the new language.
+  var lastError = null;
+  var lastErrorText = '';
   function showError(msg) {
     errorEl.querySelector('span').textContent = msg;
     errorEl.classList.add('show');
+    lastError = null;
+    lastErrorText = msg;
   }
+  function showErrorKey(key) {
+    showError(T(key));
+    lastError = key;
+  }
+
+  document.addEventListener('ppl:langchange', function() {
+    // The language switch rewrites the error box's default text; put back the message on show.
+    if (errorEl.classList.contains('show')) {
+      errorEl.querySelector('span').textContent = lastError ? T(lastError) : lastErrorText;
+    }
+    // Open FAQ answers change length with the language: resize the open panel.
+    document.querySelectorAll('.faq-q[aria-expanded="true"]').forEach(function(b) {
+      b.nextElementSibling.style.maxHeight = b.nextElementSibling.scrollHeight + 'px';
+    });
+  });
 
   // Remember the customer's contact details between visits so repeat customers
   // only fill in the per-order fields (date, pickup window, number of bags).
@@ -1638,7 +1727,7 @@
     errorEl.classList.remove('show');
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = false;
-    btn.textContent = 'Schedule Pickup';
+    btn.textContent = T('form.submit');
     // After the auto-reset timer fires, return the visitor to the top of the page.
     if (scrollToTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1648,6 +1737,7 @@
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     errorEl.classList.remove('show');
+    lastError = null;
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -1658,14 +1748,14 @@
     var digits = phoneField.value.replace(/\D/g, '');
     if (digits.length < 10) {
       phoneField.focus();
-      showError('Please enter a valid 10-digit phone number.');
+      showErrorKey('form.errPhone');
       return;
     }
 
     var submitBtn = form.querySelector('button[type="submit"]');
     var originalLabel = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending...';
+    submitBtn.textContent = T('form.sending');
 
     var data = new FormData(form);
 
@@ -1684,18 +1774,19 @@
         resetTimer = setTimeout(function() { resetPickupForm(true); }, 10000);
       } else {
         response.json().then(function(json) {
-          var msg = (json && json.errors && json.errors.length)
-            ? json.errors.map(function(err){ return err.message; }).join(', ')
-            : 'Something went wrong. Please try again.';
-          showError(msg);
+          if (json && json.errors && json.errors.length) {
+            showError(json.errors.map(function(err){ return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message; }).join(', '));
+          } else {
+            showErrorKey('form.errGeneric');
+          }
         }).catch(function() {
-          showError('Something went wrong. Please try again.');
+          showErrorKey('form.errGeneric');
         });
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       }
     }).catch(function() {
-      showError('Network error. Please try again or text us directly.');
+      showErrorKey('form.errNetworkText');
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
     });
