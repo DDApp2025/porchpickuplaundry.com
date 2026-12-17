@@ -37,10 +37,13 @@
       'nav.why': 'Why Us',
       'nav.commercial': 'Commercial',
       'nav.faq': 'FAQ',
-      'nav.runner': 'Become a Runner',
+      'nav.runner': 'Become a Linen Concierge',
       'nav.schedule': 'Schedule Pickup',
 
       'cta.schedule': 'Schedule a Pickup',
+
+      'topbar.lead': 'Earn from home.',
+      'topbar.link': 'Become a Linen Concierge \u2192',
 
       'hero.logoAlt': 'Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch',
       'hero.eyebrow': 'Fragrance-Free Wash & Fold',
@@ -227,10 +230,13 @@
       'nav.why': 'Por qu\u00e9 elegirnos',
       'nav.commercial': 'Negocios',
       'nav.faq': 'Preguntas',
-      'nav.runner': 'Trabaje como Runner',
+      'nav.runner': 'H\u00e1gase Linen Concierge',
       'nav.schedule': 'Programar recogida',
 
       'cta.schedule': 'Programe una recogida',
+
+      'topbar.lead': 'Gane dinero desde su casa.',
+      'topbar.link': 'H\u00e1gase Linen Concierge \u2192',
 
       'hero.logoAlt': 'Logotipo de Porch Pickup Laundry Co.: una puerta azul marino con una canasta de ropa y una planta en el porche',
       'hero.eyebrow': 'Lavado y doblado sin fragancia',
