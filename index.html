@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $35 per bag.">
+<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $34.99 per bag.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -835,6 +835,13 @@
     justify-self: stretch;
     width: 100%;
   }
+  .pickup-form .pay-note {
+    margin: -6px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
   .form-success {
     background: #fff;
     border-radius: 14px;
@@ -1120,7 +1127,7 @@
       <div class="hero-copy reveal">
         <span class="hero-eyebrow" data-i18n="hero.eyebrow">Fragrance-Free Wash &amp; Fold</span>
         <h1 data-i18n="hero.title">Clean clothes, delivered to your door.</h1>
-        <p class="hero-sub" data-i18n="hero.sub">Fragrance-free wash and fold with free pickup and delivery on 2 bags or more. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
+        <p class="hero-sub" data-i18n="hero.sub">Fragrance-free wash and fold with free pickup and delivery. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
         <div class="hero-ctas">
           <a href="#get-started" class="btn btn-primary btn-lg" data-i18n="cta.schedule">Schedule a Pickup</a>
           <a href="#pricing" class="btn btn-outline btn-lg" data-i18n="hero.viewPricing">View Pricing</a>
@@ -1138,7 +1145,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13l3 4v6h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 7v10h2"/></svg>
               <span data-i18n="hero.stat2Num">Free</span>
             </div>
-            <div class="stat-label" data-i18n="hero.stat2Label">Pickup &amp; delivery on 2 bags or more</div>
+            <div class="stat-label" data-i18n="hero.stat2Label">Pickup &amp; delivery on every order</div>
           </div>
           <div class="stat reveal">
             <div class="stat-num">
@@ -1225,13 +1232,13 @@
       <div class="price-card featured reveal">
         <span class="ribbon" data-i18n="pricing.ribbon">Most Popular</span>
         <div class="price-name" data-i18n="pricing.stdName">Standard Wash &amp; Fold</div>
-        <div class="price-amount">$35<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
-        <div class="price-meta" data-i18n="pricing.stdMeta">$70 minimum, 2 bag minimum</div>
+        <div class="price-amount">$34.99<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
+        <div class="price-meta" data-i18n="pricing.stdMeta">$69.98 minimum, 2 bag minimum</div>
         <ul class="price-list">
           <li data-i18n="pricing.std1">Wash, dry, and fold</li>
           <li data-i18n="pricing.std2">Fragrance-free detergent</li>
           <li data-i18n="pricing.std3">No dryer sheets</li>
-          <li data-i18n="pricing.std4">Free pickup and delivery on 2+ bags</li>
+          <li data-i18n="pricing.std4">Free pickup and delivery</li>
           <li data-i18n="pricing.std5">Standard 24hr turnaround</li>
         </ul>
       </div>
@@ -1245,16 +1252,17 @@
           <li data-i18n="pricing.rushBackBy">Back by 8 PM the same day</li>
           <li data-i18n="pricing.rushBookBy">Book by 8 PM the evening before</li>
           <li data-i18n="pricing.rushRunners">Subject to Linen Concierge availability</li>
+          <li data-i18n="pricing.rushMin">2 bag Rush minimum $87.48</li>
         </ul>
       </div>
 
       <div class="price-card reveal">
         <div class="price-name" data-i18n="pricing.delName">Pickup &amp; Delivery</div>
         <div class="price-amount"><span data-i18n="pricing.free">FREE</span><span class="unit"></span></div>
-        <div class="price-meta" data-i18n="pricing.delMeta">On orders of 2 bags or more</div>
+        <div class="price-meta" data-i18n="pricing.delMeta">On every order</div>
         <ul class="price-list">
-          <li data-i18n="pricing.del1">Free on 2 bags or more</li>
-          <li data-i18n="pricing.del2">$10 fee on orders under 2 bags</li>
+          <li data-i18n="pricing.del1">No delivery fee</li>
+          <li data-i18n="pricing.del2">Fewer than 2 bags is billed as the 2 bag minimum</li>
           <li data-i18n="pricing.del3">Morning and evening windows</li>
           <li data-i18n="pricing.del4">Contactless option available</li>
         </ul>
@@ -1262,7 +1270,7 @@
     </div>
 
     <div class="delivery-callout reveal">
-      <strong data-i18n="pricing.callout">2 bags or more = free delivery. Under 2 bags = $10 delivery fee.</strong>
+      <strong data-i18n="pricing.callout">Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $69.98.</strong>
     </div>
 
     <div class="price-secondary">
@@ -1427,7 +1435,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $70 minimum order. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
+            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $69.98 minimum order ($87.48 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
           </div>
         </div>
       </div>
@@ -1438,7 +1446,29 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a2">You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are free on orders of 2 bags or more. On orders under 2 bags, a $10 delivery fee applies. Most orders are delivered back within 24 hours.</p>
+            <p data-i18n="faq.a2">You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are always free. Most orders are delivered back within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span data-i18n="faq.q7">How does payment work?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $69.98 ($87.48 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span data-i18n="faq.q8">What if I need to cancel?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <p data-i18n="faq.a8">Cancel before a Linen Concierge accepts your order and you get a full refund. After a Linen Concierge accepts and before pickup, we refund everything except a $10 late cancel fee. Orders cannot be cancelled after pickup. If we arrive and there are no bags to pick up, we keep the $10 fee and refund the rest.</p>
           </div>
         </div>
       </div>
@@ -1494,11 +1524,13 @@
 <section class="final-cta" id="get-started">
   <div class="container">
     <h2 class="reveal" data-i18n="book.title">Your first pickup starts here.</h2>
-    <p class="reveal" data-i18n="book.subEmail">Tell us a bit about your pickup and we'll email you to confirm.</p>
+    <p class="reveal" data-i18n="book.subEmail">Tell us a bit about your pickup, then pay by card to confirm it. We email you a confirmation and a receipt.</p>
 
     <!--
-      Pickup requests go to the Porch Pickup Laundry app backend, which creates the order,
-      emails the customer a status link, and offers the pickup to local Linen Concierges.
+      Pickup requests go to the Porch Pickup Laundry app backend, which creates the order and
+      answers with a Stripe Checkout link. The script below sends the browser there; the card is
+      charged the 2 bag minimum ($69.98, or $87.48 with Rush) and saved for any extras at pickup.
+      Once paid, the app emails the customer and offers the pickup to local Linen Concierges.
       Fallback: if the app cannot be reached (network error or server error), the script below
       resends the same request to Formspree so no booking is lost.
       Formspree fallback (documented, kept for reference):
@@ -1563,11 +1595,10 @@
         <span class="field-label"><span data-i18n="form.bags">Number of Bags</span><span class="req">*</span></span>
         <select name="bags" required>
           <option value="" data-i18n="form.bagsSelect">Select bags</option>
-          <option value="2 bags" data-i18n="form.bags2">2 bags</option>
+          <option value="2 bags" data-i18n="form.bags2">1 or 2 bags (2 bag minimum)</option>
           <option value="3 bags" data-i18n="form.bags3">3 bags</option>
           <option value="4 bags" data-i18n="form.bags4">4 bags</option>
           <option value="5 or more bags" data-i18n="form.bags5">5 or more bags</option>
-          <option value="Under 2 bags ($10 delivery fee)" data-i18n="form.bagsUnder2">Under 2 bags ($10 delivery fee)</option>
         </select>
       </label>
 
@@ -1594,7 +1625,8 @@
       <!-- Custom email subject Formspree will use -->
       <input type="hidden" name="_subject" value="New Porch Pickup request">
 
-      <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Schedule Pickup</button>
+      <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Continue to payment</button>
+      <p class="pay-note" data-i18n="form.payNote">Your card is charged $69.98 now ($87.48 with Rush). Extra bags or specialty items are charged to the same card at pickup.</p>
     </form>
 
     <div class="form-success" id="formSuccess" role="status" aria-live="polite">
@@ -1978,9 +2010,21 @@
       });
     }
 
+    // The app answers { ok: true, orderId, checkoutUrl, statusUrl }. The booking is confirmed only after
+    // the card is charged, so send the browser to Stripe Checkout. (Without JavaScript the app answers the
+    // plain form POST with a 303 redirect to the same page.)
+    function goToCheckout(url) {
+      if (typeof url !== 'string' || url.indexOf('https://') !== 0) return false;
+      savePickupContact();
+      submitBtn.textContent = T('form.redirecting');
+      window.location.assign(url);
+      return true;
+    }
+
     post(form.action).then(function(response) {
       if (response.ok) {
         response.json().then(function(json) {
+          if (json && goToCheckout(json.checkoutUrl)) return;
           showSuccess(json && json.statusUrl ? json.statusUrl : null);
         }).catch(function() {
           showSuccess(null);
@@ -1993,6 +2037,15 @@
     }).catch(function() {
       useFallback();
     });
+  });
+
+  // Coming back from Stripe Checkout with the browser's Back button can restore this page as it was
+  // (button disabled, "Opening payment..."): make the button usable again.
+  window.addEventListener('pageshow', function(ev) {
+    if (!ev.persisted) return;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = false;
+    btn.textContent = T('form.submit');
   });
 
   // Reset the pickup form when the user returns to it after a confirmation,
