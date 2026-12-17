@@ -818,6 +818,15 @@
     font-size: 14.5px;
     color: var(--muted);
   }
+  .pickup-form .check-option .check-note[hidden] { display: none; }
+  .pickup-form .check-option .check-note + .check-note { margin-top: 4px; }
+  .pickup-form .check-option .rush-alert {
+    color: #991b1b;
+    font-weight: 500;
+  }
+  .pickup-form label.check-option.is-disabled { cursor: not-allowed; background: var(--cream); }
+  .pickup-form label.check-option.is-disabled input[type="checkbox"] { cursor: not-allowed; }
+  .pickup-form label.check-option.is-disabled .check-title { color: var(--muted); }
 
   /* ---------- Become a Runner ---------- */
   .runner-cta { background: var(--cream); padding: 90px 0; }
@@ -1136,12 +1145,12 @@
       <div class="price-card reveal">
         <div class="price-name">Rush Service</div>
         <div class="price-amount">+25%<span class="unit"></span></div>
-        <div class="price-meta">Same day, priority processing</div>
+        <div class="price-meta">Same day</div>
         <ul class="price-list">
-          <li>Same-day completion</li>
-          <li>Front-of-line processing</li>
-          <li>All Standard inclusions</li>
-          <li>Subject to daily availability</li>
+          <li>Morning pickup (8am to 12pm)</li>
+          <li>Back by 8 PM the same day</li>
+          <li>Book by 8 PM the evening before</li>
+          <li>Subject to Runner availability</li>
         </ul>
       </div>
 
@@ -1468,11 +1477,13 @@
         </select>
       </label>
 
-      <label class="check-option">
-        <input type="checkbox" name="rush" value="yes">
+      <label class="check-option" id="rushOption">
+        <input type="checkbox" name="rush" value="yes" id="rushField" aria-describedby="rushInfo rushCutoff rushMorningOnly">
         <span>
           <span class="check-title">Rush service (+25 percent)</span>
-          <span class="check-note">Your order is handled as a priority. Rush adds 25 percent to the order total.</span>
+          <span class="check-note" id="rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Runner availability.</span>
+          <span class="check-note" id="rushCutoff">Rush must be booked by 8 PM the evening before pickup.</span>
+          <span class="check-note rush-alert" id="rushMorningOnly" hidden>Rush is available for morning pickups.</span>
         </span>
       </label>
 
@@ -1621,6 +1632,65 @@
     errorEl.classList.add('show');
   }
 
+  // Rush rules (same as the app, which also refuses these with a "rush" field error):
+  // Rush is morning window only (picked up 8am to 12pm, back by 8 PM the same day), and must be
+  // booked by 8 PM Las Vegas time the evening before the pickup date.
+  var RUSH_TZ = 'America/Los_Angeles';
+  var RUSH_CUTOFF_HOUR = 20;
+  var rushField = form.querySelector('[name="rush"]');
+  var rushOption = document.getElementById('rushOption');
+  var rushMorningOnly = document.getElementById('rushMorningOnly');
+  var rushCutoff = document.getElementById('rushCutoff');
+  var windowField = form.querySelector('[name="window"]');
+
+  function vegasNow() {
+    // Today's date (YYYY-MM-DD) and hour (0 to 23) in Las Vegas, whatever the visitor's own time zone.
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: RUSH_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', hourCycle: 'h23'
+    }).formatToParts(new Date()).forEach(function(p) { parts[p.type] = p.value; });
+    return { date: parts.year + '-' + parts.month + '-' + parts.day, hour: Number(parts.hour) };
+  }
+
+  function addOneDay(ymd) {
+    var d = new Date(ymd + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Returns null when Rush can be chosen, 'morning' when the PM window is picked, or 'cutoff' when the
+  // pickup date is too soon. An empty window or date does not block Rush yet.
+  function rushProblem() {
+    var win = (windowField && windowField.value || '').trim().toLowerCase();
+    if (win.indexOf('pm') === 0) return 'morning';
+    var date = dateField ? dateField.value : '';
+    if (date) {
+      var now = vegasNow();
+      if (date <= now.date) return 'cutoff';
+      if (date === addOneDay(now.date) && now.hour >= RUSH_CUTOFF_HOUR) return 'cutoff';
+    }
+    return null;
+  }
+
+  function updateRush() {
+    if (!rushField) return;
+    var problem = rushProblem();
+    if (problem) rushField.checked = false;
+    rushField.disabled = !!problem;
+    if (rushOption) rushOption.classList.toggle('is-disabled', !!problem);
+    if (rushMorningOnly) rushMorningOnly.hidden = problem !== 'morning';
+    if (rushCutoff) rushCutoff.classList.toggle('rush-alert', problem === 'cutoff');
+  }
+
+  if (windowField) windowField.addEventListener('change', updateRush);
+  if (dateField) {
+    dateField.addEventListener('change', updateRush);
+    dateField.addEventListener('input', updateRush);
+  }
+  // The 8 PM cutoff can pass while the page is open.
+  setInterval(updateRush, 60000);
+  updateRush();
+
   // Remember the customer's contact details between visits so repeat customers
   // only fill in the per-order fields (date, pickup window, number of bags).
   // Contact fields are saved to the browser on submit and prefilled on return.
@@ -1672,8 +1742,8 @@
       if (el) el.value = '';
     });
     // Rush is a per-order choice: clear it too (a checkbox is cleared by unchecking, not by its value).
-    var rushField = form.querySelector('[name="rush"]');
     if (rushField) rushField.checked = false;
+    updateRush();
     loadPickupContact();
     form.style.display = '';
     success.classList.remove('show');
@@ -1701,6 +1771,17 @@
     if (digits.length < 10) {
       phoneField.focus();
       showError('Please enter a valid 10-digit phone number.');
+      return;
+    }
+
+    // Re-check Rush at submit time (the cutoff may have passed since the box was ticked).
+    var rushWanted = rushField && rushField.checked;
+    var rushBlock = rushProblem();
+    if (rushWanted && rushBlock) {
+      updateRush();
+      showError(rushBlock === 'morning'
+        ? 'Rush is available for morning pickups.'
+        : 'Rush must be booked by 8 PM the evening before pickup.');
       return;
     }
 
@@ -1742,8 +1823,10 @@
     function showResponseError(response) {
       response.json().then(function(json) {
         var msg = (json && json.errors && json.errors.length)
-          ? json.errors.map(function(err){ return err.message; }).join(', ')
+          ? json.errors.map(function(err){ return err.message; }).join(' ')
           : 'Something went wrong. Please try again.';
+        // A "rush" field error means the app refused Rush for this pickup: refresh the Rush box too.
+        if (json && json.errors && json.errors.some(function(err) { return err.field === 'rush'; })) updateRush();
         showError(msg);
       }).catch(function() {
         showError('Something went wrong. Please try again.');
