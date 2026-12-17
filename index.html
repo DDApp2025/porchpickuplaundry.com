@@ -875,6 +875,37 @@
     text-align: center;
   }
   .form-error.show { display: block; }
+  .form-error a { color: inherit; text-decoration: underline; word-break: break-all; }
+
+  /* Outside the service area: waitlist box */
+  .area-box {
+    display: none;
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 26px 30px;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    text-align: left;
+    color: var(--navy);
+  }
+  .area-box.show { display: block; }
+  .area-box h3 { margin: 0 0 14px; color: var(--navy-deep); }
+  .area-label { display: block; font-size: 14.5px; font-weight: 500; margin-bottom: 6px; }
+  .area-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .area-row input {
+    flex: 1 1 220px;
+    padding: 12px 14px;
+    font: inherit;
+    border: 1px solid rgba(26,39,68,.25);
+    border-radius: 10px;
+    color: var(--navy);
+  }
+  .area-row input:focus { outline: none; border-color: var(--gold); }
+  .area-row .btn { flex: 0 0 auto; }
+  .area-thanks { margin: 0; font-weight: 500; line-height: 1.5; }
+  .area-box .form-error { margin-top: 14px; }
 
   /* Rush option checkbox (overrides the full-width input styling above) */
   .pickup-form label.check-option {
@@ -1457,7 +1488,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $69.98 ($87.48 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only.</p>
+            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $69.98 ($87.48 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only. If the extra charge at pickup is declined, we try the card again once a day for 3 days, and new bookings are paused until the balance is paid. Outside our service area we do not charge your card; you can join our list to hear when we get there.</p>
           </div>
         </div>
       </div>
@@ -1637,6 +1668,21 @@
     <div class="form-error" id="formError" role="alert">
       <span data-i18n-html="form.errorEmail">Something went wrong. Please try again, or email us at <a href="mailto:info@nraai.com">info@nraai.com</a>.</span>
     </div>
+
+    <!-- Outside the service area: the app does not charge the card and answers { ok: false, outOfArea: true }.
+         The visitor can join the waitlist (POST to the app's /api/waitlist) instead. -->
+    <div class="area-box" id="areaBox" role="status" aria-live="polite">
+      <h3 data-i18n="area.title">We don't serve your area yet</h3>
+      <form class="area-form" id="areaForm" novalidate>
+        <label class="area-label" for="areaEmail" data-i18n="form.email">Email</label>
+        <div class="area-row">
+          <input type="email" id="areaEmail" required autocomplete="email" inputmode="email" placeholder="jane@example.com" data-i18n-placeholder="form.emailPh">
+          <button type="submit" class="btn btn-primary" data-i18n="area.submit">Tell me when you expand</button>
+        </div>
+      </form>
+      <p class="area-thanks" id="areaThanks" data-i18n="area.thanks" hidden>Thank you. We will email you when we serve your area.</p>
+      <div class="form-error" id="areaError" role="alert"><span></span></div>
+    </div>
   </div>
 </section>
 
@@ -1758,11 +1804,52 @@
     dateField.min = iso;
   }
 
+  // The app's origin, taken from the form's own action (https://app.porchpickuplaundry.com).
+  var APP_ORIGIN_FORM = (function() {
+    try { return new URL(form.action, window.location.href).origin; } catch (e) { return ''; }
+  })();
+  var LINK_ORIGINS = ['https://app.porchpickuplaundry.com'];
+  if (APP_ORIGIN_FORM && LINK_ORIGINS.indexOf(APP_ORIGIN_FORM) < 0) LINK_ORIGINS.push(APP_ORIGIN_FORM);
+
+  function isAppLink(url) {
+    for (var i = 0; i < LINK_ORIGINS.length; i++) {
+      var o = LINK_ORIGINS[i];
+      if (o.indexOf('https://') !== 0) continue;
+      if (url === o || url.indexOf(o + '/') === 0 || url.indexOf(o + '?') === 0) return true;
+    }
+    return false;
+  }
+
+  // Puts a message in an element as text. A URL inside it becomes a link only when it points at the app
+  // (for example the Pay link for an unpaid balance); any other URL stays plain text.
+  function renderMessage(el, msg) {
+    el.textContent = '';
+    var text = String(msg == null ? '' : msg);
+    var re = /https:\/\/[^\s<>"']+/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      var url = m[0].replace(/[.,;:!?)\]]+$/, '');
+      var end = m.index + url.length;
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (isAppLink(url)) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.textContent = url;
+        el.appendChild(a);
+      } else {
+        el.appendChild(document.createTextNode(url));
+      }
+      last = end;
+      re.lastIndex = end;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   // lastError remembers what is shown, so a language switch can show it again in the new language.
   var lastError = null;
   var lastErrorText = '';
   function showError(msg) {
-    errorEl.querySelector('span').textContent = msg;
+    renderMessage(errorEl.querySelector('span'), msg);
     errorEl.classList.add('show');
     lastError = null;
     lastErrorText = msg;
@@ -1772,10 +1859,98 @@
     lastError = key;
   }
 
+  // Outside the service area: the waitlist box.
+  var areaBox = document.getElementById('areaBox');
+  var areaForm = document.getElementById('areaForm');
+  var areaEmail = document.getElementById('areaEmail');
+  var areaThanks = document.getElementById('areaThanks');
+  var areaError = document.getElementById('areaError');
+  var areaZip = '';
+  var areaLastError = null;
+  var areaLastErrorText = '';
+
+  function showAreaError(msg, key) {
+    renderMessage(areaError.querySelector('span'), msg);
+    areaError.classList.add('show');
+    areaLastError = key || null;
+    areaLastErrorText = msg;
+  }
+
+  function hideArea() {
+    areaBox.classList.remove('show');
+    areaError.classList.remove('show');
+  }
+
+  function showOutOfArea(json) {
+    var zipField = form.querySelector('[name="zip"]');
+    var emailField = form.querySelector('[name="email"]');
+    areaZip = (json && json.zip != null && String(json.zip)) || (zipField ? zipField.value : '');
+    areaEmail.value = emailField ? emailField.value : '';
+    areaForm.hidden = false;
+    areaThanks.hidden = true;
+    areaError.classList.remove('show');
+    var btn = areaForm.querySelector('button[type="submit"]');
+    btn.disabled = false;
+    btn.textContent = T('area.submit');
+    areaBox.classList.add('show');
+    areaBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  areaForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    areaError.classList.remove('show');
+    var email = areaEmail.value.trim();
+    if (!email || !areaEmail.checkValidity()) {
+      areaEmail.focus();
+      showAreaError(T('area.errEmail'), 'area.errEmail');
+      return;
+    }
+    var btn = areaForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = T('form.sending');
+    function restore() {
+      btn.disabled = false;
+      btn.textContent = T('area.submit');
+    }
+    var body = new FormData();
+    body.append('email', email);
+    body.append('zip', areaZip);
+    body.append('language', window.PPL_I18N ? window.PPL_I18N.lang() : 'en');
+    fetch(APP_ORIGIN_FORM + '/api/waitlist', {
+      method: 'POST',
+      body: body,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      return response.json().catch(function() { return null; }).then(function(json) {
+        if (response.ok && !(json && json.ok === false)) {
+          areaForm.hidden = true;
+          areaThanks.hidden = false;
+          return;
+        }
+        restore();
+        if (json && json.errors && json.errors.length) {
+          showAreaError(json.errors.map(function(err) {
+            return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message;
+          }).join(' '));
+        } else if (json && typeof json.message === 'string' && json.message) {
+          showAreaError(json.message);
+        } else {
+          showAreaError(T('form.errGeneric'), 'form.errGeneric');
+        }
+      });
+    }).catch(function() {
+      restore();
+      showAreaError(T('form.errNetworkEmail'), 'form.errNetworkEmail');
+    });
+  });
+
   document.addEventListener('ppl:langchange', function() {
     // The language switch rewrites the error box's default text; put back the message on show.
     if (errorEl.classList.contains('show')) {
-      errorEl.querySelector('span').textContent = lastError ? T(lastError) : lastErrorText;
+      renderMessage(errorEl.querySelector('span'), lastError ? T(lastError) : lastErrorText);
+    }
+    if (areaError.classList.contains('show')) {
+      renderMessage(areaError.querySelector('span'), areaLastError ? T(areaLastError) : areaLastErrorText);
     }
     // Open FAQ answers change length with the language: resize the open panel.
     document.querySelectorAll('.faq-q[aria-expanded="true"]').forEach(function(b) {
@@ -1899,6 +2074,7 @@
     form.style.display = '';
     success.classList.remove('show');
     errorEl.classList.remove('show');
+    hideArea();
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = false;
     btn.textContent = T('form.submit');
@@ -1912,6 +2088,7 @@
     e.preventDefault();
     errorEl.classList.remove('show');
     lastError = null;
+    hideArea();
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -1970,21 +2147,35 @@
       resetTimer = setTimeout(function() { resetPickupForm(true); }, statusUrl ? 30000 : 10000);
     }
 
-    function showResponseError(response) {
-      response.json().then(function(json) {
-        // A "rush" field error means the app refused Rush for this pickup: refresh the Rush box too.
-        if (json && json.errors && json.errors.some(function(err) { return err.field === 'rush'; })) updateRush();
-        if (json && json.errors && json.errors.length) {
-          // Messages the site knows in English are shown in the visitor's language.
-          showError(json.errors.map(function(err){ return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message; }).join(' '));
-        } else {
-          showErrorKey('form.errGeneric');
-        }
-      }).catch(function() {
-        showErrorKey('form.errGeneric');
-      });
+    // A refusal from the app (any status). Outside the service area the card is not charged and the
+    // waitlist box is shown instead of an error. Other refusals, such as an unpaid balance from an earlier
+    // order (its message carries the Pay link, already in the visitor's language), go to the error box.
+    function showAnswerError(json) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
+      if (json && json.outOfArea === true) {
+        showOutOfArea(json);
+        return;
+      }
+      // A "rush" field error means the app refused Rush for this pickup: refresh the Rush box too.
+      if (json && json.errors && json.errors.some(function(err) { return err && err.field === 'rush'; })) updateRush();
+      if (json && json.errors && json.errors.length) {
+        // Messages the site knows in English are shown in the visitor's language.
+        showError(json.errors.map(function(err){
+          var msg = err && err.message != null ? String(err.message) : '';
+          return window.PPL_I18N ? window.PPL_I18N.fromEnglish(msg) : msg;
+        }).join(' '));
+      } else if (json && typeof json.message === 'string' && json.message) {
+        showError(json.message);
+      } else {
+        showErrorKey('form.errGeneric');
+      }
+    }
+
+    function showResponseError(response) {
+      response.json().then(showAnswerError).catch(function() {
+        showAnswerError(null);
+      });
     }
 
     // If the app backend cannot be reached or has a server error, send the same request to Formspree
@@ -2024,6 +2215,11 @@
     post(form.action).then(function(response) {
       if (response.ok) {
         response.json().then(function(json) {
+          // Out of area (or another refusal) can come with status 200.
+          if (json && (json.ok === false || json.outOfArea === true)) {
+            showAnswerError(json);
+            return;
+          }
           if (json && goToCheckout(json.checkoutUrl)) return;
           showSuccess(json && json.statusUrl ? json.statusUrl : null);
         }).catch(function() {
