@@ -32,3 +32,37 @@ All changes are on branch `app-backend-form` only. Nothing was merged to `main`,
 - No em-dashes or en-dashes in index.html, README.md or this file.
 - Tag balance of index.html checked with a parser: no unclosed or mismatched tags.
 - The app's end-to-end tests use `#pickupForm`, the field names, the "Schedule Pickup" button, `#formSuccess` and `#checkStatusLink`; none of these changed.
+
+## 2026-12-17 | main and app-backend-form | Fixed specialty prices, Rush same day, English and Spanish
+
+RUNLOG.md exists only on this branch, so the work done on `main` is logged here too.
+
+### Item 15: specialty prices are fixed (main, then merged here)
+- Specialty Items card: "Comforters $30 each", "Dog beds $20 each", "Large blankets $15 each", and the note "Fixed price per item." (the old note said priced by size and material, which no longer holds).
+- FAQ answer: "Comforters are $30 each, dog beds $20 each, and large blankets $15 each."
+- The Commercial card's "From $12-$20 per bed set" is a business quote, not a specialty item, so it was left as is.
+- Commit 0d84051 on `main`, live on https://porchpickuplaundry.com (checked with curl).
+- The merge of main into this branch for it (0445181) went out with git's default merge message, without the Co-Authored-By line. It is pushed and was not rewritten (no force push).
+
+### Item 14: Rush means same day (this branch only)
+- Rush card: "+25%" and "Same day" kept. List: Morning pickup (8am to 12pm); Back by 8 PM the same day; Book by 8 PM the evening before; Subject to Runner availability. Removed "Same-day completion", "Front-of-line processing" and "All Standard inclusions" so the card says only what the rules promise.
+- Booking cutoff: the one the app enforces (src/lib/rush.ts in the app): Rush must be booked by 8 PM Las Vegas time (America/Los_Angeles) the evening before the pickup date. So no Rush for a pickup today, or for tomorrow once it is 8 PM or later in Las Vegas. The form computes Las Vegas time with Intl, whatever the visitor's own time zone, and re-checks every minute and at submit.
+- Rush checkbox: disabled and unchecked when the PM window is picked, with the note "Rush is available for morning pickups."; disabled and unchecked when the date is too soon, with the always-visible line "Rush must be booked by 8 PM the evening before pickup." turned red. An empty window or date does not block Rush.
+- Server errors: the app answers 422 with `errors: [{ field, message }]`. The form already showed every error message in the red error box; a "rush" field error now also refreshes the Rush box. Messages are joined with a space instead of ", ".
+
+### Item 13: English and Spanish (main and this branch)
+- `js/i18n.js` holds all visible text: one dictionary per language (`en`, `es`), keyed by string id. index.html keeps the English text (works without JavaScript and for search engines) and marks it with `data-i18n`, `data-i18n-html` (only text with a mailto link), `data-i18n-placeholder`, `data-i18n-attr` (alt, aria-label, meta description). The dictionaries hold keys for both versions of the page (main's text and email wording); each page uses the ones it needs. Another language is one more dictionary; the switch adds a button for it by itself.
+- Switch: "English | Español" buttons in the top bar, outside the collapsible menu, so it shows on phones with the menu closed; 44px tap targets; active language filled navy. Spanish nav labels are longer, so the menu button now shows below 1100px (was 900px) and the links are a little tighter between 1100px and 1280px.
+- Choice saved in localStorage `pplc_lang`. First visit: Spanish when the browser's first language starts with "es", else English; nothing is saved until the visitor clicks. `<html lang>` follows.
+- Links to https://app.porchpickuplaundry.com get `?lang=es` or `?lang=en`; on this branch the status link after booking does too, and the form sends a hidden field `language` (`en` or `es`). Main's Formspree form does not get the field.
+- Option values are now explicit (`AM (8am to 12pm)`, `PM (12pm to 8pm)`, `2 bags` ... `Under 2 bags ($10 delivery fee)`), so the values posted are the same in both languages while the visible text is translated.
+- Error and status messages from the page script come from the dictionaries. A server message that matches an English dictionary string (for example the two Rush lines) is shown in the visitor's language; other server messages are shown as sent.
+- Spanish: Las Vegas usage, "usted", brand name and "Runner"/"Runners" kept in English. Rush is "servicio urgente" in Spanish text. Example placeholders that are addresses or numbers (123 Main St, Las Vegas, 89101) are not translated. A native Spanish speaker should read the Spanish before launch.
+- Browser built-in validation bubbles (required field) come from the browser in the browser's language; the site cannot change them.
+- `scripts/check-i18n.mjs` (run `node scripts/check-i18n.mjs`): every key used in index.html exists in every dictionary, dictionaries have the same keys, no empty or placeholder values (TODO, FIXME and so on, case sensitive because "todo" is Spanish), the English dictionary matches the English in the page, no em dashes. Passes on both branches.
+- Main got the i18n as its own commit (8ef0234) with only i18n changes; main was then merged into this branch and the conflict resolved by keeping this branch's content and adding the same markup.
+
+### Checks run
+- Playwright (Chromium, from the app repo's node_modules) against a local static server, on both branches: switch visible and 44px on a 390px phone with the menu closed; clicking Español sets lang, title, meta description, h1, app links `?lang=es`, localStorage; choice remembered after reload; an es-MX browser starts in Spanish; no visible text node outside a translated element; no raw keys shown; switching back to English gives exactly the original page text; option values unchanged; nav on one row at 1101, 1180, 1281, 1440px; form posts the same values (main to Formspree without `language`; branch to the app with `language=es`, `rush=yes`); Spanish phone error, and the error re-shown in English after switching.
+- Rush rules (branch) with a fixed clock: AM tomorrow at 10 AM allowed; PM disables and shows the note; today disabled; tomorrow at 8:30 PM disabled, the day after allowed; a server "rush" error is shown (in Spanish when Spanish is selected).
+- Main before and after the i18n commit, JavaScript on and off: same English text; the only addition is the switch.
