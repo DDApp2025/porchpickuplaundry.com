@@ -203,7 +203,7 @@
       'form.errNetworkEmail': 'Network error. Please try again or email us at info@nraai.com.',
 
       'runner.title': 'Earn money washing laundry from home.',
-      'runner.text1': 'Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid through Stripe.',
+      'runner.text1': 'Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid straight to your bank account.',
       'runner.text2': 'You need a car, car insurance, a washer and dryer, and a phone.',
 
       'footer.tag': 'Fragrance-free wash and fold for Las Vegas homes and businesses.',
@@ -391,7 +391,7 @@
       'form.errNetworkEmail': 'Error de conexi\u00f3n. Int\u00e9ntelo de nuevo o escr\u00edbanos a info@nraai.com.',
 
       'runner.title': 'Gane dinero lavando ropa desde su casa.',
-      'runner.text1': 'Recoja ropa cerca de usted, l\u00e1vela y d\u00f3blela con su propia lavadora y secadora, y ll\u00e9vela de regreso. Usted se queda con el 86 por ciento de cada pedido, pagado a trav\u00e9s de Stripe.',
+      'runner.text1': 'Recoja ropa cerca de usted, l\u00e1vela y d\u00f3blela con su propia lavadora y secadora, y ll\u00e9vela de regreso. Usted se queda con el 86 por ciento de cada pedido, pagado directo a su cuenta bancaria.',
       'runner.text2': 'Necesita carro, seguro de auto, lavadora y secadora, y un tel\u00e9fono.',
 
       'footer.tag': 'Lavado y doblado sin fragancia para hogares y negocios de Las Vegas.',
