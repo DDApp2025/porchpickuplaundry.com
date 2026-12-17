@@ -1244,7 +1244,7 @@
           <li data-i18n="pricing.rushMorning">Morning pickup (8am to 12pm)</li>
           <li data-i18n="pricing.rushBackBy">Back by 8 PM the same day</li>
           <li data-i18n="pricing.rushBookBy">Book by 8 PM the evening before</li>
-          <li data-i18n="pricing.rushRunners">Subject to Runner availability</li>
+          <li data-i18n="pricing.rushRunners">Subject to Linen Concierge availability</li>
         </ul>
       </div>
 
@@ -1498,7 +1498,7 @@
 
     <!--
       Pickup requests go to the Porch Pickup Laundry app backend, which creates the order,
-      emails the customer a status link, and offers the pickup to local Runners.
+      emails the customer a status link, and offers the pickup to local Linen Concierges.
       Fallback: if the app cannot be reached (network error or server error), the script below
       resends the same request to Formspree so no booking is lost.
       Formspree fallback (documented, kept for reference):
@@ -1575,7 +1575,7 @@
         <input type="checkbox" name="rush" value="yes" id="rushField" aria-describedby="rushInfo rushCutoff rushMorningOnly">
         <span>
           <span class="check-title" data-i18n="form.rushTitle">Rush service (+25 percent)</span>
-          <span class="check-note" id="rushInfo" data-i18n="form.rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Runner availability.</span>
+          <span class="check-note" id="rushInfo" data-i18n="form.rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Linen Concierge availability.</span>
           <span class="check-note" id="rushCutoff" data-i18n="form.rushCutoff">Rush must be booked by 8 PM the evening before pickup.</span>
           <span class="check-note rush-alert" id="rushMorningOnly" data-i18n="form.rushMorningOnly" hidden>Rush is available for morning pickups.</span>
         </span>
