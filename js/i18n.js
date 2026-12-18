@@ -44,6 +44,7 @@
 
       'topbar.lead': 'Earn from home.',
       'topbar.link': 'Become a Linen Concierge \u2192',
+      'topbar.myOrder': 'My order',
 
       'hero.logoAlt': 'Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch',
       'hero.eyebrow': 'Fragrance-Free Wash & Fold',
@@ -248,6 +249,7 @@
 
       'topbar.lead': 'Gane dinero desde su casa.',
       'topbar.link': 'H\u00e1gase Linen Concierge \u2192',
+      'topbar.myOrder': 'Mi pedido',
 
       'hero.logoAlt': 'Logotipo de Porch Pickup Laundry Co.: una puerta azul marino con una canasta de ropa y una planta en el porche',
       'hero.eyebrow': 'Lavado y doblado sin fragancia',

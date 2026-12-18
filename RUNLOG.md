@@ -104,3 +104,9 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 
 - **Linen Concierge section:** a new line, "**Keep 100% of your tips.** Every dollar a customer tips goes straight to your bank account." (Spanish: "**Quédese con el 100% de sus propinas.** Cada dólar de propina que deja un cliente va directo a su cuenta bancaria."). The new key is `runner.tips` (`data-i18n-html`).
 - **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes.
+
+## 2026-12-18: "My order" link at the top
+
+- **Request:** Robert asked for a "My order" link at the top of the site, where customers sign in by email and see their orders.
+- **What changed:** "My order" (Spanish "Mi pedido") now sits at the right of the navy top bar, visible on every screen size including phones (the nav links are in the menu on phones). It opens https://app.porchpickuplaundry.com/my-orders, and the existing app-link handling adds `?lang=` for the current language.
+- **Checks:** `node scripts/check-i18n.mjs` passes.

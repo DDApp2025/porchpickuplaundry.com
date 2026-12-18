@@ -165,6 +165,23 @@
     white-space: nowrap;
   }
   .topbar a:hover { color: var(--gold-light); }
+  /* "My order" (customers: sign in to see their orders) sits at the right of the bar, on every screen size. */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+  .topbar-main { flex: 1 1 auto; text-align: center; }
+  .topbar a.topbar-myorder {
+    flex: 0 0 auto;
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    padding: 3px 12px;
+    text-decoration: none;
+  }
+  .topbar a.topbar-myorder:hover { color: var(--gold-light); border-color: var(--gold-light); }
   /* The bar adds about 36px to the fixed header: keep jumps to a section from landing under it. */
   main section[id] { scroll-margin-top: 40px; }
   .nav-brand {
@@ -1114,8 +1131,11 @@
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
   <div class="topbar">
-    <span data-i18n="topbar.lead">Earn from home.</span>
-    <a href="https://app.porchpickuplaundry.com/apply" data-i18n="topbar.link">Become a Linen Concierge →</a>
+    <span class="topbar-main">
+      <span data-i18n="topbar.lead">Earn from home.</span>
+      <a href="https://app.porchpickuplaundry.com/apply" data-i18n="topbar.link">Become a Linen Concierge →</a>
+    </span>
+    <a href="https://app.porchpickuplaundry.com/my-orders" class="topbar-myorder" data-i18n="topbar.myOrder">My order</a>
   </div>
   <div class="nav-inner">
     <a href="#top" class="nav-brand" aria-label="Porch Pickup Laundry Co. home" data-i18n-attr="aria-label:nav.homeAria">
