@@ -217,6 +217,7 @@
 
       'runner.title': 'Earn money washing laundry from home.',
       'runner.text1': 'Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 90 percent of each order, paid straight to your bank account.',
+      'runner.tips': '<strong>Keep 100% of your tips.</strong> Every dollar a customer tips goes straight to your bank account.',
       'runner.text2': 'You need a car, car insurance, a washer and dryer, and a phone.',
 
       'footer.tag': 'Fragrance-free wash and fold for Las Vegas homes and businesses.',
@@ -418,6 +419,7 @@
 
       'runner.title': 'Gane dinero lavando ropa desde su casa.',
       'runner.text1': 'Un Linen Concierge es la persona que recoge, lava, dobla y le devuelve la ropa a nuestros clientes. Usted recoge ropa cerca de su casa, la lava y la dobla con su propia lavadora y secadora, y la lleva de regreso. Usted se queda con el 90 por ciento de cada pedido, pagado directo a su cuenta bancaria.',
+      'runner.tips': '<strong>Qu\u00e9dese con el 100% de sus propinas.</strong> Cada d\u00f3lar de propina que deja un cliente va directo a su cuenta bancaria.',
       'runner.text2': 'Necesita carro, seguro de auto, lavadora y secadora, y un tel\u00e9fono.',
 
       'footer.tag': 'Lavado y doblado sin fragancia para hogares y negocios de Las Vegas.',

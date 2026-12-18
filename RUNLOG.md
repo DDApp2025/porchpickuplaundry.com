@@ -99,3 +99,8 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 - **Rush:** now double the regular price. The Rush card shows $35.98 / bag, the minimum is $71.96, and the form wording changed from "+25 percent" to double price, in English and Spanish.
 - **Linen Concierge section:** "You keep 90 percent of each order".
 - **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes.
+
+## 2026-12-17: Tips (app LAUNCH_PLAN.md section 12), branch app-backend-form
+
+- **Linen Concierge section:** a new line, "**Keep 100% of your tips.** Every dollar a customer tips goes straight to your bank account." (Spanish: "**Quédese con el 100% de sus propinas.** Cada dólar de propina que deja un cliente va directo a su cuenta bancaria."). The new key is `runner.tips` (`data-i18n-html`).
+- **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes.
