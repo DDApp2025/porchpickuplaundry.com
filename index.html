@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $34.99 per bag.">
+<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $17.99 per bag.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1263,8 +1263,8 @@
       <div class="price-card featured reveal">
         <span class="ribbon" data-i18n="pricing.ribbon">Most Popular</span>
         <div class="price-name" data-i18n="pricing.stdName">Standard Wash &amp; Fold</div>
-        <div class="price-amount">$34.99<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
-        <div class="price-meta" data-i18n="pricing.stdMeta">$69.98 minimum, 2 bag minimum</div>
+        <div class="price-amount">$17.99<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
+        <div class="price-meta" data-i18n="pricing.stdMeta">$35.98 minimum, 2 bag minimum</div>
         <ul class="price-list">
           <li data-i18n="pricing.std1">Wash, dry, and fold</li>
           <li data-i18n="pricing.std2">Fragrance-free detergent</li>
@@ -1276,14 +1276,14 @@
 
       <div class="price-card reveal">
         <div class="price-name" data-i18n="pricing.rushName">Rush Service</div>
-        <div class="price-amount">+25%<span class="unit"></span></div>
+        <div class="price-amount">$35.98<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
         <div class="price-meta" data-i18n="pricing.rushMetaSameDay">Same day</div>
         <ul class="price-list">
           <li data-i18n="pricing.rushMorning">Morning pickup (8am to 12pm)</li>
           <li data-i18n="pricing.rushBackBy">Back by 8 PM the same day</li>
           <li data-i18n="pricing.rushBookBy">Book by 8 PM the evening before</li>
           <li data-i18n="pricing.rushRunners">Subject to Linen Concierge availability</li>
-          <li data-i18n="pricing.rushMin">2 bag Rush minimum $87.48</li>
+          <li data-i18n="pricing.rushMin">2 bag Rush minimum $71.96</li>
         </ul>
       </div>
 
@@ -1301,7 +1301,7 @@
     </div>
 
     <div class="delivery-callout reveal">
-      <strong data-i18n="pricing.callout">Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $69.98.</strong>
+      <strong data-i18n="pricing.callout">Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $35.98.</strong>
     </div>
 
     <div class="price-secondary">
@@ -1466,7 +1466,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $69.98 minimum order ($87.48 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
+            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
           </div>
         </div>
       </div>
@@ -1488,7 +1488,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $69.98 ($87.48 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only. If the extra charge at pickup is declined, we try the card again once a day for 3 days, and new bookings are paused until the balance is paid. Outside our service area we do not charge your card; you can join our list to hear when we get there.</p>
+            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $35.98 ($71.96 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only. If the extra charge at pickup is declined, we try the card again once a day for 3 days, and new bookings are paused until the balance is paid. Outside our service area we do not charge your card; you can join our list to hear when we get there.</p>
           </div>
         </div>
       </div>
@@ -1560,7 +1560,7 @@
     <!--
       Pickup requests go to the Porch Pickup Laundry app backend, which creates the order and
       answers with a Stripe Checkout link. The script below sends the browser there; the card is
-      charged the 2 bag minimum ($69.98, or $87.48 with Rush) and saved for any extras at pickup.
+      charged the 2 bag minimum ($35.98, or $71.96 with Rush) and saved for any extras at pickup.
       Once paid, the app emails the customer and offers the pickup to local Linen Concierges.
       Fallback: if the app cannot be reached (network error or server error), the script below
       resends the same request to Formspree so no booking is lost.
@@ -1636,8 +1636,8 @@
       <label class="check-option" id="rushOption">
         <input type="checkbox" name="rush" value="yes" id="rushField" aria-describedby="rushInfo rushCutoff rushMorningOnly">
         <span>
-          <span class="check-title" data-i18n="form.rushTitle">Rush service (+25 percent)</span>
-          <span class="check-note" id="rushInfo" data-i18n="form.rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush adds 25 percent to the order total, subject to Linen Concierge availability.</span>
+          <span class="check-title" data-i18n="form.rushTitle">Rush service (double price)</span>
+          <span class="check-note" id="rushInfo" data-i18n="form.rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush doubles the order total, subject to Linen Concierge availability.</span>
           <span class="check-note" id="rushCutoff" data-i18n="form.rushCutoff">Rush must be booked by 8 PM the evening before pickup.</span>
           <span class="check-note rush-alert" id="rushMorningOnly" data-i18n="form.rushMorningOnly" hidden>Rush is available for morning pickups.</span>
         </span>
@@ -1657,7 +1657,7 @@
       <input type="hidden" name="_subject" value="New Porch Pickup request">
 
       <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Continue to payment</button>
-      <p class="pay-note" data-i18n="form.payNote">Your card is charged $69.98 now ($87.48 with Rush). Extra bags or specialty items are charged to the same card at pickup.</p>
+      <p class="pay-note" data-i18n="form.payNote">Your card is charged $35.98 now ($71.96 with Rush). Extra bags or specialty items are charged to the same card at pickup.</p>
     </form>
 
     <div class="form-success" id="formSuccess" role="status" aria-live="polite">
@@ -1692,7 +1692,7 @@
     <div class="runner-card reveal">
       <span class="eyebrow" data-i18n="nav.runner">Become a Linen Concierge</span>
       <h2 data-i18n="runner.title">Earn money washing laundry from home.</h2>
-      <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid straight to your bank account.</p>
+      <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 90 percent of each order, paid straight to your bank account.</p>
       <p data-i18n="runner.text2">You need a car, car insurance, a washer and dryer, and a phone.</p>
       <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg" data-i18n="nav.runner">Become a Linen Concierge</a>
     </div>

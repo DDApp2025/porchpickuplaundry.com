@@ -92,3 +92,10 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 - Any `ok: false` answer with status 200 is now treated as a refusal, not a success.
 - FAQ "How does payment work?": a declined extra charge is retried once a day for 3 days and new bookings are paused until the balance is paid; outside the service area the card is not charged and the visitor can join the list.
 - Checks: `node scripts/check-i18n.mjs` passes. Playwright (Chromium) against the file with mocked app answers: out of area shows the box with the email prefilled and posts email, zip and language; the thank-you shows and the box switches to Spanish; the unpaid balance message links only the app URL, also after a language switch; a normal answer goes to `checkoutUrl`.
+
+## 2026-12-17: New pricing (app LAUNCH_PLAN.md section 11), branch app-backend-form
+
+- **Prices:** $17.99 per bag, with a $35.98 two-bag minimum. They are updated on the pricing cards, the page description, the FAQ, the booking form's payment note and the hosted booking note.
+- **Rush:** now double the regular price. The Rush card shows $35.98 / bag, the minimum is $71.96, and the form wording changed from "+25 percent" to double price, in English and Spanish.
+- **Linen Concierge section:** "You keep 90 percent of each order".
+- **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes.
