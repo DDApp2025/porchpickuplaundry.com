@@ -110,3 +110,13 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 - **Request:** Robert asked for a "My order" link at the top of the site, where customers sign in by email and see their orders.
 - **What changed:** "My order" (Spanish "Mi pedido") now sits at the right of the navy top bar, visible on every screen size including phones (the nav links are in the menu on phones). It opens https://app.porchpickuplaundry.com/my-orders, and the existing app-link handling adds `?lang=` for the current language.
 - **Checks:** `node scripts/check-i18n.mjs` passes.
+
+## 2026-12-19: Waitlist until enough Linen Concierges are ready (Robert's launch rules 1 and 6)
+
+- **Waitlist instead of payment:** on load the script asks the app `GET /api/booking-status`. When it answers `{ open: false }` (fewer Linen Concierges ready than the admin's setting), the pickup form and its "pay by card" line are hidden and a waitlist box shows Robert's text: "We're launching in your area soon. Porch Pickup Laundry isn't picking up at your address just yet. Leave your name, email and ZIP code and we'll email you the day we open near you. No payment is taken today." It takes name, email and ZIP and posts them to the app's `/api/waitlist` with `source=not_open`. After sending: "You're on the list. We'll email you as soon as pickups start in your area. Thank you for your interest in Porch Pickup Laundry." Spanish for both (keys `launch.*` in js/i18n.js).
+- **If booking closes while the page is open:** the app answers a booking with `{ notOpen: true }` and charges nothing; the page then shows the same waitlist box, prefilled with the name, email and ZIP already typed.
+- **If the status check cannot reach the app,** the form stays as it is; the app checks again on submit and never charges while booking is not open.
+- **Out of area box:** now asks for name, email and ZIP (prefilled), posts `source=out_of_area`, and shows the same thank-you as above (`area.thanks` changed to Robert's text).
+- **Formspree backup kept:** used only when the booking post cannot reach the app or the app answers with a server error, as before.
+- **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes. The app's browser tests load this index.html (app repo, e2e/s21-launch-waitlist.spec.ts): closed shows the waitlist and stores the sign-up, the Spanish thank-you, a booking answered "not open" turns into the waitlist with nothing charged, out of area takes name, email and ZIP, and Formspree is used only when the app cannot be reached.
+- **Deploy order:** this works only once the app with `/api/booking-status` is live; until then the status check fails quietly and the page books as before.

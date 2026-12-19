@@ -922,6 +922,8 @@
   .area-row input:focus { outline: none; border-color: var(--gold); }
   .area-row .btn { flex: 0 0 auto; }
   .area-thanks { margin: 0; font-weight: 500; line-height: 1.5; }
+  .area-form .area-row + .area-label { margin-top: 12px; }
+  .launch-body { margin: 0 0 16px; line-height: 1.55; }
   .area-box .form-error { margin-top: 14px; }
 
   /* Rush option checkbox (overrides the full-width input styling above) */
@@ -1575,7 +1577,7 @@
 <section class="final-cta" id="get-started">
   <div class="container">
     <h2 class="reveal" data-i18n="book.title">Your first pickup starts here.</h2>
-    <p class="reveal" data-i18n="book.subEmail">Tell us a bit about your pickup, then pay by card to confirm it. We email you a confirmation and a receipt.</p>
+    <p class="reveal" id="bookSub" data-i18n="book.subEmail">Tell us a bit about your pickup, then pay by card to confirm it. We email you a confirmation and a receipt.</p>
 
     <!--
       Pickup requests go to the Porch Pickup Laundry app backend, which creates the order and
@@ -1694,14 +1696,40 @@
     <div class="area-box" id="areaBox" role="status" aria-live="polite">
       <h3 data-i18n="area.title">We don't serve your area yet</h3>
       <form class="area-form" id="areaForm" novalidate>
+        <label class="area-label" for="areaName" data-i18n="form.name">Name</label>
+        <div class="area-row"><input type="text" id="areaName" autocomplete="name" maxlength="120" placeholder="Jane Doe" data-i18n-placeholder="form.namePh"></div>
         <label class="area-label" for="areaEmail" data-i18n="form.email">Email</label>
+        <div class="area-row"><input type="email" id="areaEmail" required autocomplete="email" inputmode="email" placeholder="jane@example.com" data-i18n-placeholder="form.emailPh"></div>
+        <label class="area-label" for="areaZip" data-i18n="form.zip">ZIP Code</label>
         <div class="area-row">
-          <input type="email" id="areaEmail" required autocomplete="email" inputmode="email" placeholder="jane@example.com" data-i18n-placeholder="form.emailPh">
+          <input type="text" id="areaZip" required maxlength="10" inputmode="numeric" autocomplete="postal-code" placeholder="89101">
           <button type="submit" class="btn btn-primary" data-i18n="area.submit">Tell me when you expand</button>
         </div>
       </form>
-      <p class="area-thanks" id="areaThanks" data-i18n="area.thanks" hidden>Thank you. We will email you when we serve your area.</p>
+      <p class="area-thanks" id="areaThanks" data-i18n="area.thanks" hidden>You're on the list. We'll email you as soon as pickups start in your area. Thank you for your interest in Porch Pickup Laundry.</p>
       <div class="form-error" id="areaError" role="alert"><span></span></div>
+    </div>
+
+    <!-- Booking not open yet (fewer Linen Concierges ready than needed): no payment is taken. On load the script asks
+         the app (GET /api/booking-status); when it answers { open: false } this waitlist box replaces the pickup form.
+         The app also answers a booking with { notOpen: true } and charges nothing. Sign-ups go to the app's
+         /api/waitlist with source "not_open". -->
+    <div class="area-box" id="launchBox" role="status" aria-live="polite">
+      <h3 data-i18n="launch.title">We're launching in your area soon.</h3>
+      <p class="launch-body" data-i18n="launch.body">Porch Pickup Laundry isn't picking up at your address just yet. Leave your name, email and ZIP code and we'll email you the day we open near you. No payment is taken today.</p>
+      <form class="area-form" id="launchForm" novalidate>
+        <label class="area-label" for="launchName" data-i18n="form.name">Name</label>
+        <div class="area-row"><input type="text" id="launchName" autocomplete="name" maxlength="120" placeholder="Jane Doe" data-i18n-placeholder="form.namePh"></div>
+        <label class="area-label" for="launchEmail" data-i18n="form.email">Email</label>
+        <div class="area-row"><input type="email" id="launchEmail" required autocomplete="email" inputmode="email" placeholder="jane@example.com" data-i18n-placeholder="form.emailPh"></div>
+        <label class="area-label" for="launchZip" data-i18n="form.zip">ZIP Code</label>
+        <div class="area-row">
+          <input type="text" id="launchZip" required maxlength="10" inputmode="numeric" autocomplete="postal-code" placeholder="89101">
+          <button type="submit" class="btn btn-primary" data-i18n="launch.submit">Join the waitlist</button>
+        </div>
+      </form>
+      <p class="area-thanks" id="launchThanks" data-i18n="launch.thanks" hidden>You're on the list. We'll email you as soon as pickups start in your area. Thank you for your interest in Porch Pickup Laundry.</p>
+      <div class="form-error" id="launchError" role="alert"><span></span></div>
     </div>
   </div>
 </section>
@@ -1880,99 +1908,154 @@
     lastError = key;
   }
 
-  // Outside the service area: the waitlist box.
-  var areaBox = document.getElementById('areaBox');
-  var areaForm = document.getElementById('areaForm');
-  var areaEmail = document.getElementById('areaEmail');
-  var areaThanks = document.getElementById('areaThanks');
-  var areaError = document.getElementById('areaError');
-  var areaZip = '';
-  var areaLastError = null;
-  var areaLastErrorText = '';
+  // Waitlist boxes (no payment is ever taken): outside the service area (areaBox, source "out_of_area") and
+  // booking not open yet, when too few Linen Concierges are ready (launchBox, source "not_open"). Both send the
+  // name, email and ZIP to the app's /api/waitlist; the app stores each email once and emails Robert.
+  var ZIP_RE = /^\d{5}(-\d{4})?$/;
+  var bookingClosed = false;
+  var bookSub = document.getElementById('bookSub');
 
-  function showAreaError(msg, key) {
-    renderMessage(areaError.querySelector('span'), msg);
-    areaError.classList.add('show');
-    areaLastError = key || null;
-    areaLastErrorText = msg;
+  function waitlistBox(prefix, source, submitKey) {
+    var box = document.getElementById(prefix + 'Box');
+    var wForm = document.getElementById(prefix + 'Form');
+    var nameEl = document.getElementById(prefix + 'Name');
+    var emailEl = document.getElementById(prefix + 'Email');
+    var zipEl = document.getElementById(prefix + 'Zip');
+    var thanks = document.getElementById(prefix + 'Thanks');
+    var errBox = document.getElementById(prefix + 'Error');
+    var btn = wForm.querySelector('button[type="submit"]');
+    var btnLabel = btn.textContent;
+    var self = { errBox: errBox, lastError: null, lastErrorText: '' };
+
+    function showErr(msg, key) {
+      renderMessage(errBox.querySelector('span'), msg);
+      errBox.classList.add('show');
+      self.lastError = key || null;
+      self.lastErrorText = msg;
+    }
+    function restore() {
+      btn.disabled = false;
+      // The page's own label when the translations did not load.
+      var label = T(submitKey);
+      btn.textContent = label === submitKey ? btnLabel : label;
+    }
+    self.hide = function() {
+      box.classList.remove('show');
+      errBox.classList.remove('show');
+    };
+    self.show = function(prefill, scroll) {
+      prefill = prefill || {};
+      if (prefill.name) nameEl.value = prefill.name;
+      if (prefill.email) emailEl.value = prefill.email;
+      if (prefill.zip) zipEl.value = prefill.zip;
+      wForm.hidden = false;
+      thanks.hidden = true;
+      errBox.classList.remove('show');
+      restore();
+      box.classList.add('show');
+      if (scroll) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    wForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      errBox.classList.remove('show');
+      var email = emailEl.value.trim();
+      var zip = zipEl.value.trim();
+      if (!email || !emailEl.checkValidity()) {
+        emailEl.focus();
+        showErr(T('area.errEmail'), 'area.errEmail');
+        return;
+      }
+      if (!ZIP_RE.test(zip)) {
+        zipEl.focus();
+        showErr(T('launch.errZip'), 'launch.errZip');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = T('form.sending');
+      var body = new FormData();
+      body.append('name', nameEl.value.trim());
+      body.append('email', email);
+      body.append('zip', zip);
+      body.append('source', source);
+      body.append('language', window.PPL_I18N ? window.PPL_I18N.lang() : 'en');
+      fetch(APP_ORIGIN_FORM + '/api/waitlist', {
+        method: 'POST',
+        body: body,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response) {
+        return response.json().catch(function() { return null; }).then(function(json) {
+          if (response.ok && !(json && json.ok === false)) {
+            wForm.hidden = true;
+            thanks.hidden = false;
+            return;
+          }
+          restore();
+          if (json && json.errors && json.errors.length) {
+            showErr(json.errors.map(function(err) {
+              return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message;
+            }).join(' '));
+          } else if (json && typeof json.message === 'string' && json.message) {
+            showErr(json.message);
+          } else {
+            showErr(T('form.errGeneric'), 'form.errGeneric');
+          }
+        });
+      }).catch(function() {
+        restore();
+        showErr(T('form.errNetworkEmail'), 'form.errNetworkEmail');
+      });
+    });
+    return self;
   }
 
+  var areaBoxCtl = waitlistBox('area', 'out_of_area', 'area.submit');
+  var launchBoxCtl = waitlistBox('launch', 'not_open', 'launch.submit');
+
   function hideArea() {
-    areaBox.classList.remove('show');
-    areaError.classList.remove('show');
+    areaBoxCtl.hide();
+  }
+
+  // What the visitor already typed in the pickup form, so the waitlist box does not ask again.
+  function pickupPrefill(json) {
+    var get = function(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+    return { name: get('name'), email: get('email'), zip: (json && json.zip != null && String(json.zip)) || get('zip') };
   }
 
   function showOutOfArea(json) {
-    var zipField = form.querySelector('[name="zip"]');
-    var emailField = form.querySelector('[name="email"]');
-    areaZip = (json && json.zip != null && String(json.zip)) || (zipField ? zipField.value : '');
-    areaEmail.value = emailField ? emailField.value : '';
-    areaForm.hidden = false;
-    areaThanks.hidden = true;
-    areaError.classList.remove('show');
-    var btn = areaForm.querySelector('button[type="submit"]');
-    btn.disabled = false;
-    btn.textContent = T('area.submit');
-    areaBox.classList.add('show');
-    areaBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    areaBoxCtl.show(pickupPrefill(json), true);
   }
 
-  areaForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    areaError.classList.remove('show');
-    var email = areaEmail.value.trim();
-    if (!email || !areaEmail.checkValidity()) {
-      areaEmail.focus();
-      showAreaError(T('area.errEmail'), 'area.errEmail');
-      return;
-    }
-    var btn = areaForm.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    btn.textContent = T('form.sending');
-    function restore() {
-      btn.disabled = false;
-      btn.textContent = T('area.submit');
-    }
-    var body = new FormData();
-    body.append('email', email);
-    body.append('zip', areaZip);
-    body.append('language', window.PPL_I18N ? window.PPL_I18N.lang() : 'en');
-    fetch(APP_ORIGIN_FORM + '/api/waitlist', {
-      method: 'POST',
-      body: body,
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response) {
-      return response.json().catch(function() { return null; }).then(function(json) {
-        if (response.ok && !(json && json.ok === false)) {
-          areaForm.hidden = true;
-          areaThanks.hidden = false;
-          return;
-        }
-        restore();
-        if (json && json.errors && json.errors.length) {
-          showAreaError(json.errors.map(function(err) {
-            return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message;
-          }).join(' '));
-        } else if (json && typeof json.message === 'string' && json.message) {
-          showAreaError(json.message);
-        } else {
-          showAreaError(T('form.errGeneric'), 'form.errGeneric');
-        }
-      });
-    }).catch(function() {
-      restore();
-      showAreaError(T('form.errNetworkEmail'), 'form.errNetworkEmail');
-    });
-  });
+  // Booking not open yet: the pickup form (and its "pay by card" line) is replaced by the waitlist box.
+  function showBookingClosed(prefill, scroll) {
+    bookingClosed = true;
+    form.style.display = 'none';
+    if (bookSub) bookSub.style.display = 'none';
+    success.classList.remove('show');
+    errorEl.classList.remove('show');
+    hideArea();
+    launchBoxCtl.show(prefill, scroll);
+  }
+
+  // Ask the app once whether it takes paid bookings right now. If it cannot be reached, the form stays as it is:
+  // the app checks again when the form is sent and never charges while booking is not open.
+  if (APP_ORIGIN_FORM) {
+    fetch(APP_ORIGIN_FORM + '/api/booking-status', { headers: { 'Accept': 'application/json' } })
+      .then(function(response) { return response.ok ? response.json() : null; })
+      .then(function(json) { if (json && json.open === false) showBookingClosed({}, false); })
+      .catch(function() {});
+  }
 
   document.addEventListener('ppl:langchange', function() {
     // The language switch rewrites the error box's default text; put back the message on show.
     if (errorEl.classList.contains('show')) {
       renderMessage(errorEl.querySelector('span'), lastError ? T(lastError) : lastErrorText);
     }
-    if (areaError.classList.contains('show')) {
-      renderMessage(areaError.querySelector('span'), areaLastError ? T(areaLastError) : areaLastErrorText);
-    }
+    [areaBoxCtl, launchBoxCtl].forEach(function(ctl) {
+      if (ctl.errBox.classList.contains('show')) {
+        renderMessage(ctl.errBox.querySelector('span'), ctl.lastError ? T(ctl.lastError) : ctl.lastErrorText);
+      }
+    });
     // Open FAQ answers change length with the language: resize the open panel.
     document.querySelectorAll('.faq-q[aria-expanded="true"]').forEach(function(b) {
       b.nextElementSibling.style.maxHeight = b.nextElementSibling.scrollHeight + 'px';
@@ -2092,7 +2175,8 @@
     if (rushField) rushField.checked = false;
     updateRush();
     loadPickupContact();
-    form.style.display = '';
+    // While booking is not open the pickup form stays hidden behind the waitlist box.
+    form.style.display = bookingClosed ? 'none' : '';
     success.classList.remove('show');
     errorEl.classList.remove('show');
     hideArea();
@@ -2176,6 +2260,11 @@
       submitBtn.textContent = originalLabel;
       if (json && json.outOfArea === true) {
         showOutOfArea(json);
+        return;
+      }
+      // Booking is not open yet (too few Linen Concierges ready): nothing was charged; the waitlist box instead.
+      if (json && json.notOpen === true) {
+        showBookingClosed(pickupPrefill(json), true);
         return;
       }
       // A "rush" field error means the app refused Rush for this pickup: refresh the Rush box too.
