@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $35 per bag.">
+<meta name="description" data-i18n-attr="content:meta.description" content="Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $17.99 per bag.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -165,6 +165,23 @@
     white-space: nowrap;
   }
   .topbar a:hover { color: var(--gold-light); }
+  /* "My order" (customers: sign in to see their orders) sits at the right of the bar, on every screen size. */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 16px;
+  }
+  .topbar-main { flex: 1 1 auto; text-align: center; }
+  .topbar a.topbar-myorder {
+    flex: 0 0 auto;
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    padding: 3px 12px;
+    text-decoration: none;
+  }
+  .topbar a.topbar-myorder:hover { color: var(--gold-light); border-color: var(--gold-light); }
   /* The bar adds about 36px to the fixed header: keep jumps to a section from landing under it. */
   main section[id] { scroll-margin-top: 40px; }
   .nav-brand {
@@ -835,6 +852,13 @@
     justify-self: stretch;
     width: 100%;
   }
+  .pickup-form .pay-note {
+    margin: -6px 0 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.5;
+  }
   .form-success {
     background: #fff;
     border-radius: 14px;
@@ -868,6 +892,78 @@
     text-align: center;
   }
   .form-error.show { display: block; }
+  .form-error a { color: inherit; text-decoration: underline; word-break: break-all; }
+
+  /* Outside the service area: waitlist box */
+  .area-box {
+    display: none;
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 26px 30px;
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    text-align: left;
+    color: var(--navy);
+  }
+  .area-box.show { display: block; }
+  .area-box h3 { margin: 0 0 14px; color: var(--navy-deep); }
+  .area-label { display: block; font-size: 14.5px; font-weight: 500; margin-bottom: 6px; }
+  .area-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .area-row input {
+    flex: 1 1 220px;
+    padding: 12px 14px;
+    font: inherit;
+    border: 1px solid rgba(26,39,68,.25);
+    border-radius: 10px;
+    color: var(--navy);
+  }
+  .area-row input:focus { outline: none; border-color: var(--gold); }
+  .area-row .btn { flex: 0 0 auto; }
+  .area-thanks { margin: 0; font-weight: 500; line-height: 1.5; }
+  .area-box .form-error { margin-top: 14px; }
+
+  /* Rush option checkbox (overrides the full-width input styling above) */
+  .pickup-form label.check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(26,39,68,.18);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .pickup-form .check-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    -webkit-appearance: auto;
+    appearance: auto;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .pickup-form .check-option .check-title {
+    display: block;
+    font-weight: 500;
+    color: var(--navy-deep);
+  }
+  .pickup-form .check-option .check-note {
+    display: block;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .pickup-form .check-option .check-note[hidden] { display: none; }
+  .pickup-form .check-option .check-note + .check-note { margin-top: 4px; }
+  .pickup-form .check-option .rush-alert {
+    color: #991b1b;
+    font-weight: 500;
+  }
+  .pickup-form label.check-option.is-disabled { cursor: not-allowed; background: var(--cream); }
+  .pickup-form label.check-option.is-disabled input[type="checkbox"] { cursor: not-allowed; }
+  .pickup-form label.check-option.is-disabled .check-title { color: var(--muted); }
 
   /* ---------- Become a Linen Concierge (class names keep the old internal name) ---------- */
   .runner-cta { background: var(--cream); padding: 90px 0; }
@@ -1035,8 +1131,11 @@
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav" aria-label="Primary" data-i18n-attr="aria-label:nav.aria">
   <div class="topbar">
-    <span data-i18n="topbar.lead">Earn from home.</span>
-    <a href="https://app.porchpickuplaundry.com/apply" data-i18n="topbar.link">Become a Linen Concierge →</a>
+    <span class="topbar-main">
+      <span data-i18n="topbar.lead">Earn from home.</span>
+      <a href="https://app.porchpickuplaundry.com/apply" data-i18n="topbar.link">Become a Linen Concierge →</a>
+    </span>
+    <a href="https://app.porchpickuplaundry.com/my-orders" class="topbar-myorder" data-i18n="topbar.myOrder">My order</a>
   </div>
   <div class="nav-inner">
     <a href="#top" class="nav-brand" aria-label="Porch Pickup Laundry Co. home" data-i18n-attr="aria-label:nav.homeAria">
@@ -1079,7 +1178,7 @@
       <div class="hero-copy reveal">
         <span class="hero-eyebrow" data-i18n="hero.eyebrow">Fragrance-Free Wash &amp; Fold</span>
         <h1 data-i18n="hero.title">Clean clothes, delivered to your door.</h1>
-        <p class="hero-sub" data-i18n="hero.sub">Fragrance-free wash and fold with free pickup and delivery on 2 bags or more. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
+        <p class="hero-sub" data-i18n="hero.sub">Fragrance-free wash and fold with free pickup and delivery. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.</p>
         <div class="hero-ctas">
           <a href="#get-started" class="btn btn-primary btn-lg" data-i18n="cta.schedule">Schedule a Pickup</a>
           <a href="#pricing" class="btn btn-outline btn-lg" data-i18n="hero.viewPricing">View Pricing</a>
@@ -1097,7 +1196,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13l3 4v6h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M3 7v10h2"/></svg>
               <span data-i18n="hero.stat2Num">Free</span>
             </div>
-            <div class="stat-label" data-i18n="hero.stat2Label">Pickup &amp; delivery on 2 bags or more</div>
+            <div class="stat-label" data-i18n="hero.stat2Label">Pickup &amp; delivery on every order</div>
           </div>
           <div class="stat reveal">
             <div class="stat-num">
@@ -1184,36 +1283,37 @@
       <div class="price-card featured reveal">
         <span class="ribbon" data-i18n="pricing.ribbon">Most Popular</span>
         <div class="price-name" data-i18n="pricing.stdName">Standard Wash &amp; Fold</div>
-        <div class="price-amount">$35<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
-        <div class="price-meta" data-i18n="pricing.stdMeta">$70 minimum, 2 bag minimum</div>
+        <div class="price-amount">$17.99<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
+        <div class="price-meta" data-i18n="pricing.stdMeta">$35.98 minimum, 2 bag minimum</div>
         <ul class="price-list">
           <li data-i18n="pricing.std1">Wash, dry, and fold</li>
           <li data-i18n="pricing.std2">Fragrance-free detergent</li>
           <li data-i18n="pricing.std3">No dryer sheets</li>
-          <li data-i18n="pricing.std4">Free pickup and delivery on 2+ bags</li>
+          <li data-i18n="pricing.std4">Free pickup and delivery</li>
           <li data-i18n="pricing.std5">Standard 24hr turnaround</li>
         </ul>
       </div>
 
       <div class="price-card reveal">
         <div class="price-name" data-i18n="pricing.rushName">Rush Service</div>
-        <div class="price-amount">+25%<span class="unit"></span></div>
-        <div class="price-meta" data-i18n="pricing.rushMeta">Same day, priority processing</div>
+        <div class="price-amount">$35.98<span class="unit" data-i18n="pricing.perBag"> / bag</span></div>
+        <div class="price-meta" data-i18n="pricing.rushMetaSameDay">Same day</div>
         <ul class="price-list">
-          <li data-i18n="pricing.rush1">Same-day completion</li>
-          <li data-i18n="pricing.rush2">Front-of-line processing</li>
-          <li data-i18n="pricing.rush3">All Standard inclusions</li>
-          <li data-i18n="pricing.rush4">Subject to daily availability</li>
+          <li data-i18n="pricing.rushMorning">Morning pickup (8am to 12pm)</li>
+          <li data-i18n="pricing.rushBackBy">Back by 8 PM the same day</li>
+          <li data-i18n="pricing.rushBookBy">Book by 8 PM the evening before</li>
+          <li data-i18n="pricing.rushRunners">Subject to Linen Concierge availability</li>
+          <li data-i18n="pricing.rushMin">2 bag Rush minimum $71.96</li>
         </ul>
       </div>
 
       <div class="price-card reveal">
         <div class="price-name" data-i18n="pricing.delName">Pickup &amp; Delivery</div>
         <div class="price-amount"><span data-i18n="pricing.free">FREE</span><span class="unit"></span></div>
-        <div class="price-meta" data-i18n="pricing.delMeta">On orders of 2 bags or more</div>
+        <div class="price-meta" data-i18n="pricing.delMeta">On every order</div>
         <ul class="price-list">
-          <li data-i18n="pricing.del1">Free on 2 bags or more</li>
-          <li data-i18n="pricing.del2">$10 fee on orders under 2 bags</li>
+          <li data-i18n="pricing.del1">No delivery fee</li>
+          <li data-i18n="pricing.del2">Fewer than 2 bags is billed as the 2 bag minimum</li>
           <li data-i18n="pricing.del3">Morning and evening windows</li>
           <li data-i18n="pricing.del4">Contactless option available</li>
         </ul>
@@ -1221,7 +1321,7 @@
     </div>
 
     <div class="delivery-callout reveal">
-      <strong data-i18n="pricing.callout">2 bags or more = free delivery. Under 2 bags = $10 delivery fee.</strong>
+      <strong data-i18n="pricing.callout">Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $35.98.</strong>
     </div>
 
     <div class="price-secondary">
@@ -1246,12 +1346,11 @@
 <section class="schedule-banner" id="schedule">
   <div class="container">
     <h2 class="reveal" data-i18n="banner.title">Ready for a pickup?</h2>
-    <p class="reveal" data-i18n="banner.textText">Text us to schedule. Most pickups are confirmed within the hour during business times.</p>
+    <p class="reveal" data-i18n="banner.textEmail">Book online in under a minute. We email you a confirmation with a link to check your order status.</p>
     <a href="#get-started" class="btn btn-primary btn-lg reveal" data-i18n="cta.schedule">Schedule a Pickup</a>
     <div class="chip-row reveal">
       <span class="chip" data-i18n="banner.chipArea">Las Vegas Metro Area</span>
       <span class="chip" data-i18n="banner.chipWindows">Morning &amp; Evening Windows</span>
-      <span class="chip" data-i18n="banner.chipRecurring">Weekly Recurring Available</span>
       <span class="chip" data-i18n="banner.chipContactless">Contactless Pickup Option</span>
     </div>
   </div>
@@ -1328,15 +1427,6 @@
               <p data-i18n="why.i3Text">Consistent folds, sorted by type, ready to slide right into your drawers.</p>
             </div>
           </div>
-          <div class="why-item reveal">
-            <div class="why-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7"/><polyline points="18 2 18 6 14 6"/><path d="M21 12a9 9 0 0 1-15 6.7"/><polyline points="6 22 6 18 10 18"/></svg>
-            </div>
-            <div>
-              <h3 data-i18n="why.i4Title">Easy Recurring Service</h3>
-              <p data-i18n="why.i4Text">Set a weekly or biweekly schedule and never think about laundry again.</p>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -1386,7 +1476,7 @@
     <div class="section-head reveal">
       <span class="eyebrow" data-i18n="nav.faq">FAQ</span>
       <h2 data-i18n="faq.title">Questions, answered.</h2>
-      <p data-i18n="faq.subText">If you don't see your question here, just text us. We're happy to help.</p>
+      <p data-i18n-html="faq.subEmail">If you don't see your question here, just email us at <a href="mailto:info@nraai.com">info@nraai.com</a>. We're happy to help.</p>
     </div>
     <div class="faq-list">
       <div class="faq-item reveal">
@@ -1396,7 +1486,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $70 minimum order. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
+            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
           </div>
         </div>
       </div>
@@ -1407,7 +1497,29 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a2">You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are free on orders of 2 bags or more. On orders under 2 bags, a $10 delivery fee applies. Most orders are delivered back within 24 hours.</p>
+            <p data-i18n="faq.a2">You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are always free. Most orders are delivered back within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span data-i18n="faq.q7">How does payment work?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <p data-i18n="faq.a7">When you book, we charge your card the 2 bag minimum, $35.98 ($71.96 with Rush), and save the card. At pickup, extra bags or specialty items are charged to the saved card. The price never goes down: fewer than 2 bags is still billed as the 2 bag minimum. We accept cards only. If the extra charge at pickup is declined, we try the card again once a day for 3 days, and new bookings are paused until the balance is paid. Outside our service area we do not charge your card; you can join our list to hear when we get there.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">
+          <span data-i18n="faq.q8">What if I need to cancel?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <p data-i18n="faq.a8">Cancel before a Linen Concierge accepts your order and you get a full refund. After a Linen Concierge accepts and before pickup, we refund everything except a $10 late cancel fee. Orders cannot be cancelled after pickup. If we arrive and there are no bags to pick up, we keep the $10 fee and refund the rest.</p>
           </div>
         </div>
       </div>
@@ -1451,7 +1563,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a6Text">We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you're nearby and not sure, send us your ZIP and we'll let you know right away.</p>
+            <p data-i18n-html="faq.a6Email">We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you're nearby and not sure, email your ZIP to <a href="mailto:info@nraai.com">info@nraai.com</a> and we'll let you know.</p>
           </div>
         </div>
       </div>
@@ -1463,16 +1575,21 @@
 <section class="final-cta" id="get-started">
   <div class="container">
     <h2 class="reveal" data-i18n="book.title">Your first pickup starts here.</h2>
-    <p class="reveal" data-i18n="book.subText">Tell us a bit about your pickup and we'll text you back to confirm.</p>
+    <p class="reveal" data-i18n="book.subEmail">Tell us a bit about your pickup, then pay by card to confirm it. We email you a confirmation and a receipt.</p>
 
     <!--
-      Formspree integration:
-      Replace YOUR_FORM_ID below with the form ID from your Formspree dashboard
-      (the part after https://formspree.io/f/). Submissions will be emailed
-      to the address on the Formspree form.
+      Pickup requests go to the Porch Pickup Laundry app backend, which creates the order and
+      answers with a Stripe Checkout link. The script below sends the browser there; the card is
+      charged the 2 bag minimum ($35.98, or $71.96 with Rush) and saved for any extras at pickup.
+      Once paid, the app emails the customer and offers the pickup to local Linen Concierges.
+      Fallback: if the app cannot be reached (network error or server error), the script below
+      resends the same request to Formspree so no booking is lost.
+      Formspree fallback (documented, kept for reference):
+        action="https://formspree.io/f/mzdwdedg"
     -->
     <form class="pickup-form reveal" id="pickupForm"
-          action="https://formspree.io/f/mzdwdedg"
+          action="https://app.porchpickuplaundry.com/api/bookings"
+          data-fallback-action="https://formspree.io/f/mzdwdedg"
           method="POST" novalidate>
       <div class="form-row">
         <label>
@@ -1481,9 +1598,14 @@
         </label>
         <label>
           <span class="field-label"><span data-i18n="form.phone">Phone</span><span class="req">*</span></span>
-          <input type="tel" name="phone" required placeholder="(702) 555-0100" autocomplete="tel" inputmode="tel">
+          <input type="tel" name="phone" required placeholder="Mobile number" data-i18n-placeholder="form.phonePh" autocomplete="tel" inputmode="tel">
         </label>
       </div>
+
+      <label>
+        <span class="field-label"><span data-i18n="form.email">Email</span><span class="req">*</span></span>
+        <input type="email" name="email" required placeholder="jane@example.com" data-i18n-placeholder="form.emailPh" autocomplete="email" inputmode="email">
+      </label>
 
       <label>
         <span class="field-label"><span data-i18n="form.street">Street Address</span><span class="req">*</span></span>
@@ -1524,33 +1646,62 @@
         <span class="field-label"><span data-i18n="form.bags">Number of Bags</span><span class="req">*</span></span>
         <select name="bags" required>
           <option value="" data-i18n="form.bagsSelect">Select bags</option>
-          <option value="2 bags" data-i18n="form.bags2">2 bags</option>
+          <option value="2 bags" data-i18n="form.bags2">1 or 2 bags (2 bag minimum)</option>
           <option value="3 bags" data-i18n="form.bags3">3 bags</option>
           <option value="4 bags" data-i18n="form.bags4">4 bags</option>
           <option value="5 or more bags" data-i18n="form.bags5">5 or more bags</option>
-          <option value="Under 2 bags ($10 delivery fee)" data-i18n="form.bagsUnder2">Under 2 bags ($10 delivery fee)</option>
         </select>
+      </label>
+
+      <label class="check-option" id="rushOption">
+        <input type="checkbox" name="rush" value="yes" id="rushField" aria-describedby="rushInfo rushCutoff rushMorningOnly">
+        <span>
+          <span class="check-title" data-i18n="form.rushTitle">Rush service (double price)</span>
+          <span class="check-note" id="rushInfo" data-i18n="form.rushInfo">Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush doubles the order total, subject to Linen Concierge availability.</span>
+          <span class="check-note" id="rushCutoff" data-i18n="form.rushCutoff">Rush must be booked by 8 PM the evening before pickup.</span>
+          <span class="check-note rush-alert" id="rushMorningOnly" data-i18n="form.rushMorningOnly" hidden>Rush is available for morning pickups.</span>
+        </span>
       </label>
 
       <label>
         <span class="field-label" data-i18n="form.details">Order Details</span>
-        <textarea name="details" rows="4" placeholder="Anything we should know? Delicates, oversized items, recurring schedule, special instructions, etc." data-i18n-placeholder="form.detailsPhRecurring"></textarea>
+        <textarea name="details" rows="4" placeholder="Anything we should know? Delicates, oversized items, special instructions, etc." data-i18n-placeholder="form.detailsPh"></textarea>
       </label>
+
+      <!-- Language the customer chose on the site (js/i18n.js keeps it current); the app emails them in it -->
+      <input type="hidden" name="language" value="en">
 
       <!-- Honeypot for spam, hidden from real users -->
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px;" aria-hidden="true">
       <!-- Custom email subject Formspree will use -->
       <input type="hidden" name="_subject" value="New Porch Pickup request">
 
-      <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Schedule Pickup</button>
+      <button type="submit" class="btn btn-primary btn-lg" data-i18n="form.submit">Continue to payment</button>
+      <p class="pay-note" data-i18n="form.payNote">Your card is charged $35.98 now ($71.96 with Rush). Extra bags or specialty items are charged to the same card at pickup.</p>
     </form>
 
     <div class="form-success" id="formSuccess" role="status" aria-live="polite">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 13 10 18 20 7"/></svg>
-      <span data-i18n="form.successText">Thanks, we got your request. We'll text you shortly to confirm your pickup.</span>
+      <span data-i18n="form.successEmail">Thanks, we got your request. We'll email you shortly to confirm your pickup.</span>
+      <a id="checkStatusLink" href="#" target="_blank" rel="noopener" style="display:none;margin-left:.5rem;text-decoration:underline;" data-i18n="form.checkStatus">Check status</a>
     </div>
     <div class="form-error" id="formError" role="alert">
-      <span data-i18n="form.errorText">Something went wrong. Please try again, or text us directly.</span>
+      <span data-i18n-html="form.errorEmail">Something went wrong. Please try again, or email us at <a href="mailto:info@nraai.com">info@nraai.com</a>.</span>
+    </div>
+
+    <!-- Outside the service area: the app does not charge the card and answers { ok: false, outOfArea: true }.
+         The visitor can join the waitlist (POST to the app's /api/waitlist) instead. -->
+    <div class="area-box" id="areaBox" role="status" aria-live="polite">
+      <h3 data-i18n="area.title">We don't serve your area yet</h3>
+      <form class="area-form" id="areaForm" novalidate>
+        <label class="area-label" for="areaEmail" data-i18n="form.email">Email</label>
+        <div class="area-row">
+          <input type="email" id="areaEmail" required autocomplete="email" inputmode="email" placeholder="jane@example.com" data-i18n-placeholder="form.emailPh">
+          <button type="submit" class="btn btn-primary" data-i18n="area.submit">Tell me when you expand</button>
+        </div>
+      </form>
+      <p class="area-thanks" id="areaThanks" data-i18n="area.thanks" hidden>Thank you. We will email you when we serve your area.</p>
+      <div class="form-error" id="areaError" role="alert"><span></span></div>
     </div>
   </div>
 </section>
@@ -1561,7 +1712,8 @@
     <div class="runner-card reveal">
       <span class="eyebrow" data-i18n="nav.runner">Become a Linen Concierge</span>
       <h2 data-i18n="runner.title">Earn money washing laundry from home.</h2>
-      <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 86 percent of each order, paid straight to your bank account.</p>
+      <p data-i18n="runner.text1">Pick up laundry near you, wash and fold it with your own washer and dryer, and bring it back. You keep 90 percent of each order, paid straight to your bank account.</p>
+      <p data-i18n-html="runner.tips"><strong>Keep 100% of your tips.</strong> Every dollar a customer tips goes straight to your bank account.</p>
       <p data-i18n="runner.text2">You need a car, car insurance, a washer and dryer, and a phone.</p>
       <a href="https://app.porchpickuplaundry.com/apply" class="btn btn-primary btn-lg" data-i18n="nav.runner">Become a Linen Concierge</a>
     </div>
@@ -1595,7 +1747,7 @@
         <h4 data-i18n="footer.contact">Contact</h4>
         <ul>
           <li>Las Vegas, NV</li>
-          <li><a href="tel:+17025550100">(702) 555-0100</a></li>
+          <li><a href="mailto:info@nraai.com">info@nraai.com</a></li>
           <li><a href="#schedule" data-i18n="cta.schedule">Schedule a Pickup</a></li>
         </ul>
       </div>
@@ -1658,7 +1810,7 @@
     });
   });
 
-  // Pickup form (Formspree, AJAX so the page does not reload)
+  // Pickup form (app backend with Formspree fallback, AJAX so the page does not reload)
   var form = document.getElementById('pickupForm');
   var success = document.getElementById('formSuccess');
   var errorEl = document.getElementById('formError');
@@ -1673,11 +1825,52 @@
     dateField.min = iso;
   }
 
+  // The app's origin, taken from the form's own action (https://app.porchpickuplaundry.com).
+  var APP_ORIGIN_FORM = (function() {
+    try { return new URL(form.action, window.location.href).origin; } catch (e) { return ''; }
+  })();
+  var LINK_ORIGINS = ['https://app.porchpickuplaundry.com'];
+  if (APP_ORIGIN_FORM && LINK_ORIGINS.indexOf(APP_ORIGIN_FORM) < 0) LINK_ORIGINS.push(APP_ORIGIN_FORM);
+
+  function isAppLink(url) {
+    for (var i = 0; i < LINK_ORIGINS.length; i++) {
+      var o = LINK_ORIGINS[i];
+      if (o.indexOf('https://') !== 0) continue;
+      if (url === o || url.indexOf(o + '/') === 0 || url.indexOf(o + '?') === 0) return true;
+    }
+    return false;
+  }
+
+  // Puts a message in an element as text. A URL inside it becomes a link only when it points at the app
+  // (for example the Pay link for an unpaid balance); any other URL stays plain text.
+  function renderMessage(el, msg) {
+    el.textContent = '';
+    var text = String(msg == null ? '' : msg);
+    var re = /https:\/\/[^\s<>"']+/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      var url = m[0].replace(/[.,;:!?)\]]+$/, '');
+      var end = m.index + url.length;
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (isAppLink(url)) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.textContent = url;
+        el.appendChild(a);
+      } else {
+        el.appendChild(document.createTextNode(url));
+      }
+      last = end;
+      re.lastIndex = end;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   // lastError remembers what is shown, so a language switch can show it again in the new language.
   var lastError = null;
   var lastErrorText = '';
   function showError(msg) {
-    errorEl.querySelector('span').textContent = msg;
+    renderMessage(errorEl.querySelector('span'), msg);
     errorEl.classList.add('show');
     lastError = null;
     lastErrorText = msg;
@@ -1687,10 +1880,98 @@
     lastError = key;
   }
 
+  // Outside the service area: the waitlist box.
+  var areaBox = document.getElementById('areaBox');
+  var areaForm = document.getElementById('areaForm');
+  var areaEmail = document.getElementById('areaEmail');
+  var areaThanks = document.getElementById('areaThanks');
+  var areaError = document.getElementById('areaError');
+  var areaZip = '';
+  var areaLastError = null;
+  var areaLastErrorText = '';
+
+  function showAreaError(msg, key) {
+    renderMessage(areaError.querySelector('span'), msg);
+    areaError.classList.add('show');
+    areaLastError = key || null;
+    areaLastErrorText = msg;
+  }
+
+  function hideArea() {
+    areaBox.classList.remove('show');
+    areaError.classList.remove('show');
+  }
+
+  function showOutOfArea(json) {
+    var zipField = form.querySelector('[name="zip"]');
+    var emailField = form.querySelector('[name="email"]');
+    areaZip = (json && json.zip != null && String(json.zip)) || (zipField ? zipField.value : '');
+    areaEmail.value = emailField ? emailField.value : '';
+    areaForm.hidden = false;
+    areaThanks.hidden = true;
+    areaError.classList.remove('show');
+    var btn = areaForm.querySelector('button[type="submit"]');
+    btn.disabled = false;
+    btn.textContent = T('area.submit');
+    areaBox.classList.add('show');
+    areaBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  areaForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    areaError.classList.remove('show');
+    var email = areaEmail.value.trim();
+    if (!email || !areaEmail.checkValidity()) {
+      areaEmail.focus();
+      showAreaError(T('area.errEmail'), 'area.errEmail');
+      return;
+    }
+    var btn = areaForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = T('form.sending');
+    function restore() {
+      btn.disabled = false;
+      btn.textContent = T('area.submit');
+    }
+    var body = new FormData();
+    body.append('email', email);
+    body.append('zip', areaZip);
+    body.append('language', window.PPL_I18N ? window.PPL_I18N.lang() : 'en');
+    fetch(APP_ORIGIN_FORM + '/api/waitlist', {
+      method: 'POST',
+      body: body,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      return response.json().catch(function() { return null; }).then(function(json) {
+        if (response.ok && !(json && json.ok === false)) {
+          areaForm.hidden = true;
+          areaThanks.hidden = false;
+          return;
+        }
+        restore();
+        if (json && json.errors && json.errors.length) {
+          showAreaError(json.errors.map(function(err) {
+            return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message;
+          }).join(' '));
+        } else if (json && typeof json.message === 'string' && json.message) {
+          showAreaError(json.message);
+        } else {
+          showAreaError(T('form.errGeneric'), 'form.errGeneric');
+        }
+      });
+    }).catch(function() {
+      restore();
+      showAreaError(T('form.errNetworkEmail'), 'form.errNetworkEmail');
+    });
+  });
+
   document.addEventListener('ppl:langchange', function() {
     // The language switch rewrites the error box's default text; put back the message on show.
     if (errorEl.classList.contains('show')) {
-      errorEl.querySelector('span').textContent = lastError ? T(lastError) : lastErrorText;
+      renderMessage(errorEl.querySelector('span'), lastError ? T(lastError) : lastErrorText);
+    }
+    if (areaError.classList.contains('show')) {
+      renderMessage(areaError.querySelector('span'), areaLastError ? T(areaLastError) : areaLastErrorText);
     }
     // Open FAQ answers change length with the language: resize the open panel.
     document.querySelectorAll('.faq-q[aria-expanded="true"]').forEach(function(b) {
@@ -1698,10 +1979,69 @@
     });
   });
 
+  // Rush rules (same as the app, which also refuses these with a "rush" field error):
+  // Rush is morning window only (picked up 8am to 12pm, back by 8 PM the same day), and must be
+  // booked by 8 PM Las Vegas time the evening before the pickup date.
+  var RUSH_TZ = 'America/Los_Angeles';
+  var RUSH_CUTOFF_HOUR = 20;
+  var rushField = form.querySelector('[name="rush"]');
+  var rushOption = document.getElementById('rushOption');
+  var rushMorningOnly = document.getElementById('rushMorningOnly');
+  var rushCutoff = document.getElementById('rushCutoff');
+  var windowField = form.querySelector('[name="window"]');
+
+  function vegasNow() {
+    // Today's date (YYYY-MM-DD) and hour (0 to 23) in Las Vegas, whatever the visitor's own time zone.
+    var parts = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: RUSH_TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', hourCycle: 'h23'
+    }).formatToParts(new Date()).forEach(function(p) { parts[p.type] = p.value; });
+    return { date: parts.year + '-' + parts.month + '-' + parts.day, hour: Number(parts.hour) };
+  }
+
+  function addOneDay(ymd) {
+    var d = new Date(ymd + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+
+  // Returns null when Rush can be chosen, 'morning' when the PM window is picked, or 'cutoff' when the
+  // pickup date is too soon. An empty window or date does not block Rush yet.
+  function rushProblem() {
+    var win = (windowField && windowField.value || '').trim().toLowerCase();
+    if (win.indexOf('pm') === 0) return 'morning';
+    var date = dateField ? dateField.value : '';
+    if (date) {
+      var now = vegasNow();
+      if (date <= now.date) return 'cutoff';
+      if (date === addOneDay(now.date) && now.hour >= RUSH_CUTOFF_HOUR) return 'cutoff';
+    }
+    return null;
+  }
+
+  function updateRush() {
+    if (!rushField) return;
+    var problem = rushProblem();
+    if (problem) rushField.checked = false;
+    rushField.disabled = !!problem;
+    if (rushOption) rushOption.classList.toggle('is-disabled', !!problem);
+    if (rushMorningOnly) rushMorningOnly.hidden = problem !== 'morning';
+    if (rushCutoff) rushCutoff.classList.toggle('rush-alert', problem === 'cutoff');
+  }
+
+  if (windowField) windowField.addEventListener('change', updateRush);
+  if (dateField) {
+    dateField.addEventListener('change', updateRush);
+    dateField.addEventListener('input', updateRush);
+  }
+  // The 8 PM cutoff can pass while the page is open.
+  setInterval(updateRush, 60000);
+  updateRush();
+
   // Remember the customer's contact details between visits so repeat customers
   // only fill in the per-order fields (date, pickup window, number of bags).
   // Contact fields are saved to the browser on submit and prefilled on return.
-  var CONTACT_FIELDS = ['name', 'phone', 'street', 'city', 'state', 'zip', 'details'];
+  var CONTACT_FIELDS = ['name', 'phone', 'email', 'street', 'city', 'state', 'zip', 'details'];
   var TRANSIENT_FIELDS = ['pickup_date', 'window', 'bags'];
   var CONTACT_STORE = 'pplc_pickup_contact';
 
@@ -1748,10 +2088,14 @@
       var el = form.querySelector('[name="' + n + '"]');
       if (el) el.value = '';
     });
+    // Rush is a per-order choice: clear it too (a checkbox is cleared by unchecking, not by its value).
+    if (rushField) rushField.checked = false;
+    updateRush();
     loadPickupContact();
     form.style.display = '';
     success.classList.remove('show');
     errorEl.classList.remove('show');
+    hideArea();
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = false;
     btn.textContent = T('form.submit');
@@ -1765,6 +2109,7 @@
     e.preventDefault();
     errorEl.classList.remove('show');
     lastError = null;
+    hideArea();
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -1779,44 +2124,145 @@
       return;
     }
 
+    // Re-check Rush at submit time (the cutoff may have passed since the box was ticked).
+    var rushWanted = rushField && rushField.checked;
+    var rushBlock = rushProblem();
+    if (rushWanted && rushBlock) {
+      updateRush();
+      showErrorKey(rushBlock === 'morning' ? 'form.rushMorningOnly' : 'form.rushCutoff');
+      return;
+    }
+
     var submitBtn = form.querySelector('button[type="submit"]');
     var originalLabel = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = T('form.sending');
 
     var data = new FormData(form);
+    var statusLink = document.getElementById('checkStatusLink');
 
-    fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    }).then(function(response) {
-      if (response.ok) {
-        savePickupContact();
-        form.style.display = 'none';
-        success.classList.add('show');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        // Auto-reset the form after 10 seconds so the confirmation does not linger.
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function() { resetPickupForm(true); }, 10000);
-      } else {
-        response.json().then(function(json) {
-          if (json && json.errors && json.errors.length) {
-            showError(json.errors.map(function(err){ return window.PPL_I18N ? window.PPL_I18N.fromEnglish(err.message) : err.message; }).join(', '));
-          } else {
-            showErrorKey('form.errGeneric');
-          }
-        }).catch(function() {
-          showErrorKey('form.errGeneric');
-        });
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+    function post(url) {
+      return fetch(url, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+    }
+
+    function showSuccess(statusUrl) {
+      savePickupContact();
+      if (statusLink) {
+        if (statusUrl) {
+          statusLink.href = window.PPL_I18N ? window.PPL_I18N.appUrl(statusUrl) : statusUrl;
+          statusLink.style.display = 'inline';
+        } else {
+          statusLink.style.display = 'none';
+        }
       }
-    }).catch(function() {
-      showErrorKey('form.errNetworkText');
+      form.style.display = 'none';
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Auto-reset the form after 10 seconds so the confirmation does not linger.
+      // When a status link is shown, give the customer longer to tap it.
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(function() { resetPickupForm(true); }, statusUrl ? 30000 : 10000);
+    }
+
+    // A refusal from the app (any status). Outside the service area the card is not charged and the
+    // waitlist box is shown instead of an error. Other refusals, such as an unpaid balance from an earlier
+    // order (its message carries the Pay link, already in the visitor's language), go to the error box.
+    function showAnswerError(json) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
+      if (json && json.outOfArea === true) {
+        showOutOfArea(json);
+        return;
+      }
+      // A "rush" field error means the app refused Rush for this pickup: refresh the Rush box too.
+      if (json && json.errors && json.errors.some(function(err) { return err && err.field === 'rush'; })) updateRush();
+      if (json && json.errors && json.errors.length) {
+        // Messages the site knows in English are shown in the visitor's language.
+        showError(json.errors.map(function(err){
+          var msg = err && err.message != null ? String(err.message) : '';
+          return window.PPL_I18N ? window.PPL_I18N.fromEnglish(msg) : msg;
+        }).join(' '));
+      } else if (json && typeof json.message === 'string' && json.message) {
+        showError(json.message);
+      } else {
+        showErrorKey('form.errGeneric');
+      }
+    }
+
+    function showResponseError(response) {
+      response.json().then(showAnswerError).catch(function() {
+        showAnswerError(null);
+      });
+    }
+
+    // If the app backend cannot be reached or has a server error, send the same request to Formspree
+    // so the booking still reaches us.
+    function useFallback() {
+      var fallbackUrl = form.getAttribute('data-fallback-action');
+      if (!fallbackUrl) {
+        showErrorKey('form.errNetworkEmail');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+        return;
+      }
+      post(fallbackUrl).then(function(response) {
+        if (response.ok) {
+          showSuccess(null);
+        } else {
+          showResponseError(response);
+        }
+      }).catch(function() {
+        showErrorKey('form.errNetworkEmail');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      });
+    }
+
+    // The app answers { ok: true, orderId, checkoutUrl, statusUrl }. The booking is confirmed only after
+    // the card is charged, so send the browser to Stripe Checkout. (Without JavaScript the app answers the
+    // plain form POST with a 303 redirect to the same page.)
+    function goToCheckout(url) {
+      if (typeof url !== 'string' || url.indexOf('https://') !== 0) return false;
+      savePickupContact();
+      submitBtn.textContent = T('form.redirecting');
+      window.location.assign(url);
+      return true;
+    }
+
+    post(form.action).then(function(response) {
+      if (response.ok) {
+        response.json().then(function(json) {
+          // Out of area (or another refusal) can come with status 200.
+          if (json && (json.ok === false || json.outOfArea === true)) {
+            showAnswerError(json);
+            return;
+          }
+          if (json && goToCheckout(json.checkoutUrl)) return;
+          showSuccess(json && json.statusUrl ? json.statusUrl : null);
+        }).catch(function() {
+          showSuccess(null);
+        });
+      } else if (response.status >= 500) {
+        useFallback();
+      } else {
+        showResponseError(response);
+      }
+    }).catch(function() {
+      useFallback();
     });
+  });
+
+  // Coming back from Stripe Checkout with the browser's Back button can restore this page as it was
+  // (button disabled, "Opening payment..."): make the button usable again.
+  window.addEventListener('pageshow', function(ev) {
+    if (!ev.persisted) return;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = false;
+    btn.textContent = T('form.submit');
   });
 
   // Reset the pickup form when the user returns to it after a confirmation,
