@@ -17,6 +17,12 @@
  * decides (Spanish for "es", "es-MX", "es-US", ...), otherwise English.
  * Links to the app (https://app.porchpickuplaundry.com) get "?lang=xx" so the app opens in the same
  * language, and a form field named "language", if the page has one, carries the code.
+ *
+ * Channel tracking (app LAUNCH_PLAN.md section 13 B): a visit that arrives with ?src=tag (for example
+ * ?src=nextdoor) keeps the tag for the visit in sessionStorage ("pplc_src"); a new ?src replaces it. Links to
+ * the app get "&src=tag" too, and the page's forms send it as the field "src", so the app stores it on waitlist
+ * sign-ups, applications and orders. The tag is cleaned the same way as in the app (src/lib/channel.ts):
+ * lowercase letters, digits and hyphens, 30 characters at most. Only the tag ever goes in a URL.
  */
 (function () {
   'use strict';
@@ -102,6 +108,7 @@
       'pricing.del3': 'Morning and evening windows',
       'pricing.del4': 'Contactless option available',
       'pricing.callout': 'Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $35.98.',
+      'pricing.bagDef': 'One bag is a standard 13-gallon kitchen bag, tied closed.',
       'pricing.specTitle': 'Specialty Items',
       'pricing.spec1': 'Comforters $30 each',
       'pricing.spec2': 'Dog beds $20 each',
@@ -148,7 +155,7 @@
       'faq.subText': 'If you don\'t see your question here, just text us. We\'re happy to help.',
       'faq.subEmail': 'If you don\'t see your question here, just email us at <a href="mailto:info@nraai.com">info@nraai.com</a>. We\'re happy to help.',
       'faq.q1': 'What is the minimum order?',
-      'faq.a1': 'Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.',
+      'faq.a1': 'Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. One bag is a standard 13-gallon kitchen bag, tied closed.',
       'faq.q2': 'How does pickup and delivery work?',
       'faq.a2': 'You schedule a pickup window, leave your bags on the porch, and we collect them at the agreed time. Pickup and delivery are always free. Most orders are delivered back within 24 hours.',
       'faq.q7': 'How does payment work?',
@@ -191,6 +198,7 @@
       'form.bags3': '3 bags',
       'form.bags4': '4 bags',
       'form.bags5': '5 or more bags',
+      'form.bagDef': 'One bag is a standard 13-gallon kitchen bag, tied closed.',
       'form.rushTitle': 'Rush service (double price)',
       'form.rushInfo': 'Same day: picked up in the morning (8am to 12pm) and back by 8 PM that day. Rush doubles the order total, subject to Linen Concierge availability.',
       'form.rushCutoff': 'Rush must be booked by 8 PM the evening before pickup.',
@@ -310,6 +318,7 @@
       'pricing.del3': 'Horarios de ma\u00f1ana y de tarde',
       'pricing.del4': 'Opci\u00f3n sin contacto disponible',
       'pricing.callout': 'La recogida y la entrega siempre son gratis. Menos de 2 bolsas se cobra como el m\u00ednimo de 2 bolsas, $35.98.',
+      'pricing.bagDef': 'Una bolsa es una bolsa de cocina est\u00e1ndar de 13 galones, cerrada con un nudo.',
       'pricing.specTitle': 'Art\u00edculos especiales',
       'pricing.spec1': 'Edredones: $30 cada uno',
       'pricing.spec2': 'Camas para perro: $20 cada una',
@@ -356,7 +365,7 @@
       'faq.subText': 'Si no encuentra su pregunta aqu\u00ed, env\u00edenos un mensaje de texto. Con gusto le ayudamos.',
       'faq.subEmail': 'Si no encuentra su pregunta aqu\u00ed, escr\u00edbanos a <a href="mailto:info@nraai.com">info@nraai.com</a>. Con gusto le ayudamos.',
       'faq.q1': '\u00bfCu\u00e1l es el pedido m\u00ednimo?',
-      'faq.a1': 'El m\u00ednimo es de 2 bolsas, es decir, un pedido m\u00ednimo de $35.98 ($71.96 con servicio urgente). Si tiene menos de 2 bolsas, el pedido se cobra como el m\u00ednimo de 2 bolsas. Una bolsa es una bolsa de basura de pl\u00e1stico est\u00e1ndar de 13 lb, donde caben m\u00e1s o menos una o dos cargas de ropa.',
+      'faq.a1': 'El m\u00ednimo es de 2 bolsas, es decir, un pedido m\u00ednimo de $35.98 ($71.96 con servicio urgente). Si tiene menos de 2 bolsas, el pedido se cobra como el m\u00ednimo de 2 bolsas. Una bolsa es una bolsa de cocina est\u00e1ndar de 13 galones, cerrada con un nudo.',
       'faq.q2': '\u00bfC\u00f3mo funcionan la recogida y la entrega?',
       'faq.a2': 'Usted programa un horario de recogida, deja sus bolsas en el porche y pasamos por ellas a la hora acordada. La recogida y la entrega siempre son gratis. La mayor\u00eda de los pedidos se regresan en menos de 24 horas.',
       'faq.q7': '\u00bfC\u00f3mo funciona el pago?',
@@ -399,6 +408,7 @@
       'form.bags3': '3 bolsas',
       'form.bags4': '4 bolsas',
       'form.bags5': '5 bolsas o m\u00e1s',
+      'form.bagDef': 'Una bolsa es una bolsa de cocina est\u00e1ndar de 13 galones, cerrada con un nudo.',
       'form.rushTitle': 'Servicio urgente (precio doble)',
       'form.rushInfo': 'El mismo d\u00eda: recogemos su ropa en la ma\u00f1ana (8 a. m. a 12 p. m.) y se la regresamos antes de las 8 p. m. de ese mismo d\u00eda. El servicio urgente duplica el total del pedido y est\u00e1 sujeto a la disponibilidad de los Linen Concierges.',
       'form.rushCutoff': 'El servicio urgente debe reservarse antes de las 8 p. m. del d\u00eda anterior a la recogida.',
@@ -445,6 +455,22 @@
   var STORE_KEY = 'pplc_lang';
   var APP_ORIGIN = 'https://app.porchpickuplaundry.com';
   var current = DEFAULT_LANG;
+  var SRC_KEY = 'pplc_src';
+
+  function cleanSrc(v) {
+    var s = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+    return s || null;
+  }
+
+  // The visit's advertising tag: ?src= on this page, else the one kept earlier in this visit, else none.
+  var visitSrc = (function () {
+    var fromUrl = null;
+    try { fromUrl = cleanSrc(new URL(window.location.href).searchParams.get('src')); } catch (e) { /* no URL support */ }
+    try {
+      if (fromUrl) { sessionStorage.setItem(SRC_KEY, fromUrl); return fromUrl; }
+      return cleanSrc(sessionStorage.getItem(SRC_KEY));
+    } catch (e) { return fromUrl; }
+  })();
 
   function codes() { return Object.keys(DICTIONARIES); }
 
@@ -473,12 +499,13 @@
     return Object.prototype.hasOwnProperty.call(en, key) ? en[key] : key;
   }
 
-  // An app URL with ?lang=xx for the current language; any other URL unchanged.
+  // An app URL with ?lang=xx for the current language (and the visit's src tag); any other URL unchanged.
   function appUrl(href) {
     try {
       var u = new URL(href, window.location.href);
       if (u.origin !== APP_ORIGIN) return href;
       u.searchParams.set('lang', current);
+      if (visitSrc && !u.searchParams.has('src')) u.searchParams.set('src', visitSrc);
       return u.toString();
     } catch (e) { return href; }
   }
@@ -570,6 +597,7 @@
     lang: function () { return current; },
     set: setLang,
     appUrl: appUrl,
+    src: function () { return visitSrc; },
     fromEnglish: fromEnglish
   };
 

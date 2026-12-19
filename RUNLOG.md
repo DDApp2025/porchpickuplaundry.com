@@ -120,3 +120,10 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 - **Formspree backup kept:** used only when the booking post cannot reach the app or the app answers with a server error, as before.
 - **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes. The app's browser tests load this index.html (app repo, e2e/s21-launch-waitlist.spec.ts): closed shows the waitlist and stores the sign-up, the Spanish thank-you, a booking answered "not open" turns into the waitlist with nothing charged, out of area takes name, email and ZIP, and Formspree is used only when the app cannot be reached.
 - **Deploy order:** this works only once the app with `/api/booking-status` is live; until then the status check fails quietly and the page books as before.
+
+## 2026-12-19: What one bag is, and channel tracking (app LAUNCH_PLAN.md section 13)
+
+- **What one bag is:** "One bag is a standard 13-gallon kitchen bag, tied closed." under the pricing callout (`pricing.bagDef`) and under the Number of Bags field (`form.bagDef`), Spanish "Una bolsa es una bolsa de cocina estándar de 13 galones, cerrada con un nudo." The FAQ answer's old "13 lb plastic garbage bag" sentence is replaced with the same definition (English and Spanish). No weights anywhere.
+- **Channel tracking:** a visit that arrives with `?src=tag` (for example `?src=nextdoor`) keeps the tag for the visit (sessionStorage `pplc_src`, a new `?src` replaces it), cleaned like the app does (lowercase letters, digits and hyphens, 30 characters at most). js/i18n.js adds `src=tag` to every link into the app (with `lang`), and the page sends it as the form field `src` with bookings and waitlist sign-ups. The app stores it on waitlist sign-ups, applications and orders; no tag means "direct". Only the tag goes in a URL.
+- **Safe before the app update:** the live app ignores a form field it does not know, so this can go live first; the tags are stored once the app with the `channel` column is live.
+- **Checks:** `node scripts/check-i18n.mjs` OK, no em-dashes. App browser tests e2e/s22-channels.spec.ts load this page.

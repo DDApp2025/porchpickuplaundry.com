@@ -548,6 +548,8 @@
     line-height: 1.45;
   }
   .delivery-callout strong { font-weight: 700; }
+  .delivery-callout .bag-def { display: block; margin-top: 8px; font-size: 0.85em; font-weight: 500; }
+  .pickup-form .bag-hint { display: block; margin-top: 6px; font-size: 13.5px; color: var(--muted); }
 
   .price-secondary {
     display: grid;
@@ -1324,6 +1326,7 @@
 
     <div class="delivery-callout reveal">
       <strong data-i18n="pricing.callout">Pickup and delivery are always free. Fewer than 2 bags is billed as the 2 bag minimum, $35.98.</strong>
+      <span class="bag-def" data-i18n="pricing.bagDef">One bag is a standard 13-gallon kitchen bag, tied closed.</span>
     </div>
 
     <div class="price-secondary">
@@ -1488,7 +1491,7 @@
         </button>
         <div class="faq-a">
           <div class="faq-a-inner">
-            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. A bag is a standard 13 lb plastic garbage bag, which fits roughly one to two loads of clothing.</p>
+            <p data-i18n="faq.a1">Our minimum is 2 bags, which works out to a $35.98 minimum order ($71.96 with Rush). If you have fewer than 2 bags, the order is billed as the 2 bag minimum. One bag is a standard 13-gallon kitchen bag, tied closed.</p>
           </div>
         </div>
       </div>
@@ -1653,6 +1656,7 @@
           <option value="4 bags" data-i18n="form.bags4">4 bags</option>
           <option value="5 or more bags" data-i18n="form.bags5">5 or more bags</option>
         </select>
+        <span class="bag-hint" data-i18n="form.bagDef">One bag is a standard 13-gallon kitchen bag, tied closed.</span>
       </label>
 
       <label class="check-option" id="rushOption">
@@ -1979,6 +1983,9 @@
       body.append('zip', zip);
       body.append('source', source);
       body.append('language', window.PPL_I18N ? window.PPL_I18N.lang() : 'en');
+      // The visit's advertising tag (?src=, kept by js/i18n.js); the app stores "direct" when there is none.
+      var srcTag = window.PPL_I18N && window.PPL_I18N.src ? window.PPL_I18N.src() : null;
+      if (srcTag) body.append('src', srcTag);
       fetch(APP_ORIGIN_FORM + '/api/waitlist', {
         method: 'POST',
         body: body,
@@ -2223,6 +2230,9 @@
     submitBtn.textContent = T('form.sending');
 
     var data = new FormData(form);
+    // The visit's advertising tag (?src=, kept by js/i18n.js), stored on the order; none means "direct".
+    var visitTag = window.PPL_I18N && window.PPL_I18N.src ? window.PPL_I18N.src() : null;
+    if (visitTag) data.set('src', visitTag);
     var statusLink = document.getElementById('checkStatusLink');
 
     function post(url) {
