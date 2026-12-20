@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) settings. The site is plain HTML built by scripts/build-facts.mjs; Jekyll only copies it.
+# These are the build's sources and the repo's notes: they must not be published as pages (duplicate or
+# half-built copies of the real pages would be found by search engines).
+exclude:
+  - content
+  - templates
+  - scripts
+  - README.md
+  - RUNLOG.md
+  - SEO_NOTES.md
+  - index-old.html
+  - porchpickuplaundry-flyer.pdf
+  - install-playbook.ps1
+  - LAUNCH_PLAN.md
