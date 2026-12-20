@@ -1,6 +1,10 @@
 /*
  * Porch Pickup Laundry: site languages (English and Spanish).
  *
+ * BUILT FILE: js/i18n.js is written by scripts/build-facts.mjs from templates/i18n.js, with the prices,
+ * minimums and Linen Concierge share filled in from the app's settings (the double-brace tokens in the template). Edit the
+ * template, then run "node scripts/build-facts.mjs".
+ *
  * All visible text lives in the DICTIONARIES below, one dictionary per language, keyed by string id.
  * index.html keeps the English text in the page (so it works without JavaScript and for search engines)
  * and marks each piece of text with:
@@ -31,8 +35,8 @@
     en: {
       _name: 'English',
 
-      'meta.title': 'Porch Pickup Laundry Co. | Fragrance-Free Wash & Fold in Las Vegas',
-      'meta.description': 'Fragrance-free wash and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin, and North Las Vegas. Two bag minimum, $17.99 per bag.',
+      'meta.title': 'Laundry Pickup and Delivery in Las Vegas | Porch Pickup Laundry',
+      'meta.description': 'Wash, dry and fold with free pickup and delivery in Las Vegas, Henderson, Summerlin and North Las Vegas. $17.99 a bag, usually back in 24 hours.',
 
       'nav.aria': 'Primary',
       'nav.homeAria': 'Porch Pickup Laundry Co. home',
@@ -41,7 +45,7 @@
       'nav.how': 'How It Works',
       'nav.pricing': 'Pricing',
       'nav.why': 'Why Us',
-      'nav.commercial': 'Commercial',
+      'nav.commercial': 'Businesses',
       'nav.faq': 'FAQ',
       'nav.runner': 'Become a Linen Concierge',
       'nav.schedule': 'Schedule Pickup',
@@ -54,8 +58,8 @@
 
       'hero.logoAlt': 'Porch Pickup Laundry Co. logo, a navy front door with a laundry basket and plant on the porch',
       'hero.eyebrow': 'Fragrance-Free Wash & Fold',
-      'hero.title': 'Clean clothes, delivered to your door.',
-      'hero.sub': 'Fragrance-free wash and fold with free pickup and delivery. Serving Las Vegas, Henderson, Summerlin, and North Las Vegas.',
+      'hero.title': 'Laundry pickup and delivery in Las Vegas, washed, dried and folded, usually back in 24 hours',
+      'hero.sub': 'We pick up your laundry from your porch, wash it with fragrance-free detergent, dry and fold it, and bring it back, usually within 24 hours. $17.99 per bag with a 2-bag minimum ($35.98). Pickup and delivery are free in Las Vegas, Henderson, Summerlin and North Las Vegas.',
       'hero.viewPricing': 'View Pricing',
       'hero.stat1Num': '24hr',
       'hero.stat1Label': 'Standard turnaround on most orders',
@@ -64,7 +68,7 @@
       'hero.stat3Num': 'Pure',
       'hero.stat3Label': 'Fragrance-free detergent only, no dryer sheets',
 
-      'how.title': 'Four simple steps.',
+      'how.title': 'How laundry pickup works',
       'how.sub': 'From porch to clean and folded, the process is built to be effortless.',
       'how.s1Title': 'Schedule Online',
       'how.s1Text': 'Pick your day and pickup window in under a minute.',
@@ -75,7 +79,7 @@
       'how.s4Title': 'Delivered Back',
       'how.s4Text': 'Returned to your door, usually within 24 hours.',
 
-      'pricing.title': 'Simple, honest pricing.',
+      'pricing.title': 'Laundry service prices',
       'pricing.sub': 'Flat per-bag pricing with no surprise add-ons. What you see is what you pay.',
       'pricing.ribbon': 'Most Popular',
       'pricing.stdName': 'Standard Wash & Fold',
@@ -114,10 +118,9 @@
       'pricing.spec2': 'Dog beds $20 each',
       'pricing.spec3': 'Large blankets $15 each',
       'pricing.specNote': 'Fixed price per item.',
-      'pricing.comTitle': 'Commercial Accounts',
-      'pricing.comText': 'Custom quote for short-term rentals, salons, spas, and other Vegas businesses.',
-      'pricing.comText2': 'Weekly contracts and dedicated routes available.',
-      'pricing.quote': 'Get a Quote',
+      'pricing.comTitle': 'Hosts and Businesses',
+      'pricing.comText': 'Short-term rental hosts and small businesses book online the same way and pay the same per-bag price.',
+      'pricing.quote': 'See how it works',
 
       'banner.title': 'Ready for a pickup?',
       'banner.textText': 'Text us to schedule. Most pickups are confirmed within the hour during business times.',
@@ -139,19 +142,16 @@
       'why.i4Title': 'Easy Recurring Service',
       'why.i4Text': 'Set a weekly or biweekly schedule and never think about laundry again.',
 
-      'com.title': 'Built for Vegas businesses.',
-      'com.sub': 'Dependable wash and fold for the operators who keep this city running.',
-      'com.c1Title': 'Airbnb & Short-Term Rentals',
-      'com.c1Text': 'Fast turnover service for sheets, towels, and bed sets between guests.',
-      'com.c1Price': 'From $12-$20 per bed set',
-      'com.c2Title': 'Salons & Spas',
-      'com.c2Text': 'Flat weekly contracts on towels and linens, so you always have clean stock on hand.',
-      'com.c2Price': 'Flat weekly contracts',
-      'com.c3Title': 'Custom Business Accounts',
-      'com.c3Text': 'Tailored programs with dedicated routes and pricing built around your volume.',
-      'com.c3Price': 'Custom quote, dedicated route',
+      'com.title': 'Laundry for Airbnb hosts and small businesses.',
+      'com.sub': 'The same wash, dry and fold service at the same per-bag price, for short-term rental hosts and for small businesses like salons, massage studios and small gyms.',
+      'com.c1Title': 'Airbnb and Short-Term Rentals',
+      'com.c1Text': 'Sheets and towels between guests, picked up at your door and usually back within 24 hours. Same-day Rush is available for morning pickups.',
+      'com.c2Title': 'Salons, Spas and Small Gyms',
+      'com.c2Text': 'Towels and linens washed with fragrance-free detergent, dried, folded and returned to your door.',
+      'com.c3Title': 'Questions About Larger Orders?',
+      'com.c3Text': 'Every order is priced per bag. If you have questions about larger or regular orders, email us at <a href="mailto:info@nraai.com">info@nraai.com</a>.',
 
-      'faq.title': 'Questions, answered.',
+      'faq.title': 'Laundry pickup questions, answered',
       'faq.subText': 'If you don\'t see your question here, just text us. We\'re happy to help.',
       'faq.subEmail': 'If you don\'t see your question here, just email us at <a href="mailto:info@nraai.com">info@nraai.com</a>. We\'re happy to help.',
       'faq.q1': 'What is the minimum order?',
@@ -172,7 +172,7 @@
       'faq.a6Text': 'We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you\'re nearby and not sure, send us your ZIP and we\'ll let you know right away.',
       'faq.a6Email': 'We cover the greater Las Vegas metro, including Las Vegas, Henderson, Summerlin, and North Las Vegas. If you\'re nearby and not sure, email your ZIP to <a href="mailto:info@nraai.com">info@nraai.com</a> and we\'ll let you know.',
 
-      'book.title': 'Your first pickup starts here.',
+      'book.title': 'Book a laundry pickup',
       'book.subText': 'Tell us a bit about your pickup and we\'ll text you back to confirm.',
       'book.subEmail': 'Tell us a bit about your pickup, then pay by card to confirm it. We email you a confirmation and a receipt.',
 
@@ -234,6 +234,57 @@
       'runner.tips': '<strong>Keep 100% of your tips.</strong> Every dollar a customer tips goes straight to your bank account.',
       'runner.text2': 'You need a car, car insurance, a washer and dryer, and a phone.',
 
+      'nav.area': 'Service Area',
+      'rush.eyebrow': 'Same-day Rush',
+      'rush.title': 'Same-day Rush laundry',
+      'rush.sub': 'Picked up in the morning, back by 8 PM the same day.',
+      'rush.p1': 'Need it today? Book Rush by 8 PM the evening before, leave your bags out for a morning pickup between 8 AM and 12 PM, and your laundry comes back washed, dried and folded by 8 PM that day.',
+      'rush.p2': 'Rush is $35.98 per bag, with a 2-bag minimum of $71.96. It depends on a Linen Concierge being available that day.',
+      'rush.more': 'More about same-day laundry',
+      'area2.eyebrow': 'Service Area',
+      'area2.title': 'Laundry pickup across the Las Vegas valley',
+      'area2.sub': 'Free pickup and delivery in Las Vegas, Henderson, Summerlin and North Las Vegas, with morning (8 AM to 12 PM) and afternoon (12 PM to 8 PM) pickup windows.',
+      'area2.zipLink': 'See every ZIP code we serve',
+      'area2.zipLinkHref': '/las-vegas-laundry-pickup-and-delivery/',
+      'com.c1Link': 'Laundry for rental hosts',
+      'com.c2Link': 'Laundry for small businesses',
+      'runner.more': 'How it works for Linen Concierges',
+      'runner.moreHref': '/get-paid-to-do-laundry-from-home-las-vegas/',
+      // Area cards and footer links (written by scripts/build-facts.mjs).
+      'gen.area.lasVegas.name': 'Las Vegas',
+      'gen.area.lasVegas.text': 'Apartments, condos and homes across the city and the communities around it, including Spring Valley, Enterprise, Paradise and Centennial Hills.',
+      'gen.area.lasVegas.href': '/laundry-pickup-las-vegas-nv/',
+      'gen.area.henderson.name': 'Henderson',
+      'gen.area.henderson.text': 'Green Valley, Anthem and the rest of Henderson.',
+      'gen.area.henderson.href': '/laundry-pickup-henderson-nv/',
+      'gen.area.summerlin.name': 'Summerlin',
+      'gen.area.summerlin.text': 'Summerlin and Summerlin South on the west side of the valley.',
+      'gen.area.summerlin.href': '/laundry-pickup-summerlin/',
+      'gen.area.northLasVegas.name': 'North Las Vegas',
+      'gen.area.northLasVegas.text': 'North Las Vegas, including Aliante.',
+      'gen.area.northLasVegas.href': '/laundry-pickup-north-las-vegas-nv/',
+      'gen.col.areas': 'Service Areas',
+      'gen.col.services': 'Services',
+      'gen.col.guides': 'Guides',
+      'gen.svc.washFold.text': 'Wash and fold',
+      'gen.svc.washFold.href': '/wash-and-fold-las-vegas/',
+      'gen.svc.sameDay.text': 'Same-day Rush laundry',
+      'gen.svc.sameDay.href': '/same-day-laundry-las-vegas/',
+      'gen.svc.comforter.text': 'Comforters and bedding',
+      'gen.svc.comforter.href': '/comforter-cleaning-las-vegas/',
+      'gen.svc.airbnb.text': 'Airbnb and rental hosts',
+      'gen.svc.airbnb.href': '/airbnb-laundry-service-las-vegas/',
+      'gen.svc.business.text': 'Small businesses',
+      'gen.svc.business.href': '/laundry-service-for-small-businesses-las-vegas/',
+      'gen.svc.concierge.text': 'Become a Linen Concierge',
+      'gen.svc.concierge.href': '/get-paid-to-do-laundry-from-home-las-vegas/',
+      'gen.guides.all': 'All guides',
+      'gen.guide.1.text': 'How much does laundry pickup and delivery cost in Las Vegas?',
+      'gen.guide.2.text': 'Wash and fold or dry cleaning: which do you need?',
+      'gen.guide.3.text': 'How do you get laundry ready for pickup?',
+      'gen.guide.4.text': 'What helps laundry in Las Vegas hard water?',
+      'gen.guide.5.text': 'How do Airbnb hosts in Las Vegas handle laundry between guests?',
+      'gen.guide.6.text': 'How can you earn from home doing laundry in Las Vegas?',
       'footer.tag': 'Fragrance-free wash and fold for Las Vegas homes and businesses.',
       'footer.explore': 'Explore',
       'footer.contact': 'Contact',
@@ -245,8 +296,8 @@
     es: {
       _name: 'Espa\u00f1ol',
 
-      'meta.title': 'Porch Pickup Laundry Co. | Lavado y doblado sin fragancia en Las Vegas',
-      'meta.description': 'Lavado y doblado sin fragancia, con recogida y entrega gratis en Las Vegas, Henderson, Summerlin y North Las Vegas. M\u00ednimo de dos bolsas, $17.99 por bolsa.',
+      'meta.title': 'Lavander\u00eda a domicilio en Las Vegas | Porch Pickup Laundry',
+      'meta.description': 'Lavado, secado y doblado con recogida y entrega gratis en Las Vegas, Henderson, Summerlin y North Las Vegas. $17.99 por bolsa, en unas 24 horas.',
 
       'nav.aria': 'Principal',
       'nav.homeAria': 'Porch Pickup Laundry Co., inicio',
@@ -268,8 +319,8 @@
 
       'hero.logoAlt': 'Logotipo de Porch Pickup Laundry Co.: una puerta azul marino con una canasta de ropa y una planta en el porche',
       'hero.eyebrow': 'Lavado y doblado sin fragancia',
-      'hero.title': 'Ropa limpia, entregada en su puerta.',
-      'hero.sub': 'Lavado y doblado sin fragancia, con recogida y entrega gratis. Damos servicio en Las Vegas, Henderson, Summerlin y North Las Vegas.',
+      'hero.title': 'Recogida y entrega de ropa en Las Vegas: lavada, secada y doblada, normalmente de regreso en 24 horas',
+      'hero.sub': 'Recogemos su ropa en su porche, la lavamos con detergente sin fragancia, la secamos y la doblamos, y se la regresamos, normalmente en menos de 24 horas. $17.99 por bolsa, con un m\u00ednimo de 2 bolsas ($35.98). La recogida y la entrega son gratis en Las Vegas, Henderson, Summerlin y North Las Vegas.',
       'hero.viewPricing': 'Ver precios',
       'hero.stat1Num': '24 h',
       'hero.stat1Label': 'Tiempo de entrega normal en la mayor\u00eda de los pedidos',
@@ -278,7 +329,7 @@
       'hero.stat3Num': 'Puro',
       'hero.stat3Label': 'Solo detergente sin fragancia, sin toallitas para secadora',
 
-      'how.title': 'Cuatro pasos sencillos.',
+      'how.title': 'C\u00f3mo funciona la recogida de ropa',
       'how.sub': 'Del porche a su ropa limpia y doblada: todo est\u00e1 pensado para que usted no tenga que preocuparse.',
       'how.s1Title': 'Programe en l\u00ednea',
       'how.s1Text': 'Elija el d\u00eda y el horario de recogida en menos de un minuto.',
@@ -289,7 +340,7 @@
       'how.s4Title': 'De vuelta en su puerta',
       'how.s4Text': 'Normalmente se la regresamos en menos de 24 horas.',
 
-      'pricing.title': 'Precios claros y honestos.',
+      'pricing.title': 'Precios del servicio de lavander\u00eda',
       'pricing.sub': 'Precio fijo por bolsa, sin cargos sorpresa. Lo que ve es lo que paga.',
       'pricing.ribbon': 'El m\u00e1s popular',
       'pricing.stdName': 'Lavado y doblado est\u00e1ndar',
@@ -326,10 +377,9 @@
       'pricing.spec2': 'Camas para perro: $20 cada una',
       'pricing.spec3': 'Cobijas grandes: $15 cada una',
       'pricing.specNote': 'Precio fijo por art\u00edculo.',
-      'pricing.comTitle': 'Cuentas comerciales',
-      'pricing.comText': 'Cotizaci\u00f3n a la medida para rentas a corto plazo, salones, spas y otros negocios de Las Vegas.',
-      'pricing.comText2': 'Contratos semanales y rutas dedicadas disponibles.',
-      'pricing.quote': 'Pida una cotizaci\u00f3n',
+      'pricing.comTitle': 'Anfitriones y negocios',
+      'pricing.comText': 'Los anfitriones de rentas a corto plazo y los peque\u00f1os negocios reservan en l\u00ednea de la misma forma y pagan el mismo precio por bolsa.',
+      'pricing.quote': 'Vea c\u00f3mo funciona',
 
       'banner.title': '\u00bfTodo listo para su recogida?',
       'banner.textText': 'Env\u00edenos un mensaje de texto para programarla. La mayor\u00eda de las recogidas se confirman en menos de una hora en horario de atenci\u00f3n.',
@@ -351,19 +401,16 @@
       'why.i4Title': 'Servicio recurrente f\u00e1cil',
       'why.i4Text': 'Programe un servicio semanal o cada dos semanas y olv\u00eddese de la ropa sucia.',
 
-      'com.title': 'Hecho para los negocios de Las Vegas.',
-      'com.sub': 'Lavado y doblado confiable para los negocios que mantienen esta ciudad en marcha.',
+      'com.title': 'Lavander\u00eda para anfitriones de Airbnb y peque\u00f1os negocios.',
+      'com.sub': 'El mismo servicio de lavado, secado y doblado al mismo precio por bolsa, para anfitriones de rentas a corto plazo y para peque\u00f1os negocios como salones, estudios de masaje y gimnasios peque\u00f1os.',
       'com.c1Title': 'Airbnb y rentas a corto plazo',
-      'com.c1Text': 'Servicio r\u00e1pido de s\u00e1banas, toallas y juegos de cama entre un hu\u00e9sped y otro.',
-      'com.c1Price': 'Desde $12-$20 por juego de cama',
-      'com.c2Title': 'Salones y spas',
-      'com.c2Text': 'Contratos semanales a precio fijo para toallas y blancos, para que siempre tenga ropa limpia a la mano.',
-      'com.c2Price': 'Contratos semanales a precio fijo',
-      'com.c3Title': 'Cuentas para empresas a la medida',
-      'com.c3Text': 'Programas a la medida, con rutas dedicadas y precios seg\u00fan su volumen.',
-      'com.c3Price': 'Cotizaci\u00f3n a la medida, ruta dedicada',
+      'com.c1Text': 'S\u00e1banas y toallas entre un hu\u00e9sped y otro, recogidas en su puerta y normalmente de regreso en menos de 24 horas. El servicio urgente el mismo d\u00eda est\u00e1 disponible para recogidas en la ma\u00f1ana.',
+      'com.c2Title': 'Salones, spas y gimnasios peque\u00f1os',
+      'com.c2Text': 'Toallas y blancos lavados con detergente sin fragancia, secados, doblados y regresados a su puerta.',
+      'com.c3Title': '\u00bfPreguntas sobre pedidos m\u00e1s grandes?',
+      'com.c3Text': 'Todos los pedidos se cobran por bolsa. Si tiene preguntas sobre pedidos m\u00e1s grandes o frecuentes, escr\u00edbanos a <a href="mailto:info@nraai.com">info@nraai.com</a>.',
 
-      'faq.title': 'Sus preguntas, respondidas.',
+      'faq.title': 'Preguntas sobre la recogida de ropa',
       'faq.subText': 'Si no encuentra su pregunta aqu\u00ed, env\u00edenos un mensaje de texto. Con gusto le ayudamos.',
       'faq.subEmail': 'Si no encuentra su pregunta aqu\u00ed, escr\u00edbanos a <a href="mailto:info@nraai.com">info@nraai.com</a>. Con gusto le ayudamos.',
       'faq.q1': '\u00bfCu\u00e1l es el pedido m\u00ednimo?',
@@ -384,7 +431,7 @@
       'faq.a6Text': 'Cubrimos el \u00e1rea metropolitana de Las Vegas, incluidos Las Vegas, Henderson, Summerlin y North Las Vegas. Si vive cerca y no est\u00e1 seguro, env\u00edenos su c\u00f3digo postal y le avisamos de inmediato.',
       'faq.a6Email': 'Cubrimos el \u00e1rea metropolitana de Las Vegas, incluidos Las Vegas, Henderson, Summerlin y North Las Vegas. Si vive cerca y no est\u00e1 seguro, env\u00ede su c\u00f3digo postal a <a href="mailto:info@nraai.com">info@nraai.com</a> y le avisamos.',
 
-      'book.title': 'Su primera recogida empieza aqu\u00ed.',
+      'book.title': 'Reserve una recogida de ropa',
       'book.subText': 'Cu\u00e9ntenos un poco sobre su recogida y le enviaremos un mensaje de texto para confirmarla.',
       'book.subEmail': 'Cu\u00e9ntenos un poco sobre su recogida y despu\u00e9s pague con tarjeta para confirmarla. Le enviamos por correo electr\u00f3nico una confirmaci\u00f3n y un recibo.',
 
@@ -446,6 +493,57 @@
       'runner.tips': '<strong>Qu\u00e9dese con el 100% de sus propinas.</strong> Cada d\u00f3lar de propina que deja un cliente va directo a su cuenta bancaria.',
       'runner.text2': 'Necesita carro, seguro de auto, lavadora y secadora, y un tel\u00e9fono.',
 
+      'nav.area': 'Zona de servicio',
+      'rush.eyebrow': 'Servicio urgente',
+      'rush.title': 'Lavander\u00eda urgente el mismo d\u00eda',
+      'rush.sub': 'Recogida en la ma\u00f1ana y de regreso antes de las 8 p. m. el mismo d\u00eda.',
+      'rush.p1': '\u00bfLa necesita hoy? Reserve el servicio urgente antes de las 8 p. m. del d\u00eda anterior, deje sus bolsas afuera para la recogida de la ma\u00f1ana, entre las 8 a. m. y las 12 p. m., y su ropa regresa lavada, secada y doblada antes de las 8 p. m. de ese d\u00eda.',
+      'rush.p2': 'El servicio urgente cuesta $35.98 por bolsa, con un m\u00ednimo de 2 bolsas ($71.96). Depende de que haya un Linen Concierge disponible ese d\u00eda.',
+      'rush.more': 'M\u00e1s sobre la lavander\u00eda el mismo d\u00eda (en ingl\u00e9s)',
+      'area2.eyebrow': 'Zona de servicio',
+      'area2.title': 'Recogida de ropa en todo el valle de Las Vegas',
+      'area2.sub': 'Recogida y entrega gratis en Las Vegas, Henderson, Summerlin y North Las Vegas, con horarios de recogida en la ma\u00f1ana (8 a. m. a 12 p. m.) y en la tarde (12 p. m. a 8 p. m.).',
+      'area2.zipLink': 'Vea todos los c\u00f3digos postales donde damos servicio',
+      'area2.zipLinkHref': '/es/lavanderia-con-recogida-y-entrega-en-las-vegas/',
+      'com.c1Link': 'Lavander\u00eda para anfitriones (en ingl\u00e9s)',
+      'com.c2Link': 'Lavander\u00eda para peque\u00f1os negocios (en ingl\u00e9s)',
+      'runner.more': 'C\u00f3mo funciona para los Linen Concierges',
+      'runner.moreHref': '/es/gane-dinero-lavando-ropa-desde-casa-las-vegas/',
+      // Area cards and footer links (written by scripts/build-facts.mjs).
+      'gen.area.lasVegas.name': 'Las Vegas',
+      'gen.area.lasVegas.text': 'Apartamentos, condominios y casas en toda la ciudad y las comunidades a su alrededor, como Spring Valley, Enterprise, Paradise y Centennial Hills.',
+      'gen.area.lasVegas.href': '/es/recogida-de-ropa-las-vegas-nv/',
+      'gen.area.henderson.name': 'Henderson',
+      'gen.area.henderson.text': 'Green Valley, Anthem y el resto de Henderson.',
+      'gen.area.henderson.href': '/es/recogida-de-ropa-henderson-nv/',
+      'gen.area.summerlin.name': 'Summerlin',
+      'gen.area.summerlin.text': 'Summerlin y Summerlin South, en el lado oeste del valle.',
+      'gen.area.summerlin.href': '/es/recogida-de-ropa-summerlin/',
+      'gen.area.northLasVegas.name': 'North Las Vegas',
+      'gen.area.northLasVegas.text': 'North Las Vegas, incluido Aliante.',
+      'gen.area.northLasVegas.href': '/es/recogida-de-ropa-north-las-vegas-nv/',
+      'gen.col.areas': 'Zonas de servicio',
+      'gen.col.services': 'Servicios',
+      'gen.col.guides': 'Gu\u00edas (en ingl\u00e9s)',
+      'gen.svc.washFold.text': 'Lavado y doblado',
+      'gen.svc.washFold.href': '/es/lavado-y-doblado-las-vegas/',
+      'gen.svc.sameDay.text': 'Lavander\u00eda urgente el mismo d\u00eda (en ingl\u00e9s)',
+      'gen.svc.sameDay.href': '/same-day-laundry-las-vegas/',
+      'gen.svc.comforter.text': 'Edredones y ropa de cama (en ingl\u00e9s)',
+      'gen.svc.comforter.href': '/comforter-cleaning-las-vegas/',
+      'gen.svc.airbnb.text': 'Anfitriones de Airbnb (en ingl\u00e9s)',
+      'gen.svc.airbnb.href': '/airbnb-laundry-service-las-vegas/',
+      'gen.svc.business.text': 'Peque\u00f1os negocios (en ingl\u00e9s)',
+      'gen.svc.business.href': '/laundry-service-for-small-businesses-las-vegas/',
+      'gen.svc.concierge.text': 'H\u00e1gase Linen Concierge',
+      'gen.svc.concierge.href': '/es/gane-dinero-lavando-ropa-desde-casa-las-vegas/',
+      'gen.guides.all': 'Todas las gu\u00edas (en ingl\u00e9s)',
+      'gen.guide.1.text': 'How much does laundry pickup and delivery cost in Las Vegas?',
+      'gen.guide.2.text': 'Wash and fold or dry cleaning: which do you need?',
+      'gen.guide.3.text': 'How do you get laundry ready for pickup?',
+      'gen.guide.4.text': 'What helps laundry in Las Vegas hard water?',
+      'gen.guide.5.text': 'How do Airbnb hosts in Las Vegas handle laundry between guests?',
+      'gen.guide.6.text': 'How can you earn from home doing laundry in Las Vegas?',
       'footer.tag': 'Lavado y doblado sin fragancia para hogares y negocios de Las Vegas.',
       'footer.explore': 'Explorar',
       'footer.contact': 'Contacto',
@@ -605,6 +703,14 @@
     fromEnglish: fromEnglish
   };
 
+  // The page's own language (<html lang>): "/" is English, "/es/" is Spanish. A visitor's saved choice wins;
+  // on the English page a first visit follows the browser's language (as before). The Spanish page stays
+  // Spanish for a first visit, so search engines (which send English) read it in Spanish.
+  function pageLang() {
+    var l = String(document.documentElement.getAttribute('lang') || '').toLowerCase().slice(0, 2);
+    return DICTIONARIES[l] ? l : DEFAULT_LANG;
+  }
+
   renderSwitch();
-  apply(savedLang() || browserLang());
+  apply(savedLang() || (pageLang() === DEFAULT_LANG ? browserLang() : pageLang()));
 })();

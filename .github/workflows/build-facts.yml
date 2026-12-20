@@ -1,5 +1,6 @@
-# Rebuilds the facts pages, llms.txt and the JSON-LD from the app's live settings once a day (app LAUNCH_PLAN.md
-# section 14), so a price changed in the app's admin Settings reaches them. Commits only when something changed,
+# Rebuilds every page (home page in both languages, facts pages, area, service and Linen Concierge pages, guides),
+# js/i18n.js, sitemap.xml and llms.txt from the app's live settings once a day (app LAUNCH_PLAN.md sections 14 and
+# 15), so a price changed in the app's admin Settings reaches every page. Commits only when something changed,
 # asks GitHub Pages to publish, then tells IndexNow (Bing and others) which pages changed.
 name: Build facts pages
 
@@ -26,18 +27,20 @@ jobs:
           node-version: 20
       - name: Build from the app's settings
         run: node scripts/build-facts.mjs
+      - name: Check the translations
+        run: node scripts/check-i18n.mjs
       - name: Commit if anything changed
         id: commit
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "Nothing changed."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A las-vegas-laundry-pickup-and-delivery es llms.txt data/facts.json index.html
-          git commit -m "Facts pages: rebuilt from the app's current settings"
+          git add -A
+          git commit -m "Site pages: rebuilt from the app's current settings"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Publish on GitHub Pages
@@ -49,6 +52,4 @@ jobs:
         if: steps.commit.outputs.changed == 'true'
         run: |
           sleep 120
-          curl -sS -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            --data '{"host":"porchpickuplaundry.com","key":"11e87ac9512805706fc47ba2591db82a","keyLocation":"https://porchpickuplaundry.com/11e87ac9512805706fc47ba2591db82a.txt","urlList":["https://porchpickuplaundry.com/","https://porchpickuplaundry.com/las-vegas-laundry-pickup-and-delivery/","https://porchpickuplaundry.com/es/lavanderia-con-recogida-y-entrega-en-las-vegas/","https://porchpickuplaundry.com/llms.txt"]}'
+          node scripts/indexnow.mjs || echo "IndexNow did not accept the list; the next change sends it again."

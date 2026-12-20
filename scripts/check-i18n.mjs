@@ -10,7 +10,7 @@
 //  - an em dash (U+2014) appears in index.html or js/i18n.js
 // Prints a warning (not a failure) for a translated value that is the same as the English one.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +26,7 @@ const sandbox = {
   localStorage: { getItem: () => null, setItem: () => {} },
   document: {
     querySelectorAll: () => [],
-    documentElement: { setAttribute: () => {} },
+    documentElement: { setAttribute: () => {}, getAttribute: () => 'en' },
     dispatchEvent: () => {},
   },
   CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init && init.detail; } },
@@ -111,6 +111,24 @@ for (const u of used) {
   if (norm(dicts.en[u.key]) !== u.htmlText) {
     failures.push(`English text differs for "${u.key}" (${u.kind}):\n    html: ${JSON.stringify(u.htmlText)}\n    en:   ${JSON.stringify(norm(dicts.en[u.key]))}`);
   }
+}
+
+// 4b. The Spanish home page (es/index.html, built from the same template) carries the Spanish text.
+const esFile = path.join(root, 'es', 'index.html');
+if (existsSync(esFile)) {
+  const esHtml = readFileSync(esFile, 'utf8');
+  if (!/<html lang="es"/.test(esHtml)) failures.push('es/index.html is not marked lang="es"');
+  let checked = 0;
+  for (const m of esHtml.matchAll(elRe)) {
+    const isHtml = Boolean(m[3]);
+    const key = m[4];
+    if (!Object.prototype.hasOwnProperty.call(dicts.es, key)) continue;
+    const got = isHtml ? norm(m[6]) : norm(decode(m[6]));
+    checked++;
+    if (norm(dicts.es[key]) !== got) failures.push(`Spanish text differs in es/index.html for "${key}":\n    html: ${JSON.stringify(got)}\n    es:   ${JSON.stringify(norm(dicts.es[key]))}`);
+  }
+  if (checked < 100) failures.push('es/index.html has too few translated texts (' + checked + ')');
+  if (esHtml.includes('\u2014')) failures.push('es/index.html contains an em dash (U+2014)');
 }
 
 // 5. No em dashes.

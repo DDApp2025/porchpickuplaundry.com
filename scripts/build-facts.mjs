@@ -11,18 +11,23 @@
 // values it gave (data/facts.json) are used, so the pages are always rebuilt, never broken. The GitHub Action
 // .github/workflows/build-facts.yml runs this daily and commits only when the output changed.
 //
-// Writes (into the site folder, or --out):
-//   las-vegas-laundry-pickup-and-delivery/index.html              English facts page
-//   es/lavanderia-con-recogida-y-entrega-en-las-vegas/index.html  Spanish facts page
-//   llms.txt                                                       the same facts as plain text
-//   data/facts.json                                                the values used (site folder only)
-// and, in the site folder only, the JSON-LD block of index.html (between the facts-jsonld markers).
-// The output has no dates or times in it, so a run with unchanged settings changes nothing.
+// Writes (into the site folder, or --out), every page from the same facts (app LAUNCH_PLAN.md section 15:
+// a price changed in admin reaches every page on the next build):
+//   index.html, es/index.html, js/i18n.js       the home page in both languages (from templates/)
+//   las-vegas-laundry-pickup-and-delivery/...   the facts pages (English and Spanish)
+//   the area, service and Linen Concierge pages, the guides (content/guides/*.md), 404.html
+//   sitemap.xml (with each page's last change), llms.txt
+//   data/facts.json, data/lastmod.json           the values used and the page dates (site folder only)
+// See scripts/site/. A page's date changes only when its content changes, so a run with unchanged settings
+// changes nothing.
 // No em dashes in this file or in anything it writes.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pageHtml, statusBox } from './site/layout.mjs';
+import { buildSiteFiles } from './site/build-site.mjs';
+import { PATHS } from './site/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -119,7 +124,7 @@ export function copy(f, lang) {
       lang: 'es',
       path: PATH_ES,
       title: 'Recogida y entrega de lavandería en Las Vegas: precios, zona de servicio y cómo funciona',
-      description: 'Lavado, secado y doblado con recogida y entrega gratis en ' + cities + ', Nevada. ' + bag + ' por bolsa, mínimo de ' + f.minBags + ' bolsas (' + min + '). Normalmente de regreso en menos de 24 horas.',
+      description: 'Precios, zona de servicio y cómo funciona: lavado, secado y doblado con recogida y entrega gratis en Las Vegas. ' + bag + ' por bolsa, mínimo de ' + f.minBags + ' bolsas.',
       h1: 'Recogida y entrega de lavandería en Las Vegas',
       lead: 'Porch Pickup Laundry Co.: precios, zona de servicio y cómo funciona.',
       otherLangText: 'Read this page in English',
@@ -172,7 +177,7 @@ export function copy(f, lang) {
     lang: 'en',
     path: PATH_EN,
     title: 'Laundry Pickup and Delivery in Las Vegas: Prices, Service Area and How It Works',
-    description: 'Wash, dry and fold laundry service with free pickup and delivery in ' + cities + ', Nevada. ' + bag + ' per bag, ' + f.minBags + '-bag minimum (' + min + '). Usually back within 24 hours.',
+    description: 'Prices, service area and how it works: wash, dry and fold with free pickup and delivery in the Las Vegas valley. ' + bag + ' per bag, ' + f.minBags + '-bag minimum (' + min + ').',
     h1: 'Laundry Pickup and Delivery in Las Vegas',
     lead: 'Porch Pickup Laundry Co.: prices, service area and how it works.',
     otherLangText: 'Lea esta página en español',
@@ -281,123 +286,25 @@ const ldScript = (obj) => '<script type="application/ld+json">\n' + JSON.stringi
 
 // ---------- the facts page ----------
 
-const STYLE = `
-  :root { --navy: #1a2744; --navy-deep: #0f1a2e; --cream: #faf7f2; --stone: #e2d9c8; --gold: #b8942a; --muted: #3a4a6b; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Jost, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--navy-deep); background: var(--cream); line-height: 1.6; font-size: 17px; }
-  header.top { background: var(--navy); color: var(--cream); padding: 14px 20px; }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  header.top a { color: var(--cream); text-decoration: none; font-weight: 500; }
-  header.top a.lang { color: var(--gold); }
-  .wrap { max-width: 820px; margin: 0 auto; }
-  main { padding: 28px 20px 48px; }
-  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; color: var(--navy); line-height: 1.25; }
-  h1 { font-size: 2rem; margin: 0 0 8px; }
-  h2 { font-size: 1.35rem; margin: 28px 0 8px; border-top: 1px solid var(--stone); padding-top: 20px; }
-  h3 { font-size: 1.08rem; margin: 18px 0 4px; }
-  p { margin: 0 0 10px; }
-  .lead { color: var(--muted); }
-  .status { background: #fff; border: 1px solid var(--stone); border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 10px; }
-  a { color: var(--navy); }
-  .btn { display: inline-block; background: var(--navy); color: var(--cream); padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 500; margin-top: 6px; }
-  footer { border-top: 1px solid var(--stone); padding: 20px; color: var(--muted); font-size: 0.95rem; }
-`;
-
-// Refreshes the status line from the app (the same check the booking form makes). Without script, or if the
-// app cannot be reached, the line built from the last known state stays. Also keeps the visit's ?src tag
-// (the same way js/i18n.js does) and adds it to the links into the app.
-function statusScript(c) {
-  return `<script>
-(function () {
-  var el = document.getElementById('booking-status');
-  var OPEN = ${JSON.stringify(c.statusOpen)}, CLOSED = ${JSON.stringify(c.statusClosed)};
-  function show(open) {
-    el.setAttribute('data-open', open ? 'true' : 'false');
-    var a = el.querySelector('a');
-    if (a) a.textContent = open ? OPEN : CLOSED;
-  }
-  try {
-    fetch(${JSON.stringify(APP + '/api/booking-status')}, { headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && typeof j.open === 'boolean') show(j.open); })
-      .catch(function () {});
-  } catch (e) {}
-  var src = null;
-  function clean(v) { var s = String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30); return s || null; }
-  try {
-    src = clean(new URL(location.href).searchParams.get('src'));
-    if (src) sessionStorage.setItem('pplc_src', src); else src = clean(sessionStorage.getItem('pplc_src'));
-  } catch (e) {}
-  var links = document.querySelectorAll('a[href^="${APP}"]');
-  for (var i = 0; i < links.length; i++) {
-    try {
-      var u = new URL(links[i].href);
-      u.searchParams.set('lang', ${JSON.stringify(c.lang)});
-      if (src && !u.searchParams.has('src')) u.searchParams.set('src', src);
-      links[i].href = u.toString();
-    } catch (e) {}
-  }
-})();
-</script>`;
-}
-
-export function factsPage(f, lang) {
+/** The facts page in one language, in the shared page shell (scripts/site/layout.mjs). */
+export function factsPage(f, lang, links) {
   const c = copy(f, lang);
   const other = lang === 'es' ? copy(f, 'en') : copy(f, 'es');
-  const bookHref = '/#schedule';
-  const status = f.bookingOpen ? c.statusOpen : c.statusClosed;
   const sectionHtml = c.sections
     .map(([h, ps]) => '    <h2>' + esc(h) + '</h2>\n' + ps.map((p) => '    <p>' + esc(p) + '</p>').join('\n'))
     .join('\n');
   const faqHtml = c.faq.map(([q, a]) => '    <h3>' + esc(q) + '</h3>\n    <p>' + esc(a) + '</p>').join('\n');
-  return `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(c.title)}</title>
-<meta name="description" content="${esc(c.description)}">
-<link rel="canonical" href="${SITE}${c.path}">
-<link rel="alternate" hreflang="en" href="${SITE}${PATH_EN}">
-<link rel="alternate" hreflang="es" href="${SITE}${PATH_ES}">
-<link rel="alternate" hreflang="x-default" href="${SITE}${PATH_EN}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Porch Pickup Laundry Co.">
-<meta property="og:title" content="${esc(c.title)}">
-<meta property="og:description" content="${esc(c.description)}">
-<meta property="og:url" content="${SITE}${c.path}">
-<meta property="og:image" content="${OG_IMAGE}">
-<meta property="og:image:alt" content="Porch Pickup Laundry Co.">
-<meta property="og:locale" content="${lang === 'es' ? 'es_US' : 'en_US'}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/home_laundry_logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<style>${STYLE}</style>
-${ldScript(businessLd(f, lang))}
-${ldScript(faqLd(f, lang))}
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a href="/">Porch Pickup Laundry Co.</a>
-    <a class="lang" href="${other.path}" hreflang="${other.lang}" lang="${other.lang}">${lang === 'es' ? 'English' : 'Español'}</a>
-  </div>
-</header>
-<main>
-  <div class="wrap">
-    <h1>${esc(c.h1)}</h1>
+  const body = `    <h1>${esc(c.h1)}</h1>
     <p class="lead">${esc(c.lead)}</p>
     <p><a href="${other.path}" hreflang="${other.lang}" lang="${other.lang}">${esc(c.otherLangText)}</a></p>
 
     <h2>${esc(c.statusTitle)}</h2>
-    <p class="status" id="booking-status" data-open="${f.bookingOpen ? 'true' : 'false'}"><a href="${bookHref}">${esc(status)}</a></p>
+    ${statusBox(f, lang)}
 
 ${sectionHtml}
 
     <h2>${esc(c.earnTitle)}</h2>
-    <p>${esc(c.earnText)}</p>
+    <p>${esc(c.earnText)} <a href="${PATHS.concierge[lang]}">${esc(lang === 'es' ? 'Cómo funciona' : 'How it works')}</a></p>
     <p><a class="btn" href="${APP}/apply">${esc(c.earnLink)}</a></p>
 
     <h2>${esc(c.contactTitle)}</h2>
@@ -407,24 +314,19 @@ ${sectionHtml}
     <h2>${esc(c.faqTitle)}</h2>
 ${faqHtml}
 
-    <p><a class="btn" href="${bookHref}">${esc(c.bookLink)}</a></p>
-  </div>
-</main>
-<footer>
-  <div class="wrap">
-    <a href="/">${esc(c.homeLink)}</a> | <a href="${other.path}" hreflang="${other.lang}" lang="${other.lang}">${lang === 'es' ? 'English' : 'Español'}</a> | <a href="${APP}/terms">${lang === 'es' ? 'Términos' : 'Terms'}</a> | <a href="${APP}/privacy">${lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
-    <p>&copy; Porch Pickup Laundry Co. Las Vegas, NV.</p>
-  </div>
-</footer>
-${statusScript(c)}
-</body>
-</html>
-`;
+    <p><a class="btn" href="${lang === 'es' ? '/es/#get-started' : '/#get-started'}">${esc(c.bookLink)}</a></p>`;
+  return pageHtml({
+    lang, path: c.path, altPath: other.path, kind: 'facts',
+    title: c.title, description: c.description, h1: c.h1,
+    crumbs: [{ name: c.homeLink, path: lang === 'es' ? '/es/' : '/' }, { name: lang === 'es' ? 'Detalles del servicio' : 'Service details', path: c.path }],
+    body,
+    ld: [businessLd(f, lang), faqLd(f, lang)],
+  }, f, links);
 }
 
 // ---------- llms.txt ----------
 
-export function llmsTxt(f) {
+export function llmsTxt(f, morePages = []) {
   const c = copy(f, 'en');
   const lines = [
     '# Porch Pickup Laundry Co.',
@@ -444,28 +346,14 @@ export function llmsTxt(f) {
   lines.push('- [Service details (English)](' + SITE + PATH_EN + '): prices, service area, how it works, FAQ');
   lines.push('- [Detalles del servicio (Español)](' + SITE + PATH_ES + '): precios, zona de servicio, cómo funciona, preguntas frecuentes');
   lines.push('- [Home and booking](' + SITE + '/): book a pickup online');
+  lines.push('- [Página principal en español](' + SITE + '/es/)');
+  for (const p of morePages) lines.push('- [' + p.title + '](' + SITE + p.path + ')' + (p.note ? ': ' + p.note : ''));
   lines.push('- [Become a Linen Concierge](' + APP + '/apply): the application');
   lines.push('- [My order](' + APP + '/my-orders): customers see their orders');
   lines.push('- [Terms of Service](' + APP + '/terms)');
   lines.push('- [Privacy Policy](' + APP + '/privacy)');
   lines.push('');
   return lines.join('\n');
-}
-
-// ---------- home page JSON-LD ----------
-
-const LD_START = '<!-- facts-jsonld:start (built by scripts/build-facts.mjs from the app settings; do not edit by hand) -->';
-const LD_END = '<!-- facts-jsonld:end -->';
-
-export function withHomeLd(html, f) {
-  const block = LD_START + '\n' + ldScript(businessLd(f, 'en')) + '\n' + LD_END;
-  const s = html.indexOf(LD_START);
-  const e = html.indexOf(LD_END);
-  if (s >= 0 && e > s) return html.slice(0, s) + block + html.slice(e + LD_END.length);
-  // First run: put it just before </head>.
-  const head = html.indexOf('</head>');
-  if (head < 0) throw new Error('index.html has no </head>');
-  return html.slice(0, head) + block + '\n' + html.slice(head);
 }
 
 // ---------- run ----------
@@ -483,15 +371,19 @@ async function main() {
   const { facts, from } = await loadFacts();
   const changed = [];
   const out = (rel, text) => { if (write(rel, text)) changed.push(rel); };
-  for (const t of [factsPage(facts, 'en'), factsPage(facts, 'es'), llmsTxt(facts)]) {
-    if (/\u2014/.test(t)) throw new Error('an em dash got into the output');
-  }
-  out(PATH_EN.slice(1) + 'index.html', factsPage(facts, 'en'));
-  out(PATH_ES.slice(1) + 'index.html', factsPage(facts, 'es'));
-  out('llms.txt', llmsTxt(facts));
+  const lastmodFile = path.join(root, 'data', 'lastmod.json');
+  const lastmod = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, 'utf8')) : {};
+  const site = buildSiteFiles({ root, facts, businessLd, factsPage, lastmod });
+  const more = site.pages
+    .filter((p) => p.lang === 'en' || p.kind === 'area' || p.kind === 'service' || p.kind === 'concierge')
+    .map((p) => ({ title: p.h1 + (p.lang === 'es' ? ' (español)' : ''), path: p.path }));
+  const llms = llmsTxt(facts, more);
+  if (/\u2014/.test(llms)) throw new Error('an em dash got into llms.txt');
+  for (const [rel, text] of Object.entries(site.files)) out(rel, text);
+  out('llms.txt', llms);
   if (IN_SITE) {
     out('data/facts.json', JSON.stringify(facts, null, 2) + '\n');
-    out('index.html', withHomeLd(readFileSync(path.join(root, 'index.html'), 'utf8'), facts));
+    out('data/lastmod.json', JSON.stringify(site.lastmod, null, 2) + '\n');
   }
   console.log('Facts from ' + from + '. ' + (changed.length ? 'Changed: ' + changed.join(', ') : 'Nothing changed.'));
 }
