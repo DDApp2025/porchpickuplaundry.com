@@ -1,0 +1,54 @@
+# Rebuilds the facts pages, llms.txt and the JSON-LD from the app's live settings once a day (app LAUNCH_PLAN.md
+# section 14), so a price changed in the app's admin Settings reaches them. Commits only when something changed,
+# asks GitHub Pages to publish, then tells IndexNow (Bing and others) which pages changed.
+name: Build facts pages
+
+on:
+  schedule:
+    - cron: "17 13 * * *" # every day, 6:17 AM Las Vegas time (13:17 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-facts
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build from the app's settings
+        run: node scripts/build-facts.mjs
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          if git diff --quiet; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A las-vegas-laundry-pickup-and-delivery es llms.txt data/facts.json index.html
+          git commit -m "Facts pages: rebuilt from the app's current settings"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish on GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push publishes it."
+      - name: Tell IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          sleep 120
+          curl -sS -o /dev/null -w "IndexNow answered %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data '{"host":"porchpickuplaundry.com","key":"11e87ac9512805706fc47ba2591db82a","keyLocation":"https://porchpickuplaundry.com/11e87ac9512805706fc47ba2591db82a.txt","urlList":["https://porchpickuplaundry.com/","https://porchpickuplaundry.com/las-vegas-laundry-pickup-and-delivery/","https://porchpickuplaundry.com/es/lavanderia-con-recogida-y-entrega-en-las-vegas/","https://porchpickuplaundry.com/llms.txt"]}'

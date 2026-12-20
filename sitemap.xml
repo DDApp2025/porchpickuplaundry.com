@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages of porchpickuplaundry.com. The Linen Concierge page and application, My order and the legal pages
+     are on app.porchpickuplaundry.com, which has its own sitemap (named in robots.txt). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://porchpickuplaundry.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://porchpickuplaundry.com/las-vegas-laundry-pickup-and-delivery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porchpickuplaundry.com/las-vegas-laundry-pickup-and-delivery/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porchpickuplaundry.com/es/lavanderia-con-recogida-y-entrega-en-las-vegas/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://porchpickuplaundry.com/es/lavanderia-con-recogida-y-entrega-en-las-vegas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porchpickuplaundry.com/las-vegas-laundry-pickup-and-delivery/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porchpickuplaundry.com/es/lavanderia-con-recogida-y-entrega-en-las-vegas/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://porchpickuplaundry.com/llms.txt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>

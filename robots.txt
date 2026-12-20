@@ -1,0 +1,38 @@
+# porchpickuplaundry.com: every crawler is welcome (app LAUNCH_PLAN.md section 14 C).
+# Search engines and AI assistants named below are allowed by name as well.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://porchpickuplaundry.com/sitemap.xml
+Sitemap: https://app.porchpickuplaundry.com/sitemap.xml

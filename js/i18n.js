@@ -237,6 +237,8 @@
       'footer.tag': 'Fragrance-free wash and fold for Las Vegas homes and businesses.',
       'footer.explore': 'Explore',
       'footer.contact': 'Contact',
+      'footer.serviceDetails': 'Service details',
+      'footer.serviceDetailsHref': '/las-vegas-laundry-pickup-and-delivery/',
       'footer.copyright': '\u00a9 2025 Porch Pickup Laundry Co. Las Vegas, NV. Established 2024.'
     },
 
@@ -447,6 +449,8 @@
       'footer.tag': 'Lavado y doblado sin fragancia para hogares y negocios de Las Vegas.',
       'footer.explore': 'Explorar',
       'footer.contact': 'Contacto',
+      'footer.serviceDetails': 'Detalles del servicio',
+      'footer.serviceDetailsHref': '/es/lavanderia-con-recogida-y-entrega-en-las-vegas/',
       'footer.copyright': '\u00a9 2025 Porch Pickup Laundry Co. Las Vegas, NV. Fundada en 2024.'
     }
   };
