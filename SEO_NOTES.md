@@ -103,7 +103,17 @@ The Spanish pages (`/es/`, the four city pages, `/es/lavado-y-doblado-las-vegas/
 
 ### Lighthouse (mobile)
 
-LIGHTHOUSE_RESULTS
+Run 2026-12-20 on the live site, Lighthouse 12, mobile (the default emulated phone and slow 4G), two runs
+each, both runs the same:
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| https://porchpickuplaundry.com/ | 99 | 100 | 100 | 100 |
+| https://porchpickuplaundry.com/laundry-pickup-henderson-nv/ | 100 | 100 | 100 | 100 |
+
+To run it again: `npx lighthouse https://porchpickuplaundry.com/ --only-categories=performance,accessibility,best-practices,seo --view`
+
+IndexNow on 2026-12-20: all 28 addresses (27 pages and llms.txt) sent, answer 200.
 
 ## I. For Robert
 
