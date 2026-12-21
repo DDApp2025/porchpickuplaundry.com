@@ -154,6 +154,16 @@ function notFoundPage() {
   };
 }
 
+/** The text a visitor sees: tags, scripts, styles and comments removed, then entities decoded once. */
+export function visibleText(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+}
+
 /** Checks a built page against the rules every page must keep. */
 export function checkPage(rel, html, kind) {
   const problems = [];
@@ -163,6 +173,8 @@ export function checkPage(rel, html, kind) {
   if (CLAIM_BANNED.test(text)) problems.push('a claim the site does not make: ' + text.match(CLAIM_BANNED)[0]);
   if (CONCIERGE_BANNED.test(text)) problems.push('a word Linen Concierge pages never use: ' + text.match(CONCIERGE_BANNED)[0]);
   if (/\{\{[a-zA-Z_:.]+\}\}|@@[A-Z_]+@@|<!--STATUS/.test(html)) problems.push('an unfilled placeholder');
+  // Visible text must never show tag text: a tag escaped by mistake shows up as &lt;span or &lt;/ in the text.
+  if (/<span|<\/|&lt;/i.test(visibleText(html))) problems.push('tag text visible on the page: ' + visibleText(html).match(/.{0,40}(<span|<\/|&lt;).{0,40}/i)[0]);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) problems.push(h1 + ' H1 headings');
   if (problems.length) throw new Error(rel + ': ' + problems.join('; '));
@@ -195,6 +207,15 @@ export function buildSiteFiles({ root, facts: f, businessLd, factsPage, lastmod 
     ...guidePages(guides, f, T, businessLd),
   ];
   const withStatus = (page) => {
+    // The Linen Concierge pages are for applicants, not customers: applications are open even while customers
+    // are on the waitlist, so they show the apply button instead of the booking status and customer price line.
+    if (page.kind === 'concierge') {
+      const label = page.lang === 'es' ? 'Envíe su solicitud para ser Linen Concierge' : 'Apply to be a Linen Concierge';
+      const box = `<div class="cta-box">
+      <p class="apply-line"><a class="btn" href="${APP}/apply">${esc(label)}</a></p>
+    </div>`;
+      return { ...page, body: page.body.split(`<!--STATUS:${page.lang}-->`).join('    ' + box) };
+    }
     const extra = page.lang === 'es'
       ? `<p>${esc(T.perBag)} por bolsa, mínimo de ${esc(T.minBags)} bolsas (${esc(T.minOrder)}). Recogida y entrega gratis.</p>`
       : `<p>${esc(T.perBag)} per bag, ${esc(T.minBags)}-bag minimum (${esc(T.minOrder)}). Free pickup and delivery.</p>`;

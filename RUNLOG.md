@@ -149,3 +149,10 @@ Follows the app's design in `porchpickuplaundry-app/docs/UPFRONT_PAYMENTS.md`. T
 - The daily Action now commits every built file (`git add -A`), checks the translations, and sends every sitemap address to IndexNow (`scripts/indexnow.mjs`).
 - `google52a8a4460b8acba3.html` untouched and kept out of the sitemap.
 - The Spanish text needs a native speaker's review (SEO_NOTES.md).
+
+## 2026-12-20 | main | Section 17: Spanish review fixes and one display bug (app LAUNCH_PLAN.md)
+- **Display bug:** the Las Vegas city page (English and Spanish) printed `<span class="zips">...</span>` as text, because that paragraph is plain text that the build escapes. The span is gone; the ZIP list is plain text. All 8 city pages and every other built page were checked.
+- **Build check:** `checkPage` now fails the build if the visible text of any page (tags, scripts, styles and comments removed, entities decoded) contains `<span`, `</` or `&lt;`.
+- **Linen Concierge pages** (English and Spanish): the customer booking status line and customer price line are replaced, top and bottom, by the apply button ("Apply to be a Linen Concierge" / "Envíe su solicitud para ser Linen Concierge"). They have no `data-booking-status`, so the status script never puts the waitlist line back.
+- **Spanish wording:** Rush on the home page "¿La necesita el mismo día?" (English "Need it back the same day?"); stat tile "Sin fragancia" with "Detergente sin fragancia, sin toallitas para secadora"; "Su ropa doblada pareja y separada por tipo de prenda..."; Concierge page "Cómo recibe su pago", "Envíe su solicitud" (heading, button, step 1, FAQ "¿Cómo envío mi solicitud?"); "fuera de los límites de la ciudad" in place of "no incorporada(s)". The Spanish facts page button and FAQ answer use "Envíe su solicitud" too.
+- **Same pattern, wash and fold pages:** the Rush heading is "Servicio urgente el mismo día" / "Same-day Rush service" and the paragraph no longer repeats the question.

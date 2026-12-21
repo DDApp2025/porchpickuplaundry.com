@@ -160,9 +160,9 @@ export function contentPages(f, T, businessLd) {
   const hoodBlock = (lang) => {
     const rows = lang === 'es'
       ? [
-          ['Spring Valley', 'Una comunidad no incorporada al oeste del Strip, con muchos complejos de apartamentos y vecindarios de casas.', hood.springValley],
-          ['Enterprise, Mountains Edge y Southern Highlands', 'Una zona no incorporada del suroeste del valle que incluye las comunidades planificadas de Mountains Edge y Southern Highlands.', hood.enterprise],
-          ['Paradise y los alrededores del Strip', 'La comunidad no incorporada donde está la mayor parte del Strip de Las Vegas, con muchos condominios, apartamentos y rentas a corto plazo.', hood.paradise],
+          ['Spring Valley', 'Una comunidad fuera de los límites de la ciudad al oeste del Strip, con muchos complejos de apartamentos y vecindarios de casas.', hood.springValley],
+          ['Enterprise, Mountains Edge y Southern Highlands', 'Una zona fuera de los límites de la ciudad del suroeste del valle que incluye las comunidades planificadas de Mountains Edge y Southern Highlands.', hood.enterprise],
+          ['Paradise y los alrededores del Strip', 'La comunidad fuera de los límites de la ciudad donde está la mayor parte del Strip de Las Vegas, con muchos condominios, apartamentos y rentas a corto plazo.', hood.paradise],
           ['Centennial Hills', 'El noroeste de la ciudad de Las Vegas, con vecindarios de casas en su mayoría más nuevos.', hood.centennialHills],
         ]
       : [
@@ -191,7 +191,7 @@ export function contentPages(f, T, businessLd) {
         'If you live in an apartment or condo, put your bags where your building allows, usually right outside your unit door. When you book, add anything your Linen Concierge needs to know in the order details, such as a building number, a gate instruction or where to leave the bags.',
       ]],
       ['Neighborhoods and ZIP codes we serve in Las Vegas', [
-        `We serve these Las Vegas ZIP codes, including the unincorporated communities around the city that use Las Vegas addresses: <span class="zips">${esc(zipText(lv, 'en'))}</span>.`,
+        `We serve these Las Vegas ZIP codes, including the unincorporated communities around the city that use Las Vegas addresses: ${zipText(lv, 'en')}.`,
         hoodBlock('en'),
       ]],
       ['Pickup windows', [windowsEn, rushLineEn]],
@@ -223,7 +223,7 @@ export function contentPages(f, T, businessLd) {
         'Si vive en un apartamento o condominio, deje sus bolsas donde su edificio lo permita, normalmente afuera de la puerta de su unidad. Al reservar, escriba en los detalles del pedido lo que su Linen Concierge necesite saber, como el número del edificio, instrucciones para la entrada o dónde dejar las bolsas.',
       ]],
       ['Vecindarios y códigos postales donde damos servicio en Las Vegas', [
-        `Damos servicio en estos códigos postales de Las Vegas, incluidas las comunidades no incorporadas alrededor de la ciudad que usan direcciones de Las Vegas: <span class="zips">${esc(zipText(lv, 'es'))}</span>.`,
+        `Damos servicio en estos códigos postales de Las Vegas, incluidas las comunidades fuera de los límites de la ciudad alrededor de la ciudad que usan direcciones de Las Vegas: ${zipText(lv, 'es')}.`,
         hoodBlock('es'),
       ]],
       ['Horarios de recogida', [windowsEs, rushLineEs]],
@@ -457,7 +457,7 @@ export function contentPages(f, T, businessLd) {
         'Anything labeled hand wash, dry clean only, or otherwise especially delicate should be separated in its own labeled bag with a note. We sort everything by color and fabric type and use the appropriate cycle.',
         'Porch Pickup Laundry washes, dries and folds. It does not dry clean, iron or press. Not sure which you need? Read [wash and fold or dry cleaning](/guides/wash-and-fold-or-dry-cleaning/).',
       ]],
-      ['Need it today?', [rushLineEn + ' See [same-day Rush laundry](' + PATHS.sameDay.en + ').']],
+      ['Same-day Rush service', [rushLineEn.replace(/^Need it the same day\? /, '') + ' See [same-day Rush laundry](' + PATHS.sameDay.en + ').']],
     ],
     faq: [
       ['What does wash and fold include?', 'Your laundry is sorted by color and fabric type, washed with fragrance-free detergent on the right cycle, dried without dryer sheets, and neatly folded. Pickup and delivery are free.'],
@@ -489,7 +489,7 @@ export function contentPages(f, T, businessLd) {
         'Todo lo que diga lavar a mano, solo lavado en seco o que sea especialmente delicado debe ir aparte, en su propia bolsa marcada y con una nota. Separamos todo por color y tipo de tela y usamos el ciclo adecuado.',
         'Porch Pickup Laundry lava, seca y dobla. No hace lavado en seco ni planchado.',
       ]],
-      ['¿La necesita hoy?', [rushLineEs]],
+      ['Servicio urgente el mismo día', [rushLineEs.replace(/^¿La necesita el mismo día\? /, '')]],
     ],
     faq: [
       ['¿Qué incluye el lavado y doblado?', 'Separamos su ropa por color y tipo de tela, la lavamos con detergente sin fragancia en el ciclo adecuado, la secamos sin toallitas para secadora y la doblamos con cuidado. La recogida y la entrega son gratis.'],
@@ -684,9 +684,9 @@ export function contentPages(f, T, businessLd) {
     lead: 'Los Linen Concierges son contratistas independientes que recogen ropa cerca de su casa en el valle de Las Vegas, la lavan, la secan y la doblan con su propia lavadora y secadora, y la llevan de regreso. Usted se queda con el {{conciergePct}}% de cada pedido más el 100% de las propinas.',
     sections: [
       ['Cómo funciona', [
-        ol(['Solicite en línea en unos 10 minutos. Unirse no cuesta nada.', 'Revisamos su solicitud en un plazo de 2 días hábiles.', 'Configure cómo quiere recibir sus pagos y empiece a aceptar pedidos cerca de usted.', 'Recoja la ropa, lávela, séquela y dóblela en su casa, y llévela de regreso.']),
+        ol(['Envíe su solicitud en línea en unos 10 minutos. Unirse no cuesta nada.', 'Revisamos su solicitud en un plazo de 2 días hábiles.', 'Configure cómo quiere recibir sus pagos y empiece a aceptar pedidos cerca de usted.', 'Recoja la ropa, lávela, séquela y dóblela en su casa, y llévela de regreso.']),
       ]],
-      ['Cómo se paga', [
+      ['Cómo recibe su pago', [
         'Usted se queda con el {{conciergePct}}% de cada pedido y ve cuánto paga un pedido antes de aceptarlo. Por ejemplo, en un pedido estándar de {{minBags}} bolsas ({{perBag}} por bolsa, {{minOrder}}), su parte es ' + example + ', más la propina si la hay.',
         'Los pedidos urgentes pagan ' + rushWordEs + '. Los edredones y las cobijas pagan más. Las propinas son opcionales para los clientes, y el 100% de cada propina es para usted.',
         'Su pago va directo a su cuenta bancaria después de que cada pedido se entrega y se paga. Lo que reciba depende de los pedidos que decida aceptar; no se promete ninguna cantidad.',
@@ -698,7 +698,7 @@ export function contentPages(f, T, businessLd) {
       ['Usted decide', [
         'No hay horario fijo, ni un número mínimo de pedidos, ni cuotas. Usted acepta solo los pedidos que le acomodan y decide qué tan lejos de su casa viaja, de 3 a 15 millas.',
       ]],
-      ['Solicite', [`<p><a class="btn" href="${APP}/apply">Solicite ser Linen Concierge</a></p>`]],
+      ['Envíe su solicitud', [`<p><a class="btn" href="${APP}/apply">Envíe su solicitud para ser Linen Concierge</a></p>`]],
     ],
     faq: [
       ['¿Con cuánto se quedan los Linen Concierges?', 'Con el {{conciergePct}}% de cada pedido, más el 100% de las propinas.'],
@@ -709,7 +709,7 @@ export function contentPages(f, T, businessLd) {
       ['¿Cómo recibo mis pagos?', 'Directo en su cuenta bancaria después de que cada pedido se entrega y se paga.'],
       ['¿Me quedo con mis propinas?', 'Sí. El 100% de cada propina es para usted.'],
       ['¿Qué tan lejos tendré que manejar?', 'Usted decide qué tan lejos de su casa viaja, de 3 a 15 millas.'],
-      ['¿Cómo solicito?', 'Solicite en línea en app.porchpickuplaundry.com/apply. Toma unos 10 minutos, y revisamos las solicitudes en un plazo de 2 días hábiles.'],
+      ['¿Cómo envío mi solicitud?', 'Envíe su solicitud en línea en app.porchpickuplaundry.com/apply. Toma unos 10 minutos, y revisamos las solicitudes en un plazo de 2 días hábiles.'],
     ],
     ld: [],
   });

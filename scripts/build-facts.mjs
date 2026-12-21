@@ -150,7 +150,7 @@ export function copy(f, lang) {
       ],
       earnTitle: 'Gane con nosotros',
       earnText: 'Los Linen Concierges se quedan con el ' + f.conciergePct + '% de cada pedido más el ' + f.tipsToConciergePct + '% de las propinas.',
-      earnLink: 'Solicite ser Linen Concierge',
+      earnLink: 'Envíe su solicitud para ser Linen Concierge',
       contactTitle: 'Contacto',
       phoneLabel: 'Teléfono',
       emailLabel: 'Correo electrónico',
@@ -168,7 +168,7 @@ export function copy(f, lang) {
         ['¿Tengo que estar en casa?', 'No. Deje sus bolsas en el porche o junto a la puerta antes de que empiece su horario de recogida. Le regresamos su ropa limpia y doblada a su porche o a su puerta.'],
         ['¿Cómo pago?', 'Con tarjeta, en línea al reservar. Cobramos a su tarjeta el mínimo de ' + f.minBags + ' bolsas, ' + min + ', y la guardamos. Las bolsas adicionales o los artículos especiales se cobran a la misma tarjeta al recoger su ropa.'],
         ['¿Puedo dejar propina?', 'Sí. Las propinas son opcionales y el ' + f.tipsToConciergePct + '% de cada propina va para su Linen Concierge.'],
-        ['¿Cómo me hago Linen Concierge?', 'Solicite en línea en app.porchpickuplaundry.com/apply. Los Linen Concierges se quedan con el ' + f.conciergePct + '% de cada pedido más el ' + f.tipsToConciergePct + '% de las propinas.'],
+        ['¿Cómo me hago Linen Concierge?', 'Envíe su solicitud en línea en app.porchpickuplaundry.com/apply. Los Linen Concierges se quedan con el ' + f.conciergePct + '% de cada pedido más el ' + f.tipsToConciergePct + '% de las propinas.'],
       ],
     };
   }
