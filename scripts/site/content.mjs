@@ -223,7 +223,7 @@ export function contentPages(f, T, businessLd) {
         'Si vive en un apartamento o condominio, deje sus bolsas donde su edificio lo permita, normalmente afuera de la puerta de su unidad. Al reservar, escriba en los detalles del pedido lo que su Linen Concierge necesite saber, como el número del edificio, instrucciones para la entrada o dónde dejar las bolsas.',
       ]],
       ['Vecindarios y códigos postales donde damos servicio en Las Vegas', [
-        `Damos servicio en estos códigos postales de Las Vegas, incluidas las comunidades fuera de los límites de la ciudad alrededor de la ciudad que usan direcciones de Las Vegas: ${zipText(lv, 'es')}.`,
+        `Damos servicio en estos códigos postales de Las Vegas, incluidas las comunidades cercanas fuera de los límites de la ciudad que usan direcciones de Las Vegas: ${zipText(lv, 'es')}.`,
         hoodBlock('es'),
       ]],
       ['Horarios de recogida', [windowsEs, rushLineEs]],
